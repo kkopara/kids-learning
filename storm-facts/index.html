@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Storm Facts</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b1019;color:#f2f5fa;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior:none}
+body{min-height:100dvh}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;border:0}
+button:focus:not(:focus-visible){outline:none}
+button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.hidden{display:none!important}
+.screen{min-height:100dvh;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px))}
+.col{width:100%;max-width:620px;margin:0 auto}
+.muted{color:#9fb0c8}
+.y{color:#ffd23f}
+/* ---------- home ---------- */
+#home{align-items:center}
+.topline{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:620px}
+.iconbtn{background:#1b2535;border-radius:12px;padding:8px 12px;font-size:15px;font-weight:700;min-height:40px}
+.brand{text-align:center;margin:8px 0 4px}
+.brand h1{margin:0;font-size:clamp(38px,10vw,64px);letter-spacing:1px;line-height:1;font-weight:900}
+.brand h1 b{color:#ffd23f}
+.brand .team{font-size:16px;color:#9fb0c8;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
+#homeArt{width:100%;max-width:620px;height:120px;display:block;margin:4px auto}
+#goBtn{display:block;width:100%;max-width:620px;margin:6px auto 4px;background:linear-gradient(180deg,#ffd23f,#ff9f1c);color:#1a1205;font-size:clamp(46px,12vw,74px);font-weight:900;border-radius:26px;padding:16px 10px 12px;box-shadow:0 8px 0 #b45f06,0 12px 30px rgba(255,160,30,.25);line-height:1}
+#goBtn small{display:block;font-size:17px;font-weight:800;letter-spacing:1px;margin-top:6px;opacity:.85}
+#goBtn:active{transform:translateY(4px);box-shadow:0 4px 0 #b45f06}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:620px;margin:12px auto 0}
+.mode{background:#16202f;border:2px solid #263550;border-radius:16px;padding:10px 6px;text-align:center;min-height:74px}
+.mode b{display:block;font-size:16px}
+.mode span{display:block;font-size:12px;color:#9fb0c8;margin-top:3px}
+.mode:disabled{opacity:.45;cursor:default}
+.panel{background:#121a27;border:1px solid #223049;border-radius:16px;padding:10px 12px;width:100%;max-width:620px;margin:10px auto 0}
+.panel h3{margin:0 0 8px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#9fb0c8}
+.tables{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.tbtn{background:#1d2738;border-radius:9px;padding:9px 0;font-weight:800;font-size:15px;color:#7f8ea5;border:2px solid transparent}
+.tbtn.on{background:#24406b;color:#fff;border-color:#4d8ef7}
+.tbtn.m{box-shadow:inset 0 -4px 0 #34c76f}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tog{background:#1d2738;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;color:#9fb0c8}
+.tog.on{background:#2c5a3f;color:#dff8e7}
+.links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px auto 4px;width:100%;max-width:620px}
+.links button{background:#16202f;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px}
+.links .small{background:none;color:#7f8ea5;font-size:13px;text-decoration:underline;padding:10px 6px}
+/* ---------- play ---------- */
+#play{padding-top:calc(6px + env(safe-area-inset-top,0px));gap:6px;height:100dvh;overflow:hidden}
+.hud{display:flex;align-items:center;gap:8px;font-weight:800}
+.hud .quit{background:#1b2535;border-radius:10px;min-width:44px;min-height:40px;font-size:18px}
+.hud .label{font-size:14px;color:#9fb0c8;text-transform:uppercase;letter-spacing:1px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{background:#1b2535;border-radius:10px;padding:6px 10px;font-size:18px;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+#timer.low{background:#7a1f1f}
+#streakChip.hot{background:#5a3a07;color:#ffd23f}
+.playgrid{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0}
+.left{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+#scene{width:100%;flex:1;min-height:130px;max-height:46vh;border-radius:16px;background:#1c2738;display:block}
+.qbox{position:relative;text-align:center;background:#101826;border-radius:18px;padding:4px 8px 6px;border:2px solid #1f2b40;transition:border-color .12s}
+.qbox.ok{border-color:#34c76f}
+.qbox.bad{border-color:#ff5d5d}
+#problem{font-size:clamp(64px,19vw,118px);font-weight:900;line-height:1.05;letter-spacing:1px;font-variant-numeric:tabular-nums}
+#answerRow{display:flex;justify-content:center;align-items:center;gap:10px;font-size:clamp(48px,13vw,84px);font-weight:900;line-height:1;min-height:1.1em;font-variant-numeric:tabular-nums}
+#answer{min-width:2.2ch;border-bottom:5px solid #4d8ef7;padding:0 6px;color:#ffd23f}
+#answer.empty::after{content:"?";color:#3b4a63}
+#feedback{min-height:28px;font-size:20px;font-weight:800;margin-top:2px}
+#fbOver{position:absolute;inset:0;border-radius:16px;background:#101826;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;z-index:2}
+#fbOver .right{color:#ffd23f;font-size:clamp(34px,9vw,60px);font-weight:900;line-height:1}
+#fbOver .was{font-size:16px;color:#ff8a8a;font-weight:700}
+#answer.wrong{color:#ff5d5d;text-decoration:line-through}
+#dots{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px auto 0}
+#dots .row{display:flex;gap:2px}
+#dots i{display:block;width:var(--d,10px);height:var(--d,10px);border-radius:50%;background:#4d8ef7}
+#dots .cap{font-size:14px;color:#9fb0c8;margin-top:2px}
+#family{font-size:18px;font-weight:800;color:#9fb0c8;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;min-height:0}
+#family span.done{color:#7be0a0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{background:#1f2a3d;border-radius:16px;font-size:clamp(30px,8vw,40px);font-weight:900;min-height:62px;box-shadow:0 4px 0 #0e1522;user-select:none;-webkit-user-select:none}
+.pad button:active,.pad button.press{transform:translateY(3px);box-shadow:0 1px 0 #0e1522;background:#2a3a55}
+.pad .ent{background:#235c39}
+.pad .bk{background:#3b2a2a;font-size:28px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choices button{background:#24406b;border-radius:18px;font-size:clamp(36px,10vw,54px);font-weight:900;min-height:96px;box-shadow:0 5px 0 #13233d}
+/* ---------- divide the storm ---------- */
+.divbtn{display:block;width:100%;max-width:620px;margin:10px auto 0;background:linear-gradient(180deg,#3b5bdb,#283a8f);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:0 5px 0 #18245a}
+.divbtn b{display:block;font-size:26px;font-weight:900;letter-spacing:.5px}
+.divbtn span{display:block;font-size:14px;color:#cfe0ff;margin-top:2px}
+.newtag{display:inline-block;background:#ffd23f;color:#1a1205;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:900;margin-left:6px;vertical-align:5px;letter-spacing:0}
+#dplay{padding-top:calc(6px + env(safe-area-inset-top,0px));gap:6px;height:100dvh;overflow:hidden}
+#dplay #scene{flex:1 1 40px;min-height:36px;max-height:22vh}
+#dplay .left{flex:1;min-height:0}
+.dwork{flex:0 1 auto;overflow:auto;min-height:0;padding:8px 8px 10px}
+.dEq{font-size:clamp(40px,11vw,72px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.22em}
+.dEq.m{font-size:clamp(30px,8vw,50px)}
+.dEq.s{font-size:clamp(22px,6vw,32px);margin-top:6px}
+.fld{display:inline-block;min-width:1.3em;padding:0 .12em;border-bottom:4px solid #4d8ef7;color:#ffd23f;text-align:center;border-radius:6px 6px 0 0;min-height:1.1em;line-height:1.1}
+.fld:empty::after{content:"?";color:#3b4a63}
+.fld.act{background:#1f3355;box-shadow:0 0 0 3px #4d8ef7}
+.fld.ok{color:#7be0a0;border-bottom-color:#34c76f}
+.fld.fixed{color:#ffb27a;border-bottom-color:#ff9f1c}
+.rlab{color:#9fb0c8;font-size:.7em}
+#dPrompt{font-size:clamp(18px,5vw,23px);font-weight:800;text-align:center;min-height:28px;line-height:1.3}
+#dFb{font-size:17px;line-height:1.4;text-align:center}
+#dFb:empty{display:none}
+#dFb .exp{background:#2a1f12;border:2px solid #ff9f1c;border-radius:14px;padding:8px 10px;text-align:left}
+#dFb .good{background:#12301f;border:2px solid #34c76f;border-radius:14px;padding:8px 10px}
+#dFb .nudge{color:#ffb27a;font-weight:800}
+.dact{display:flex;gap:8px}
+.dact:empty{display:none}
+.dact button{flex:1;border-radius:16px;padding:12px 10px;font-size:20px;font-weight:900;background:#1f2a3d;min-height:58px}
+.dact .primary{background:linear-gradient(180deg,#ffd23f,#ff9f1c);color:#1a1205}
+.dact .chk{background:linear-gradient(180deg,#46d983,#1f8a4a);color:#06210f;flex:1.4}
+.dact .read{flex:0 0 auto;font-size:16px;min-height:44px;padding:8px 12px;background:#24406b}
+.pad.locked{opacity:.3}
+#dplay .pad button{min-height:56px}
+.dopts{display:grid;gap:8px;margin-top:6px}
+.dopt{background:#24406b;border-radius:14px;padding:10px 12px;font-size:18px;font-weight:800;text-align:left;min-height:50px}
+.dopt i{font-style:normal;display:inline-block;background:#ffd23f;color:#1a1205;border-radius:8px;width:1.6em;text-align:center;margin-right:8px}
+.story{font-size:clamp(18px,4.8vw,22px);line-height:1.55;text-align:left}
+.nchip{display:inline-block;background:#1d2738;border:2px solid #4d6a99;border-radius:10px;padding:0 8px;font-weight:900;color:#fff;font-size:1em;line-height:1.3}
+.nchip.on{background:#2c5a3f;border-color:#34c76f;color:#dff8e7}
+.nchip.no{border-color:#ff5d5d;background:#3b2a2a}
+.finding{background:#3d3006;color:#ffd23f;border-radius:10px;padding:4px 10px;font-weight:800;margin-bottom:6px;text-align:left;font-size:16px}
+.wbank{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;color:#c9d6e8}
+.wbank span{background:#16202f;border-radius:8px;padding:3px 8px}
+.wline{font-size:clamp(20px,5.5vw,28px);font-weight:800;margin-top:6px;display:flex;flex-wrap:wrap;gap:.3em;align-items:center;justify-content:center}
+.rbar{height:10px;background:#1d2738;border-radius:6px;overflow:hidden;margin-top:6px}
+.rbar i{display:block;height:100%;width:0;background:#4d8ef7;animation:rb linear forwards}
+@keyframes rb{to{width:100%}}
+.ld{display:grid;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(26px,7vw,40px);grid-auto-rows:1.3em;justify-content:center;margin:2px auto;font-variant-numeric:tabular-nums}
+.ldc{display:flex;align-items:center;justify-content:center;position:relative}
+.ldc.dd{border-top:3px solid #f2f5fa}
+.ldc.br{font-weight:300;transform:scaleY(1.35)}
+.ldc.dv{color:#9fd3ff}
+.ldc.hint{color:#1a1205;background:#ffd23f;border-radius:6px}
+.ldc.minus{color:#9fb0c8}
+.ldc.fbox{border:2px dashed #33455f;border-radius:6px;margin:1px}
+.ldc.fbox.act{border:3px solid #4d8ef7;background:#1f3355}
+.ldc.fbox.done{border-color:transparent}
+.ldc.fbox.under{border-bottom:3px solid #f2f5fa;border-radius:0}
+.ldc.dig{pointer-events:none;color:#ffd23f}
+.ldc.dig.ok{color:#f2f5fa}
+.ldc.dig.fixed{color:#ffb27a}
+.stepbar{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:0 0 4px;font-size:13px;font-weight:800}
+.stepbar span{background:#1d2738;border-radius:8px;padding:3px 8px;color:#7f8ea5}
+.stepbar span.on{background:#24406b;color:#fff;box-shadow:0 0 0 2px #4d8ef7}
+.area{display:flex;align-items:stretch;gap:6px;margin:6px auto;max-width:540px}
+.aLeft{display:flex;align-items:center;font-size:28px;font-weight:900;color:#9fd3ff;padding-top:46px}
+.aRow{display:flex;flex:1;gap:3px}
+.aSeg{display:flex;flex-direction:column;min-width:66px}
+.aTop{text-align:center;font-size:clamp(24px,6vw,34px);font-weight:900;height:46px}
+.aBox{flex:1;min-height:74px;background:#24406b;border:2px solid #4d8ef7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,6vw,32px);font-weight:900}
+.aSeg.ok .aBox{background:#1f5a3a;border-color:#34c76f}
+.dots{display:flex;flex-direction:column;align-items:center;gap:3px;margin:4px auto}
+.dots .row{display:flex;gap:3px}
+.dots i{display:block;width:var(--d,12px);height:var(--d,12px);border-radius:50%;background:#4d8ef7}
+.dots i.x{background:#ff9f1c}
+.dots .cap{font-size:15px;color:#c9d6e8;margin-top:3px}
+.pile{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:330px;margin:4px auto}
+.pile i{width:12px;height:12px;border-radius:3px;background:#c9a36a;display:block}
+.trucks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
+.trk{background:#16202f;border:2px solid #ff9f1c;border-radius:10px;padding:4px;width:70px;min-height:46px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-content:center}
+.trk i{width:9px;height:9px;border-radius:2px;background:#c9a36a;display:block}
+.dcap{font-size:18px;font-weight:700;color:#c9d6e8;text-align:center}
+.lvls{display:grid;gap:8px}
+.lvl{display:flex;align-items:center;gap:10px;background:#16202f;border:2px solid #263550;border-radius:16px;padding:10px 12px;text-align:left;width:100%}
+.lvl .num{font-size:26px;font-weight:900;color:#ffd23f;width:1.3em;text-align:center;flex:none}
+.lvl b{display:block;font-size:18px}
+.lvl span{font-size:13px;color:#9fb0c8}
+.lvl .st{margin-left:auto;font-weight:900;color:#ffd23f;white-space:nowrap;font-size:14px}
+.lvl:disabled{opacity:.45;cursor:default}
+.news{background:#121a27;border:1px solid #223049;border-radius:16px;padding:10px 14px;margin-top:10px}
+.news h3{margin:0 0 6px;font-size:18px;color:#ffd23f}
+.news ul{margin:0;padding-left:20px;line-height:1.45}
+.news p{margin:8px 0 0;line-height:1.45}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .playgrid{flex-direction:row;align-items:stretch;max-width:1200px;margin:0 auto;width:100%}
+  .left{flex:1.5}
+  #scene{max-height:none;min-height:160px}
+  .right{flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:440px}
+  .pad button{min-height:88px}
+  #play .hud,#dplay .hud{max-width:1200px;margin:0 auto;width:100%}
+  #dplay #scene{max-height:30vh}
+  #dplay .right{justify-content:flex-start;gap:8px;padding-top:4px}
+  #dplay .pad button{min-height:70px}
+}
+/* ---------- report / sheets ---------- */
+.sheet h2{font-size:clamp(28px,7vw,40px);margin:6px 0 2px;text-align:center}
+.sheet .sub{text-align:center;color:#9fb0c8;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:#16202f;border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:clamp(26px,7vw,36px);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:#9fb0c8;text-transform:uppercase;letter-spacing:.5px}
+.pb{background:#3d3006;color:#ffd23f;border-radius:12px;padding:8px 12px;margin-top:8px;font-weight:800;text-align:center}
+.datarep{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f1622;border:1px dashed #33455f;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.55;color:#bfe0ff}
+.btnrow{display:flex;gap:10px;margin-top:12px}
+.btnrow button{flex:1;border-radius:16px;padding:14px;font-size:20px;font-weight:900;background:#1f2a3d}
+.btnrow .primary{background:linear-gradient(180deg,#ffd23f,#ff9f1c);color:#1a1205}
+.map{display:grid;grid-template-columns:22px repeat(12,1fr);gap:2px;font-size:11px;user-select:none}
+.map .h{display:flex;align-items:center;justify-content:center;color:#7f8ea5;font-weight:800}
+.map button{aspect-ratio:1;border-radius:4px;padding:0;font-size:10px;font-weight:800;color:rgba(0,0,0,.55);min-height:0}
+.st0{background:#3a4352}.st1{background:#ff5d5d}.st2{background:#ffd23f}.st3{background:#34c76f}
+.map button.sel{outline:3px solid #fff;outline-offset:-1px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#9fb0c8;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+#mapInfo{min-height:24px;margin-top:6px;font-weight:700;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:linear-gradient(180deg,#1d2a40,#141c2b);border:2px solid #2f4466;border-radius:16px;padding:10px;text-align:center}
+.card.new{border-color:#ffd23f;box-shadow:0 0 16px rgba(255,210,63,.35)}
+.card svg{width:84px;height:84px;display:block;margin:0 auto 4px}
+.card b{display:block;font-size:17px}
+.card p{font-size:13px;line-height:1.35;color:#c9d6e8;margin:6px 0 0;text-align:left}
+.card.locked{opacity:.55}
+.card.locked p{text-align:center;color:#9fb0c8}
+table.pt{width:100%;border-collapse:collapse;font-size:14px}
+.pt th,.pt td{padding:6px 4px;border-bottom:1px solid #223049;text-align:left;font-variant-numeric:tabular-nums}
+.pt th{color:#9fb0c8;font-weight:700}
+.bar{display:inline-block;height:8px;border-radius:4px;background:#34c76f;vertical-align:middle}
+.danger{background:#5a1f1f!important}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#ffd23f;color:#1a1205;font-weight:900;padding:10px 16px;border-radius:14px;z-index:50;pointer-events:none;transition:opacity .3s;opacity:0;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen">
+  <div class="topline">
+    <button class="iconbtn" id="muteBtn" aria-label="Sound">Sound: on</button>
+    <button class="iconbtn" id="cardsBtn">Storm Cards <span id="cardCount">0</span>/<span id="cardTotal">15</span></button>
+  </div>
+  <div class="brand">
+    <h1>STORM <b>FACTS</b></h1>
+    <div class="team">Storm Chasers</div>
+  </div>
+  <canvas id="homeArt" aria-hidden="true"></canvas>
+  <button id="goBtn">GO!<small>60-second Storm Sprint</small></button>
+  <div class="modes">
+    <button class="mode" id="mChase20"><b>Chase 20</b><span id="c20best">20 facts, beat your time</span></button>
+    <button class="mode" id="mDrill"><b>Dust Devil Drill</b><span id="drillInfo">your tricky facts</span></button>
+    <button class="mode" id="mLab"><b>Fact Family Lab</b><span>3×4, 4×3, 12÷3…</span></button>
+  </div>
+  <button class="divbtn" id="mDivide"><b>Divide the Storm<span class="newtag">NEW</span></b><span id="divInfo">8 levels · no timer · check your work</span></button>
+  <div class="panel">
+    <h3>Tables to practice</h3>
+    <div class="tables" id="tables"></div>
+    <div class="opts">
+      <button class="tog" id="togPick">Pick from 3 (new tables)</button>
+      <button class="tog" id="togDiv">÷ in Fact Lab</button>
+    </div>
+  </div>
+  <div class="links">
+    <button id="mapBtn">Fact Map</button>
+    <button class="small" id="newsBtn">What's new</button>
+    <button class="small" id="parentBtn">Parent corner</button>
+  </div>
+</section>
+
+<!-- ================= PLAY ================= -->
+<section id="play" class="screen hidden">
+  <div class="hud">
+    <button class="quit" id="quitBtn" aria-label="Stop">✕</button>
+    <div class="label" id="modeLabel">Storm Sprint</div>
+    <div class="chip" id="bolts" title="Lightning counter">⚡0</div>
+    <div class="chip" id="streakChip" title="Streak">x0</div>
+    <div class="chip" id="timer">60</div>
+  </div>
+  <div class="playgrid">
+    <div class="left">
+      <canvas id="scene"></canvas>
+      <div class="qbox" id="qbox">
+        <div id="problem" data-a="" data-b="" data-ans="">7 × 8</div>
+        <div id="answerRow"><span>=</span><span id="answer" class="empty"></span></div>
+        <div id="feedback"></div>
+        <div id="family" class="hidden"></div>
+        <div id="fbOver" class="hidden"></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="pad" id="pad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="B" class="bk" aria-label="Backspace">⌫</button><button data-k="0">0</button><button data-k="E" class="ent" aria-label="Enter">✓</button>
+      </div>
+      <div class="choices hidden" id="choices"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REPORT ================= -->
+<section id="report" class="screen sheet hidden"><div class="col" id="reportBody"></div></section>
+<section id="cardsScreen" class="screen sheet hidden"><div class="col" id="cardsBody"></div></section>
+<section id="mapScreen" class="screen sheet hidden"><div class="col" id="mapBody"></div></section>
+<section id="parent" class="screen sheet hidden"><div class="col" id="parentBody"></div></section>
+
+<!-- ================= DIVIDE THE STORM ================= -->
+<section id="dplay" class="screen hidden">
+  <div class="hud">
+    <button class="quit" id="dQuit" aria-label="Stop">✕</button>
+    <div class="label" id="dLabel">Divide the Storm</div>
+    <div class="chip" id="dStars" title="Stars">★0</div>
+    <div class="chip" id="dCare" title="Careful streak">careful x0</div>
+    <div class="chip" id="dProg">1/10</div>
+  </div>
+  <div class="playgrid">
+    <div class="left" id="dLeft">
+      <div class="qbox dwork" id="dWork"></div>
+    </div>
+    <div class="right">
+      <div id="dPrompt"></div>
+      <div id="dFb"></div>
+      <div id="dAct" class="dact"></div>
+      <div class="pad" id="dpad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="B" class="bk" aria-label="Backspace">⌫</button><button data-k="0">0</button><button data-k="E" class="ent" aria-label="Enter">✓</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="divMenu" class="screen sheet hidden"><div class="col" id="divMenuBody"></div></section>
+<section id="newsScreen" class="screen sheet hidden"><div class="col" id="newsBody"></div></section>
+<div id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>a+Math.random()*(b-a), rint=(a,b)=>Math.floor(rand(a,b+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const now=()=>performance.now();
+const FAST=3000;
+
+/* ================= storage (works without localStorage) ================= */
+const KEY='stormfacts-v1';
+const Store={ok:true,
+  load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){this.ok=false;return null}},
+  save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){this.ok=false}}};
+function fresh(){return{v:1,facts:{},sessions:[],totalMs:0,best:{sprint:0,chase20:0,streak:0,fpm:0},cards:[],tables:null,pick3:false,div:true,mute:false,
+  life:{correct:0,bolts:0,probes:0,captures:0,labs:0,drills:0,rounds:0},dv:dvFresh()}}
+// Divide the Storm progress (added Dec 1, 2026). Older saves get these defaults.
+function dvFresh(){return{unlocked:1,unlockAll:false,levels:{},skills:{},steps:{},read:{find:0,findMiss:0,keys:0,extra:0},checks:0,caught:0,done:0,algoDone:0}}
+function ensureDv(){
+  if(!S.dv||typeof S.dv!=='object')S.dv=dvFresh();
+  const f=dvFresh();for(const k in f)if(S.dv[k]===undefined||S.dv[k]===null)S.dv[k]=f[k];
+  for(const k in f.read)if(S.dv.read[k]===undefined)S.dv.read[k]=0;
+  for(const k of ['facts','arrays','area','algo','rem','word'])if(!S.dv.skills[k])S.dv.skills[k]={n:0,c:0,chk:0,caught:0};
+  for(const k of ['divide','multiply','subtract','bring'])if(!S.dv.steps[k])S.dv.steps[k]={n:0,w:0};
+}
+let S=Store.load();
+if(!S||S.v!==1)S=fresh();
+{const f=fresh();for(const k in f)if(S[k]===undefined)S[k]=f[k];for(const k in f.life)if(S.life[k]===undefined)S.life[k]=0;for(const k in f.best)if(S.best[k]===undefined)S.best[k]=0}
+ensureDv();
+const persist=()=>Store.save(S);
+
+/* ================= fact stats ================= */
+// ordered stats: S.facts["7x8"]={n,c,ms,fast,w,h}  h = last results, F fast / S slow / W wrong
+function fs(a,b){return S.facts[a+'x'+b]}
+function record(a,b,ok,ms){
+  const k=a+'x'+b;let f=S.facts[k];if(!f)f=S.facts[k]={n:0,c:0,ms:0,fast:0,w:0,h:''};
+  f.n++;if(ok){f.c++;f.ms+=ms;if(ms<FAST)f.fast++}else f.w++;
+  f.h=(f.h+(ok?(ms<FAST?'F':'S'):'W')).slice(-6);
+}
+function pairStat(a,b){ // merge both orders
+  const x=fs(a,b),y=a===b?null:fs(b,a);
+  if(!x&&!y)return null;
+  const m={n:0,c:0,ms:0,fast:0,w:0,h:''};
+  for(const f of [x,y])if(f){m.n+=f.n;m.c+=f.c;m.ms+=f.ms;m.fast+=f.fast;m.w+=f.w}
+  // last result per order; recent = both histories
+  m.h=(x?x.h:'')+'|'+(y?y.h:'');
+  m.lastX=x?x.h.slice(-1):'';m.lastY=y?y.h.slice(-1):'';
+  m.recent=((x?x.h.slice(-3):'')+(y?y.h.slice(-3):''));
+  return m;
+}
+// 0 not tried, 1 missed, 2 slow/learning, 3 fast/mastered
+function status(a,b){
+  const m=pairStat(a,b);if(!m||!m.n)return 0;
+  const lasts=m.lastX+m.lastY;
+  if(lasts.includes('W'))return 1;
+  if((m.recent.match(/W/g)||[]).length>=2)return 1;
+  if(m.fast>=3&&!lasts.includes('S')&&!m.recent.slice(-2).includes('W'))return 3;
+  return 2;
+}
+function isTrouble(a,b){
+  const m=pairStat(a,b);if(!m||!m.n)return false;
+  const st=status(a,b);if(st===3)return false;
+  if(st===1)return true;
+  const avg=m.c?m.ms/m.c:99999;
+  return m.recent.includes('W')||m.recent.includes('S')||avg>FAST;
+}
+function masteredCount(){let n=0;for(let a=1;a<=12;a++)for(let b=a;b<=12;b++)if(status(a,b)===3)n++;return n}
+function tableMastered(t){for(let b=1;b<=12;b++)if(status(t,b)!==3)return false;return true}
+function troubleList(tables){
+  const out=[];
+  for(let a=1;a<=12;a++)for(let b=a;b<=12;b++){
+    if(tables&&!(tables.includes(a)||tables.includes(b)))continue;
+    if(isTrouble(a,b))out.push([a,b]);
+  }return out;
+}
+
+/* ================= settings / home ================= */
+function defaultTables(){
+  // whatever he has mastered + the next one, minimum 2..10
+  let t=[2,3,4,5,6,7,8,9,10];
+  const m=[];for(let i=1;i<=12;i++)if(tableMastered(i))m.push(i);
+  if(m.length){const next=[];for(let i=2;i<=12;i++)if(!tableMastered(i)){next.push(i);break}
+    t=Array.from(new Set([...m.filter(x=>x>1),...next])).sort((a,b)=>a-b);if(t.length<2)t=[2,3,4,5,6,7,8,9,10]}
+  return t;
+}
+if(!Array.isArray(S.tables)||!S.tables.length)S.tables=defaultTables();
+function renderHome(){
+  const tb=$('tables');tb.innerHTML='';
+  for(let i=1;i<=12;i++){const b=document.createElement('button');b.className='tbtn'+(S.tables.includes(i)?' on':'')+(tableMastered(i)?' m':'');
+    b.textContent=i;b.dataset.t=i;b.setAttribute('aria-pressed',S.tables.includes(i));
+    b.onclick=()=>{if(S.tables.includes(i)){if(S.tables.length>1)S.tables=S.tables.filter(x=>x!==i)}else S.tables=[...S.tables,i].sort((a,b)=>a-b);persist();renderHome()};
+    tb.appendChild(b)}
+  $('togPick').classList.toggle('on',!!S.pick3);$('togDiv').classList.toggle('on',!!S.div);
+  $('muteBtn').textContent='Sound: '+(S.mute?'off':'on');
+  $('cardCount').textContent=S.cards.length;$('cardTotal').textContent=CARDS.length;
+  const nl=dvNextLevel();$('divInfo').textContent=nl?'Next up: Level '+(DV_LEVELS.indexOf(nl)+1)+' · '+nl.name:'All 8 levels cleared! Replay any level';
+  const tl=troubleList(S.tables),tlAll=troubleList(null);
+  const n=tl.length||tlAll.length;
+  $('mDrill').disabled=!n;
+  $('drillInfo').textContent=n?n+' tricky fact'+(n>1?'s':''):'none yet: all calm!';
+  $('c20best').textContent=S.best.chase20?'best '+(S.best.chase20/1000).toFixed(1)+'s':'20 facts, beat your time';
+}
+$('togPick').onclick=()=>{S.pick3=!S.pick3;persist();renderHome()};
+$('togDiv').onclick=()=>{S.div=!S.div;persist();renderHome()};
+$('muteBtn').onclick=()=>{S.mute=!S.mute;persist();renderHome();if(!S.mute)sfx('ok')};
+
+/* ================= sound (quiet WebAudio) ================= */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,d,type,vol,slide){const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.05,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+0.02)}
+function noise(d,vol){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*d),buf=c.createBuffer(1,n,c.sampleRate),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=c.createBufferSource(),g=c.createGain(),fl=c.createBiquadFilter();
+  fl.type='lowpass';fl.frequency.value=900;s.buffer=buf;g.gain.value=vol||0.05;s.connect(fl).connect(g).connect(c.destination);s.start()}
+function sfx(k){if(S.mute)return;try{
+  if(k==='ok'){tone(660,.08,'triangle',.045);setTimeout(()=>tone(990,.09,'triangle',.04),55)}
+  else if(k==='bad'){tone(220,.18,'sine',.04,150)}
+  else if(k==='tap'){tone(1200,.025,'square',.012)}
+  else if(k==='probe'){tone(400,.25,'sawtooth',.025,1200)}
+  else if(k==='boom'){noise(.6,.07)}
+  else if(k==='win'){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.16,'triangle',.045),i*110))}
+}catch(e){}}
+
+/* ================= storm cards ================= */
+const CARDS=[
+ {id:'dustdevil',name:'Dust Devil',icon:'dd',how:'Finish your first chase',
+  fact:'Dust devils form on hot, sunny, calm days when air heated by the ground rises and starts to spin. Most are small and only last a minute or two.',
+  test:(r)=>S.life.rounds>=1},
+ {id:'supercell',name:'Supercell',icon:'sc',how:'Get 25 facts right (all-time)',
+  fact:'A supercell is a thunderstorm with a rotating updraft called a mesocyclone. Most strong tornadoes are born from supercells.',
+  test:()=>S.life.correct>=25},
+ {id:'lightning',name:'Lightning',icon:'lt',how:'Get a streak of 10',
+  fact:'A lightning bolt heats the air around it to around 50,000°F, which is about five times hotter than the surface of the Sun!',
+  test:(r)=>r&&r.bestStreak>=10},
+ {id:'thunder',name:'Lightning Counter',icon:'lc',how:'Count 100 lightning strikes (all-time)',
+  fact:'Flash-to-bang: count the seconds between the flash and the thunder, then divide by 5. That is about how many miles away the lightning struck.',
+  test:()=>S.life.bolts>=100},
+ {id:'derecho',name:'Derecho',icon:'de',how:'20+ correct in one Storm Sprint',
+  fact:'A derecho is a long line of storms with powerful straight-line winds. Its wind damage stretches for hundreds of miles, about 400 miles or more.',
+  test:(r)=>r&&r.mode==='sprint'&&r.correct>=20},
+ {id:'wallcloud',name:'Wall Cloud',icon:'wc',how:'Finish Chase 20 in under 60 seconds',
+  fact:'A wall cloud is a lowered cloud hanging under a storm. Chasers watch it closely, because a rotating wall cloud can be where a tornado forms.',
+  test:(r)=>r&&r.mode==='chase20'&&r.done&&r.timeMs<60000},
+ {id:'waterspout',name:'Waterspout',icon:'ws',how:'Finish a Fact Family Lab',
+  fact:'A waterspout is a spinning column of air over water. Many form in calm, fair weather, and the Florida Keys get more than almost anywhere on Earth.',
+  test:()=>S.life.labs>=1},
+ {id:'haboob',name:'Haboob',icon:'hb',how:'Finish a Dust Devil Drill',
+  fact:'A haboob is a giant wall of dust pushed out by a thunderstorm\'s winds. Haboobs can be more than a mile tall and roll across deserts like Arizona\'s.',
+  test:()=>S.life.drills>=1},
+ {id:'hail',name:'Hailstorm',icon:'ha',how:'Get 100 facts right (all-time)',
+  fact:'The biggest hailstone measured in the U.S. fell in Vivian, South Dakota in 2010. It was 8 inches across, about the size of a volleyball!',
+  test:()=>S.life.correct>=100},
+ {id:'probe',name:'Tornado Probe',icon:'pr',how:'Launch 10 probes (5-streaks)',
+  fact:'Scientists have set armored probes right in a tornado\'s path. In 2003 a probe in Manchester, South Dakota measured the air pressure drop inside a huge tornado.',
+  test:()=>S.life.probes>=10},
+ {id:'mammatus',name:'Mammatus Clouds',icon:'ma',how:'Play 10 rounds',
+  fact:'Mammatus clouds look like bubbles or pouches hanging from the bottom of a storm\'s anvil cloud. They often show up around strong thunderstorms.',
+  test:()=>S.life.rounds>=10},
+ {id:'ef5',name:'EF5 Tornado',icon:'ef',how:'Master 40 facts (green)',
+  fact:'The Enhanced Fujita scale rates tornadoes from EF0 to EF5 by the damage they cause. EF5 tornadoes have winds over 200 mph, and they are rare.',
+  test:()=>masteredCount()>=40},
+ {id:'radar',name:'Doppler Radar',icon:'rd',how:'Finish a Divide the Storm level',
+  fact:'Doppler radar sends out short pulses of microwaves and listens for the echo off rain and hail. It can tell if rain is moving toward it or away from it, which helps forecasters spot a storm that is spinning.',
+  test:()=>S.dv&&S.dv.done>=1},
+ {id:'eye',name:'Hurricane Eye',icon:'ey',how:'Finish a Long Division level',
+  fact:'The eye is the calm center of a hurricane. Winds there are light and the sky can even be clear. The strongest winds blow in the eyewall, the ring of storms around the eye.',
+  test:()=>S.dv&&S.dv.algoDone>=1},
+ {id:'spotter',name:'Storm Spotter',icon:'sp',how:'Check your work 20 times in Divide the Storm',
+  fact:'SKYWARN is a National Weather Service program that trains volunteer storm spotters. Spotters report what they see, like hail size or a funnel cloud, to help forecasters send out warnings.',
+  test:()=>S.dv&&S.dv.checks>=20},
+];
+function cardSVG(icon){
+  const funnel=(c1,c2,base)=>`<path d="M14 18 Q42 8 70 18 L58 30 L50 46 L46 62 L44 74 L40 74 L40 62 L36 46 L28 30 Z" fill="${c1}" opacity=".95"/><path d="M22 26 L62 26 M30 40 L54 40 M36 54 L48 54" stroke="${c2}" stroke-width="3" opacity=".7"/>${base||''}`;
+  const cloud=c=>`<ellipse cx="30" cy="20" rx="20" ry="11" fill="${c}"/><ellipse cx="52" cy="18" rx="22" ry="13" fill="${c}"/><ellipse cx="42" cy="26" rx="28" ry="9" fill="${c}"/>`;
+  const bolt=(x,c)=>`<path d="M${x+8} 30 L${x-2} 50 L${x+6} 50 L${x-4} 76 L${x+16} 44 L${x+7} 44 L${x+16} 30 Z" fill="${c||'#ffe25a'}"/>`;
+  const s={
+   dd:funnel('#c9a36a','#8b6a3c','<ellipse cx="42" cy="76" rx="22" ry="5" fill="#a5804f"/>'),
+   sc:`<ellipse cx="42" cy="34" rx="34" ry="18" fill="#5b6b86"/><path d="M8 34 Q42 0 76 34" fill="#7f8fab"/><path d="M34 50 L50 50 L46 72 L40 72 Z" fill="#8c97ad"/>`,
+   lt:cloud('#55627a')+bolt(34),
+   lc:cloud('#55627a')+bolt(22)+`<rect x="46" y="44" width="30" height="30" rx="6" fill="#1b2535" stroke="#ffd23f" stroke-width="2"/><text x="61" y="65" font-size="15" text-anchor="middle" fill="#ffd23f" font-weight="900">5s</text>`,
+   de:`<path d="M2 40 Q42 14 82 40 L82 52 Q42 30 2 52 Z" fill="#4d5d78"/><path d="M8 62 L30 62 M14 70 L44 70 M40 60 L70 60 M50 72 L78 72" stroke="#bfe0ff" stroke-width="4" stroke-linecap="round"/>`,
+   wc:cloud('#4b5870')+`<rect x="28" y="28" width="28" height="18" rx="5" fill="#3a4559"/><path d="M38 46 L46 46 L43 60 L41 60Z" fill="#6c7891"/>`,
+   ws:funnel('#a9c6e8','#6d8fb8','<rect x="6" y="70" width="72" height="12" rx="4" fill="#2e6fb5"/>'),
+   hb:`<path d="M0 78 L0 40 Q20 22 40 32 Q60 18 84 34 L84 78 Z" fill="#c08a4a"/><path d="M0 56 Q42 40 84 56" stroke="#a06c34" stroke-width="5" fill="none"/>`,
+   ha:cloud('#5b6b86')+[[24,46,6],[44,52,8],[60,44,5],[34,66,7],[56,68,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e8f4ff" stroke="#9cc3e8"/>`).join(''),
+   pr:`<rect x="20" y="40" width="44" height="26" rx="6" fill="#ffd23f"/><rect x="28" y="46" width="12" height="8" fill="#1b2535"/><line x1="54" y1="40" x2="62" y2="16" stroke="#cfd8e6" stroke-width="3"/><circle cx="62" cy="15" r="4" fill="#ff5d5d"/><circle cx="28" cy="68" r="6" fill="#222"/><circle cx="56" cy="68" r="6" fill="#222"/>`,
+   ma:`<rect x="4" y="10" width="76" height="14" rx="6" fill="#7e6a8f"/>`+[14,32,50,68].map(x=>`<ellipse cx="${x}" cy="30" rx="10" ry="12" fill="#9c86ad"/>`).join('')+[23,41,59].map(x=>`<ellipse cx="${x}" cy="44" rx="9" ry="10" fill="#b39fc2"/>`).join(''),
+   ef:funnel('#6c7891','#3a4559','<text x="42" y="82" font-size="12" text-anchor="middle" fill="#ffd23f" font-weight="900">EF5</text>'),
+   rd:`<path d="M20 70 L42 46 L64 70 Z" fill="#8c97ad"/><ellipse cx="42" cy="40" rx="20" ry="12" fill="#e8eef7" transform="rotate(-25 42 40)"/><circle cx="42" cy="40" r="3" fill="#ff5d5d"/><path d="M58 22 Q66 30 62 40 M64 14 Q76 28 70 44" stroke="#7be0a0" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+   ey:`<circle cx="42" cy="42" r="34" fill="#55627a"/><path d="M42 42 m-26 0 a26 26 0 1 1 26 26 M42 42 m18 0 a18 18 0 1 0 -18 18" stroke="#bfe0ff" stroke-width="5" fill="none" opacity=".8"/><circle cx="42" cy="42" r="8" fill="#5a7fb0"/>`,
+   sp:`<rect x="14" y="34" width="22" height="16" rx="7" fill="#1b2535" stroke="#cfd8e6" stroke-width="2"/><rect x="48" y="34" width="22" height="16" rx="7" fill="#1b2535" stroke="#cfd8e6" stroke-width="2"/><rect x="34" y="38" width="16" height="7" fill="#cfd8e6"/><circle cx="25" cy="42" r="5" fill="#9fd3ff"/><circle cx="59" cy="42" r="5" fill="#9fd3ff"/><path d="M30 64 L54 64" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>`,
+  };
+  return `<svg viewBox="0 0 84 84" aria-hidden="true">${s[icon]||''}</svg>`;
+}
+function checkCards(r){
+  const got=[];
+  for(const c of CARDS){if(S.cards.includes(c.id))continue;try{if(c.test(r)){S.cards.push(c.id);got.push(c)}}catch(e){}}
+  return got;
+}
+
+/* ================= round engine ================= */
+const MODES={
+  sprint:{label:'Storm Sprint',storm:'tornado'},
+  chase20:{label:'Chase 20',storm:'tornado'},
+  drill:{label:'Dust Devil Drill',storm:'dustdevil'},
+  lab:{label:'Fact Family Lab',storm:'waterspout'},
+};
+const CFG={sprintMs:60000,chaseN:20,drillMax:20,labFamilies:4};
+let R=null; // current round
+let Q=null; // current question
+let typed='';
+let lockUntil=0;
+
+function buildPool(){
+  const pool=[];
+  for(const a of S.tables)for(let b=1;b<=12;b++){pool.push([a,b]);if(!S.tables.includes(b))pool.push([b,a])}
+  return pool;
+}
+function weightOf(a,b){
+  const st=status(a,b);
+  if(st===0)return 2.5;if(st===1)return 6;if(st===2)return isTrouble(a,b)?4:2.5;
+  return (a<=2||b<=2||a===10||b===10)?0.25:0.6;
+}
+function weightedPick(list){
+  let tot=0;const w=list.map(([a,b])=>{const v=weightOf(a,b);tot+=v;return v});
+  let r=Math.random()*tot;for(let i=0;i<list.length;i++){r-=w[i];if(r<=0)return list[i]}return list[list.length-1];
+}
+function recentHas(a,b){return R.recent.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a))}
+
+function startRound(mode){
+  ac();
+  const m=MODES[mode];
+  R={mode,label:m.label,start:now(),paused:0,pauseStart:0,qn:0,correct:0,wrong:0,streak:0,bestStreak:0,
+     retry:[],recent:[],missCount:{},log:[],bolts:0,probes:0,captures:0,done:false,ended:false,maxWind:0,
+     drillFacts:null,drillCleared:new Set(),drillHits:{},families:[],famIdx:0,famStep:0,storm:m.storm,chaseGoal:CFG.chaseN};
+  if(mode==='drill'){
+    let list=troubleList(S.tables);if(!list.length)list=troubleList(null);
+    if(!list.length){toast('No dust devils to chase!');return}
+    R.drillFacts=list;
+  }
+  if(mode==='lab'){
+    const pool=buildPool().filter(([a,b])=>a>1&&b>1&&a<=b);
+    const fam=[];const seen=new Set();let guard=0;
+    while(fam.length<CFG.labFamilies&&guard++<400){const [a,b]=weightedPick(pool);const k=a+'x'+b;if(seen.has(k))continue;seen.add(k);fam.push(Math.random()<.5?[a,b]:[b,a])}
+    R.families=fam;
+  }
+  sceneTo('play');
+  show('play');
+  $('modeLabel').textContent=m.label;
+  $('family').classList.toggle('hidden',mode!=='lab');
+  const usePick=!!S.pick3&&mode!=='lab';
+  $('pad').classList.toggle('hidden',usePick);$('choices').classList.toggle('hidden',!usePick);
+  scene.reset(m.storm);
+  updateHud();
+  nextQuestion();
+}
+function elapsed(){return now()-R.start-R.paused-(R.pauseStart?now()-R.pauseStart:0)}
+function pauseClock(){if(R&&!R.pauseStart)R.pauseStart=now()}
+function resumeClock(){if(R&&R.pauseStart){R.paused+=now()-R.pauseStart;R.pauseStart=0}}
+
+function chooseFact(){
+  // missed facts come back 2-4 questions later
+  const due=R.retry.findIndex(x=>x.due<=R.qn);
+  if(due>=0){const x=R.retry.splice(due,1)[0];return {a:x.a,b:x.b,retry:true}}
+  if(R.mode==='drill'){
+    let list=R.drillFacts.filter(([a,b])=>!R.drillCleared.has(a+'x'+b));
+    if(!list.length)list=R.drillFacts;
+    let f,g=0;do{f=pick(list)}while(list.length>1&&recentHas(f[0],f[1])&&g++<20);
+    return Math.random()<.5?{a:f[0],b:f[1]}:{a:f[1],b:f[0]};
+  }
+  const pool=buildPool();
+  let f,g=0;do{f=weightedPick(pool)}while(recentHas(f[0],f[1])&&g++<30);
+  return {a:f[0],b:f[1]};
+}
+function nextQuestion(){
+  if(!R||R.ended)return;
+  if(R.mode==='lab'){
+    if(R.famIdx>=R.families.length){endRound(true);return}
+    const [a,b]=R.families[R.famIdx];const c=a*b;
+    const steps=a===b?[['x',a,b]]:[['x',a,b],['x',b,a]];
+    if(S.div){steps.push(['d',c,a]);if(a!==b)steps.push(['d',c,b])}
+    R.famSteps=steps;
+    const st=steps[R.famStep];
+    Q=st[0]==='x'?{a:st[1],b:st[2],op:'x',ans:st[1]*st[2]}:{a:st[1],b:st[2],op:'d',ans:st[1]/st[2]};
+    renderFamily();
+  }else{
+    const f=chooseFact();Q={a:f.a,b:f.b,op:'x',ans:f.a*f.b,retry:!!f.retry};
+  }
+  Q.t0=now();R.qn++;
+  R.recent.push([Q.a,Q.b]);if(R.recent.length>3)R.recent.shift();
+  typed='';
+  const p=$('problem');p.textContent=Q.a+(Q.op==='x'?' × ':' ÷ ')+Q.b;
+  p.dataset.a=Q.a;p.dataset.b=Q.b;p.dataset.op=Q.op;p.dataset.ans=Q.ans;p.dataset.qn=R.qn;
+  $('qbox').className='qbox';
+  renderAnswer();
+  if(!$('choices').classList.contains('hidden'))renderChoices();
+}
+function renderFamily(){
+  const [a,b]=R.families[R.famIdx],c=a*b,el=$('family');
+  const lines=R.famSteps.map((s,i)=>{const txt=s[0]==='x'?`${s[1]} × ${s[2]} = ${i<R.famStep?s[1]*s[2]:'?'}`:`${s[1]} ÷ ${s[2]} = ${i<R.famStep?s[1]/s[2]:'?'}`;
+    return `<span class="${i<R.famStep?'done':''}">${txt}</span>`});
+  el.innerHTML=`<span class="y">Family ${R.famIdx+1}/${R.families.length}: ${a}, ${b}, ${c}</span>`+lines.join('');
+}
+function renderChoices(){
+  const a=Q.a,b=Q.b,ans=Q.ans;const set=new Set([ans]);
+  const cand=shuffle([a*(b+1),a*(b-1),(a+1)*b,(a-1)*b,ans+1,ans+2,ans-1,ans+10]).filter(x=>x>0&&x!==ans);
+  for(const c of cand){if(set.size>=3)break;set.add(c)}
+  const el=$('choices');el.innerHTML='';
+  for(const v of shuffle([...set])){const btn=document.createElement('button');btn.textContent=v;btn.dataset.v=v;
+    btn.addEventListener('pointerdown',e=>{e.preventDefault();if(now()<lockUntil||!Q||Q.answered)return;typed=String(v);renderAnswer();submit()});el.appendChild(btn)}
+}
+function renderAnswer(){const a=$('answer');a.textContent=typed;a.classList.toggle('empty',!typed)}
+function press(k){
+  if(!R||R.ended||!Q||Q.answered)return;
+  if(now()<lockUntil)return;
+  if(k==='B'){typed=typed.slice(0,-1);renderAnswer();return}
+  if(k==='E'){if(typed)submit();return}
+  if(typed.length>=3)return;
+  if(typed==='0')typed='';
+  typed+=k;renderAnswer();sfx('tap');
+  if(typed.length>=String(Q.ans).length)submit(); // auto-submit
+}
+function submit(){
+  const q=Q;if(!q||q.answered)return;q.answered=true;
+  const ms=now()-q.t0,val=parseInt(typed,10),ok=val===q.ans;
+  if(q.op==='x')record(q.a,q.b,ok,ms);
+  R.log.push({a:q.a,b:q.b,op:q.op,ok,ms});
+  const fb=$('feedback');
+  if(ok){
+    R.correct++;R.streak++;R.bestStreak=Math.max(R.bestStreak,R.streak);
+    $('qbox').className='qbox ok';fb.innerHTML=ms<FAST?'<span style="color:#7be0a0">Boost!</span>':'<span class="muted">Got it</span>';
+    sfx('ok');scene.boost(R.streak,ms<FAST);
+    R.bolts++;S.life.bolts++;
+    if(R.streak%5===0){R.probes++;S.life.probes++;scene.probe();sfx('probe')}
+    if(R.streak%10===0)scene.heli();
+    R.maxWind=Math.max(R.maxWind,90+R.streak*6+rint(0,9));
+    if(R.mode==='drill'&&ms<FAST){const dk=Math.min(q.a,q.b)+'x'+Math.max(q.a,q.b);R.drillHits[dk]=(R.drillHits[dk]||0)+1;if(R.drillHits[dk]>=2)R.drillCleared.add(dk)}
+    if(R.mode==='lab'){R.famStep++;if(R.famStep>=R.famSteps.length){R.famIdx++;R.famStep=0}}
+    updateHud();persist();
+    lockUntil=now()+110;
+    setTimeout(()=>{if(R&&!R.ended&&Q===q){if(checkEnd())return;nextQuestion();fb.innerHTML=''}},110);
+  }else{
+    R.wrong++;R.streak=0;sfx('bad');scene.hail();
+    const pk=Math.min(q.a,q.b)+'x'+Math.max(q.a,q.b)+q.op;
+    R.missCount[pk]=(R.missCount[pk]||0)+1;
+    const total=q.op==='x'?(pairStat(q.a,q.b)||{w:0}).w:0;
+    const showDots=q.op==='x'&&(R.missCount[pk]>=2||total>=2);
+    $('qbox').className='qbox bad';
+    const sym=q.op==='x'?'×':'÷';
+    $('answer').classList.add('wrong');
+    const ov=$('fbOver');
+    let h=`<div class="right">${q.a} ${sym} ${q.b} = ${q.ans}</div>`+(showDots?'':`<div class="was">you typed ${typed}</div>`);
+    if(showDots){
+      const rows=Math.min(q.a,q.b),cols=Math.max(q.a,q.b);
+      const boxH=$('qbox').clientHeight||200,boxW=$('qbox').clientWidth||300;
+      const d=Math.max(4,Math.min(12,Math.floor((boxH-80)/rows)-2,Math.floor((boxW-40)/cols)-2));
+      h+=`<div id="dots" style="--d:${d}px">`;for(let r=0;r<rows;r++){h+='<div class="row">';for(let c=0;c<cols;c++)h+='<i></i>';h+='</div>'}
+      h+=`<div class="cap">${rows} rows of ${cols} = ${q.ans}</div></div>`;
+    }
+    ov.innerHTML=h;ov.classList.remove('hidden');
+    if(q.op==='x'&&R.mode!=='lab')R.retry.push({a:q.a,b:q.b,due:R.qn+rint(1,3)});
+    if(R.mode==='lab'){R.famStep++;if(R.famStep>=R.famSteps.length){R.famIdx++;R.famStep=0}}
+    updateHud();persist();
+    pauseClock();
+    const hold=showDots?2300:1200;lockUntil=now()+hold;
+    setTimeout(()=>{resumeClock();$('fbOver').classList.add('hidden');$('answer').classList.remove('wrong');if(R&&!R.ended&&Q===q){fb.innerHTML='';if(checkEnd())return;nextQuestion()}},hold);
+  }
+}
+function checkEnd(){
+  if(R.mode==='chase20'&&R.correct>=R.chaseGoal){endRound(true);return true}
+  if(R.mode==='drill'){
+    if(R.drillCleared.size>=R.drillFacts.length||R.qn>=CFG.drillMax){endRound(true);return true}
+  }
+  if(R.mode==='lab'&&R.famIdx>=R.families.length){endRound(true);return true}
+  return false;
+}
+function updateHud(){
+  if(!R)return;
+  $('bolts').textContent='⚡'+R.bolts;
+  const sc=$('streakChip');sc.textContent='x'+R.streak;sc.classList.toggle('hot',R.streak>=5);
+  const t=$('timer');
+  if(R.mode==='sprint'){const left=Math.max(0,CFG.sprintMs-elapsed());t.textContent=Math.ceil(left/1000);t.classList.toggle('low',left<10000)}
+  else if(R.mode==='chase20'){t.textContent=R.correct+'/'+R.chaseGoal+' · '+(elapsed()/1000).toFixed(0)+'s';t.classList.remove('low')}
+  else if(R.mode==='drill'){t.textContent=R.drillCleared.size+'/'+R.drillFacts.length;t.classList.remove('low')}
+  else{t.textContent=Math.min(R.famIdx+1,R.families.length)+'/'+R.families.length;t.classList.remove('low')}
+}
+function tick(){
+  if(R&&!R.ended&&cur==='play'){
+    updateHud();
+    if(R.mode==='sprint'&&elapsed()>=CFG.sprintMs)endRound(true);
+  }
+}
+setInterval(tick,100);
+
+function endRound(done){
+  if(!R||R.ended)return;
+  resumeClock();
+  R.ended=true;R.done=done;$('fbOver').classList.add('hidden');$('answer').classList.remove('wrong');R.timeMs=elapsed();Q=null;lockUntil=0;
+  const mult=R.log.filter(x=>x.op==='x');
+  const answered=R.log.length;
+  if(!done&&answered===0){R=null;goHome();return}
+  const mins=Math.max(R.timeMs,1)/60000;
+  R.fpm=R.correct/mins;
+  // personal bests
+  const pbs=[];
+  if(done){
+    if(R.mode==='sprint'&&R.correct>S.best.sprint){if(S.best.sprint)pbs.push('Most facts in a Storm Sprint: '+R.correct);S.best.sprint=R.correct}
+    if(R.mode==='chase20'&&(!S.best.chase20||R.timeMs<S.best.chase20)){if(S.best.chase20)pbs.push('Fastest Chase 20: '+(R.timeMs/1000).toFixed(1)+'s');S.best.chase20=R.timeMs}
+    if(R.mode==='drill')S.life.drills++;
+    if(R.mode==='lab')S.life.labs++;
+  }
+  if(R.bestStreak>S.best.streak){if(S.best.streak)pbs.push('Longest streak: '+R.bestStreak);S.best.streak=R.bestStreak}
+  if(R.mode==='sprint'&&done&&R.fpm>S.best.fpm){if(S.best.fpm)pbs.push('Fastest speed: '+R.fpm.toFixed(1)+' facts/min');S.best.fpm=R.fpm}
+  S.life.correct+=R.correct;S.life.rounds++;S.life.captures+=R.captures+(done?1:0);
+  S.totalMs+=R.timeMs;
+  const avgMs=R.log.filter(x=>x.ok).reduce((s,x)=>s+x.ms,0)/Math.max(1,R.correct);
+  S.sessions.push({d:Date.now(),mode:R.mode,correct:R.correct,total:answered,ms:Math.round(R.timeMs),avg:Math.round(avgMs),streak:R.bestStreak,tables:S.tables.slice()});
+  if(S.sessions.length>200)S.sessions=S.sessions.slice(-200);
+  const newCards=checkCards(R);
+  persist();
+  scene.capture();sfx('win');
+  showReport(pbs,newCards,mult);
+}
+
+/* ================= report ================= */
+function showReport(pbs,newCards,mult){
+  const r=R;
+  const acc=r.log.length?Math.round(100*r.correct/r.log.length):0;
+  const stormName={tornado:'Supercell tornado',dustdevil:'Dust devil',waterspout:'Waterspout'}[r.storm];
+  const timeTxt=(r.timeMs/1000).toFixed(1)+'s';
+  const fast=r.log.filter(x=>x.ok&&x.ms<FAST).length;
+  const title=r.done?(r.mode==='drill'?'Dust devils tamed!':'Storm captured!'):'Chase stopped';
+  let h=`<h2>${title}</h2><div class="sub">${r.label}${r.mode==='chase20'?' · '+timeTxt:''}</div>
+  <div class="stats">
+   <div class="stat"><b id="rCorrect">${r.correct}</b><span>facts right</span></div>
+   <div class="stat"><b id="rFpm">${r.fpm.toFixed(1)}</b><span>facts / min</span></div>
+   <div class="stat"><b id="rStreak">${r.bestStreak}</b><span>best streak</span></div>
+   <div class="stat"><b>${acc}%</b><span>accuracy</span></div>
+  </div>`;
+  for(const p of pbs)h+=`<div class="pb">NEW PERSONAL BEST! ${p}</div>`;
+  h+=`<div class="datarep" id="dataReport">STORM DATA REPORT: STORM CHASERS<br>
+   Target ........ ${stormName}<br>
+   Chase time .... ${timeTxt}<br>
+   Lightning count ${r.bolts} strikes<br>
+   Probes launched ${r.probes}<br>
+   Fast answers .. ${fast} under 3 sec<br>
+   Peak wind ..... ${r.correct?r.maxWind:0} mph (probe reading)</div>`;
+  if(newCards.length){h+=`<h3 style="margin:14px 0 6px">New storm card${newCards.length>1?'s':''}!</h3><div class="cards">`+newCards.map(c=>cardHTML(c,true,true)).join('')+'</div>'}
+  h+=`<h3 style="margin:14px 0 6px">Fact Map</h3>`+mapHTML(new Set(mult.map(x=>Math.min(x.a,x.b)+'x'+Math.max(x.a,x.b))));
+  h+=`<div class="btnrow"><button id="rHome">Home</button><button class="primary" id="rAgain">Chase again!</button></div>`;
+  $('reportBody').innerHTML=h;
+  wireMap($('reportBody'));
+  $('rHome').onclick=goHome;
+  $('rAgain').onclick=()=>{const m=r.mode;if(m==='drill'&&!troubleList(null).length){goHome();return}startRound(m)};
+  show('report');
+  setTimeout(()=>{const b=$('rAgain');if(b)b.focus({preventScroll:true})},50);
+}
+function mapHTML(highlight){
+  let h='<div class="map" id="factMap"><div></div>';
+  for(let c=1;c<=12;c++)h+=`<div class="h">${c}</div>`;
+  for(let r=1;r<=12;r++){h+=`<div class="h">${r}</div>`;
+    for(let c=1;c<=12;c++){const st=status(r,c);const hl=highlight&&highlight.has(Math.min(r,c)+'x'+Math.max(r,c));
+      h+=`<button class="st${st}" data-a="${r}" data-b="${c}" data-st="${st}" aria-label="${r} times ${c}" style="${hl?'box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)':''}">${st===0?'':r*c}</button>`}}
+  h+='</div><div class="legend"><span><i class="st0"></i>not tried</span><span><i class="st1"></i>missed</span><span><i class="st2"></i>slow / still learning</span><span><i class="st3"></i>fast (mastered)</span></div><div id="mapInfo" class="muted">Tap a square to see that fact</div>';
+  return h;
+}
+function wireMap(root){
+  const m=root.querySelector('#factMap');if(!m)return;
+  m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    m.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    const a=+b.dataset.a,c=+b.dataset.b,p=pairStat(a,c);
+    const words=['not tried yet','missed lately','slow or still learning','fast: mastered!'][status(a,c)];
+    let t=`${a} × ${c} = ${a*c} · ${words}`;
+    if(p&&p.n)t+=` · ${p.c}/${p.n} right`+(p.c?`, avg ${(p.ms/p.c/1000).toFixed(1)}s`:'');
+    root.querySelector('#mapInfo').textContent=t});
+}
+function cardHTML(c,unlocked,isNew){
+  if(!unlocked)return `<div class="card locked">${cardSVG(c.icon)}<b>???</b><p>Unlock: ${c.how}</p></div>`;
+  return `<div class="card${isNew?' new':''}" data-card="${c.id}">${cardSVG(c.icon)}<b>${c.name}</b><p>${c.fact}</p></div>`;
+}
+
+/* ================= other screens ================= */
+let cur='home';
+function show(id){for(const s of ['home','play','report','cardsScreen','mapScreen','parent','dplay','divMenu','newsScreen'])$(s).classList.toggle('hidden',s!==id);cur=id;
+  if(id==='play'||id==='home'||id==='dplay')requestAnimationFrame(()=>{scene.resize();homeArt.resize()});window.scrollTo(0,0)}
+function goHome(){R=null;Q=null;D=null;P=null;renderHome();show('home')}
+$('goBtn').onclick=()=>startRound('sprint');
+$('mChase20').onclick=()=>startRound('chase20');
+$('mDrill').onclick=()=>startRound('drill');
+$('mLab').onclick=()=>startRound('lab');
+$('quitBtn').onclick=()=>{if(R&&!R.ended)endRound(false)};
+$('cardsBtn').onclick=()=>{
+  $('cardsBody').innerHTML=`<h2>Storm Cards</h2><div class="sub">${S.cards.length} of ${CARDS.length} collected</div><div class="cards">`+
+   CARDS.map(c=>cardHTML(c,S.cards.includes(c.id))).join('')+`</div><div class="btnrow"><button class="primary" id="cBack">Back</button></div>`;
+  $('cBack').onclick=goHome;show('cardsScreen')};
+$('mapBtn').onclick=()=>{
+  $('mapBody').innerHTML=`<h2>Fact Map</h2><div class="sub">${masteredCount()} of 78 facts mastered</div>`+mapHTML()+`<div class="btnrow"><button class="primary" id="mBack">Back</button></div>`;
+  wireMap($('mapBody'));$('mBack').onclick=goHome;show('mapScreen')};
+$('parentBtn').onclick=showParent;
+function showParent(){
+  let h=`<h2>Parent corner</h2><div class="sub">Total practice: <b id="pMinutes">${(S.totalMs/60000).toFixed(1)}</b> min · ${S.sessions.length} rounds · ${masteredCount()}/78 facts mastered${Store.ok?'':' · (progress not saved: storage unavailable)'}</div>`;
+  h+='<div class="panel"><h3>By table</h3><table class="pt" id="pTables"><tr><th>Table</th><th>Accuracy</th><th>Avg time</th><th>Tries</th><th>Mastered</th></tr>';
+  for(let t=1;t<=12;t++){let n=0,c=0,ms=0,mast=0;
+    for(let b=1;b<=12;b++){for(const f of [fs(t,b),t===b?null:fs(b,t)])if(f){n+=f.n;c+=f.c;ms+=f.ms}if(status(t,b)===3)mast++}
+    const acc=n?Math.round(100*c/n):null;
+    h+=`<tr><td><b>${t}s</b></td><td>${acc===null?'<span class="muted">-</span>':`<span class="bar" style="width:${Math.max(4,acc*0.6)}px;background:${acc>=90?'#34c76f':acc>=70?'#ffd23f':'#ff5d5d'}"></span> ${acc}%`}</td><td>${c?(ms/c/1000).toFixed(1)+'s':'-'}</td><td>${n}</td><td>${mast}/12</td></tr>`}
+  h+='</table></div>';
+  const tl=troubleList(null).map(([a,b])=>{const p=pairStat(a,b);return{a,b,p,acc:p.c/p.n,avg:p.c?p.ms/p.c:99999}}).sort((x,y)=>x.acc-y.acc||y.avg-x.avg);
+  h+=`<div class="panel"><h3>Trouble facts (${tl.length})</h3><div id="pTrouble">`+(tl.length?tl.slice(0,30).map(x=>`<span class="tog" style="display:inline-block;margin:3px">${x.a}×${x.b} · ${x.p.c}/${x.p.n}${x.p.c?' · '+(x.avg/1000).toFixed(1)+'s':''}</span>`).join(''):'<span class="muted">None right now.</span>')+'</div></div>';
+  const names={sprint:'Storm Sprint',chase20:'Chase 20',drill:'Dust Devil Drill',lab:'Fact Family Lab',divide:'Divide the Storm'};
+  h+='<div class="panel"><h3>Last 10 sessions</h3><table class="pt" id="pSessions"><tr><th>When</th><th>Mode</th><th>Right</th><th>Time</th><th>Avg</th></tr>';
+  const last=S.sessions.slice(-10).reverse();
+  if(!last.length)h+='<tr><td colspan="5" class="muted">No sessions yet.</td></tr>';
+  for(const s of last){const d=new Date(s.d);h+=`<tr><td>${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})} ${d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</td><td>${s.mode==='divide'?'Divide: '+((DV_LEVELS.find(l=>l.id===s.lvl)||{}).name||''):(names[s.mode]||s.mode)}</td><td>${s.correct}/${s.total}</td><td>${(s.ms/1000).toFixed(0)}s</td><td>${s.avg?(s.avg/1000).toFixed(1)+'s':'-'}</td></tr>`}
+  h+='</table></div>';
+  h+=dvParentHTML();
+  h+=`<div class="btnrow"><button id="pReset" class="danger">Reset progress</button><button class="primary" id="pBack">Back</button></div>`;
+  $('parentBody').innerHTML=h;
+  $('pBack').onclick=goHome;
+  $('pUnlockAll').onclick=()=>{S.dv.unlockAll=!S.dv.unlockAll;persist();showParent()};
+  const rb=$('pReset');let armed=false;
+  rb.onclick=()=>{if(!armed){armed=true;rb.textContent='Tap again to erase everything';setTimeout(()=>{armed=false;if(rb.isConnected)rb.textContent='Reset progress'},4000);return}
+    const mute=S.mute;S=fresh();ensureDv();S.mute=mute;S.tables=defaultTables();persist();toast('Progress reset');showParent()};
+  show('parent');
+}
+let toastT=0;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* ================= input ================= */
+$('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
+  b.classList.add('press');setTimeout(()=>b.classList.remove('press'),90);press(b.dataset.k)});
+document.addEventListener('keydown',e=>{
+  if(cur==='play'){
+    if(e.key>='0'&&e.key<='9'){e.preventDefault();press(e.key);return}
+    if(e.key==='Backspace'){e.preventDefault();press('B');return}
+    if(e.key==='Enter'){e.preventDefault();press('E');return}
+    if(e.key==='Escape'){if(R&&!R.ended)endRound(false);return}
+  }else if(cur==='dplay'){
+    if(e.key>='0'&&e.key<='9'){e.preventDefault();dpress(e.key);return}
+    if(e.key==='Backspace'){e.preventDefault();dpress('B');return}
+    if(e.key==='Enter'){e.preventDefault();dpress('E');return}
+    if(e.key==='c'||e.key==='C'){e.preventDefault();dpress('C');return}
+    if(e.key==='Escape'){if(D&&!D.ended)endDiv(false);return}
+  }else if(cur==='home'&&(e.key==='Enter'||e.key===' ')&&document.activeElement===document.body){e.preventDefault();startRound('sprint')}
+});
+
+/* ================= storm scene (canvas, non-blocking) ================= */
+const scene=(()=>{
+  const cv=$('scene'),ctx=cv.getContext('2d');let W=300,H=150,dpr=1;
+  let t=0,speed=1,boostV=0,truckBump=0,gap=0.85,kind='tornado',flash=0,bolt=null,captured=0,capT=0;
+  let parts=[],probes=[],hails=[],heli=null,roadOff=0,lastT=now();
+  function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  addEventListener('resize',()=>{resize();homeArt.resize()});
+  function reset(k){kind=k;gap=0.85;parts=[];probes=[];hails=[];heli=null;flash=0;bolt=null;captured=0;capT=0;boostV=0;resize()}
+  function boost(streak,fast,stepOverride){boostV=Math.min(3.2,boostV+(fast?1.3:0.7)+Math.min(streak,10)*0.06);truckBump=1;
+    const step=stepOverride!==undefined?stepOverride:(R&&R.mode==='chase20')?0.05:(R&&R.mode==='lab')?0.07:0.045;
+    gap=Math.max(0,gap-step*(fast?1.2:0.8)-Math.min(streak,10)*0.003);
+    if(Math.random()<0.75||streak%3===0)strike();
+    for(let i=0;i<(fast?10:5)+Math.min(streak,10);i++)parts.push({x:W*0.17,y:H*0.82,vx:rand(-3,-.5)*(1+boostV*.3),vy:rand(-1.6,.2),l:rand(.4,.9),c:kind==='waterspout'?'#bfe0ff':'#c9a36a'});
+    if(gap<=0.02)intercept();
+  }
+  function strike(){const x=rand(W*.35,W*.95);const pts=[[x,H*.12]];let y=H*.12,cx=x;while(y<H*.72){y+=rand(8,18);cx+=rand(-10,10);pts.push([cx,y])}bolt={pts,l:1};flash=Math.max(flash,.35)}
+  function probe(){probes.push({x:W*0.2,y:H*0.8,l:1})}
+  function heliFn(){heli={x:-60,y:H*0.18}}
+  function hail(){for(let i=0;i<14;i++)hails.push({x:rand(0,W),y:rand(-40,0),vy:rand(2,4),r:rand(2,4),l:1})}
+  function intercept(){captured=1;capT=1.2;flash=.8;if(R){R.captures++}sfx('boom');setTimeout(()=>{gap=0.9},700)}
+  function capture(){flash=.6}
+  function stormX(){return W*0.24+gap*W*0.66+40}
+  function drawFunnel(x,base,top,w,c1,c2,sway){
+    const n=16;for(let i=0;i<n;i++){const f=i/n,y=base-(base-top)*f,ww=w*(0.18+0.82*Math.pow(f,1.6)),ox=Math.sin(t*2.2+f*4)*sway*(1-f*0.5);
+      ctx.fillStyle=i%2?c1:c2;ctx.globalAlpha=0.85;ctx.beginPath();ctx.ellipse(x+ox,y,ww,Math.max(2,H*0.025),0,0,Math.PI*2);ctx.fill()}
+    ctx.globalAlpha=1;
+    for(let i=0;i<10;i++){const a=t*4+i*0.63,r=w*0.5+Math.sin(i)*6;ctx.fillStyle=c2;ctx.fillRect(x+Math.cos(a)*r,base-4+Math.sin(a)*r*0.25-rand(0,8),3,3)}
+  }
+  function drawTruck(x,y,s){
+    const wob=Math.sin(t*20)*0.6*(speed>1.5?1:0.3);y+=wob;
+    ctx.fillStyle='#f2f5fa';ctx.fillRect(x-30*s,y-18*s,46*s,16*s);
+    ctx.fillStyle='#ff9f1c';ctx.fillRect(x+16*s,y-14*s,16*s,12*s);ctx.fillRect(x-30*s,y-8*s,46*s,4*s);
+    ctx.fillStyle='#9fd3ff';ctx.fillRect(x+19*s,y-12*s,9*s,6*s);
+    ctx.fillStyle='#1b2535';ctx.font=`900 ${Math.max(6,5.5*s)}px system-ui`;ctx.fillText('STORM CHASERS',x-28*s,y-11*s);
+    // roof gear: anemometer
+    ctx.strokeStyle='#cfd8e6';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-10*s,y-18*s);ctx.lineTo(x-10*s,y-27*s);ctx.stroke();
+    const a=t*(6+speed*6);for(let i=0;i<3;i++){const aa=a+i*2.09;ctx.beginPath();ctx.moveTo(x-10*s,y-27*s);ctx.lineTo(x-10*s+Math.cos(aa)*6*s,y-27*s+Math.sin(aa)*2*s);ctx.stroke()}
+    ctx.fillStyle='#ff5d5d';ctx.fillRect(x+2*s,y-21*s,8*s,3*s);// light bar
+    if(Math.sin(t*12)>0){ctx.fillStyle='rgba(255,93,93,.35)';ctx.beginPath();ctx.arc(x+6*s,y-20*s,7*s,0,7);ctx.fill()}
+    for(const wx of [x-20*s,x+22*s]){ctx.fillStyle='#111';ctx.beginPath();ctx.arc(wx,y,6*s,0,7);ctx.fill();ctx.strokeStyle='#888';ctx.beginPath();const r=t*speed*10;ctx.moveTo(wx+Math.cos(r)*4*s,y+Math.sin(r)*4*s);ctx.lineTo(wx-Math.cos(r)*4*s,y-Math.sin(r)*4*s);ctx.stroke()}
+  }
+  function frame(){
+    const tn=now(),dt=Math.min(0.05,(tn-lastT)/1000);lastT=tn;
+    if((cur==='play'||cur==='dplay')&&W>0){
+      t+=dt;boostV*=Math.pow(0.25,dt);speed=1+boostV;truckBump*=Math.pow(0.05,dt);
+      if(R&&!R.ended&&!captured)gap=Math.min(0.95,gap+dt*0.006); // storm keeps moving
+      roadOff=(roadOff+dt*120*speed)%40;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const ground=H*0.72;
+      const sky=ctx.createLinearGradient(0,0,0,ground);
+      if(kind==='dustdevil'){sky.addColorStop(0,'#5a7fb0');sky.addColorStop(1,'#d8b98a')}
+      else{sky.addColorStop(0,'#1d2433');sky.addColorStop(1,'#56627a')}
+      ctx.fillStyle=sky;ctx.fillRect(0,0,W,ground);
+      // clouds
+      if(kind!=='dustdevil'){ctx.fillStyle='#2b3446';for(let i=0;i<7;i++){const cx=((i*W/5)-(t*8*speed)%(W/5)*0+((i*137)%W)-t*6)%(W+120);ctx.beginPath();ctx.ellipse((cx+W+120)%(W+120)-60,H*0.1+(i%3)*6,70,22,0,0,7);ctx.fill()}}
+      // ground
+      if(kind==='waterspout'){ctx.fillStyle='#24578f';ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle='#3b6e4a';ctx.fillRect(0,H*0.78,W,H*0.22)}
+      else{ctx.fillStyle=kind==='dustdevil'?'#b8925b':'#3b6e4a';ctx.fillRect(0,ground,W,H-ground)}
+      ctx.fillStyle='#2d2f36';ctx.fillRect(0,H*0.8,W,H*0.12);
+      ctx.fillStyle='#ffd23f';for(let x=-roadOff;x<W;x+=40)ctx.fillRect(x,H*0.855,20,3);
+      // storm
+      const sx=stormX();
+      if(kind==='dustdevil')drawFunnel(sx,ground+4,H*0.25,H*0.22,'#c9a36a','#a5804f',8);
+      else if(kind==='waterspout'){drawFunnel(sx,ground+2,H*0.14,H*0.2,'#a9c6e8','#7f9cc2',6);ctx.fillStyle='#4b5870';ctx.beginPath();ctx.ellipse(sx,H*0.12,W*0.22,H*0.08,0,0,7);ctx.fill()}
+      else{ctx.fillStyle='#3a4559';ctx.beginPath();ctx.ellipse(sx,H*0.12,W*0.26,H*0.1,0,0,7);ctx.fill();drawFunnel(sx,ground+2,H*0.16,H*0.24,'#6c7891','#8590a6',7)}
+      // probes
+      for(const p of probes){p.x+=dt*W*0.5;if(p.x>sx-10){p.l-=dt*2}ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle='#ffd23f';ctx.fillRect(p.x-6,p.y-7,12,7);ctx.fillStyle='#ff5d5d';ctx.fillRect(p.x+3,p.y-13,2,6);ctx.globalAlpha=1}
+      probes=probes.filter(p=>p.l>0);
+      // truck
+      const s=clamp(H/160,0.8,1.8);
+      drawTruck(W*0.17+truckBump*14,H*0.86,s);
+      // particles
+      for(const p of parts){p.x+=p.vx*60*dt;p.y+=p.vy*60*dt;p.l-=dt;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)}
+      ctx.globalAlpha=1;parts=parts.filter(p=>p.l>0);if(parts.length>160)parts.splice(0,parts.length-160);
+      // hail
+      for(const h of hails){h.vy+=dt*20;h.y+=h.vy*60*dt*0.5;if(h.y>H*0.9){h.vy*=-0.4;h.y=H*0.9;h.l-=0.35}ctx.fillStyle='#e8f4ff';ctx.beginPath();ctx.arc(h.x,h.y,h.r,0,7);ctx.fill()}
+      hails=hails.filter(h=>h.l>0);
+      // helicopter
+      if(heli){heli.x+=dt*W*0.35;const hx=heli.x,hy=heli.y;ctx.fillStyle='#e8eef7';ctx.beginPath();ctx.ellipse(hx,hy,14,7,0,0,7);ctx.fill();ctx.fillRect(hx-30,hy-2,18,3);
+        ctx.strokeStyle='#e8eef7';ctx.lineWidth=2;ctx.beginPath();const rw=Math.abs(Math.sin(t*40))*22;ctx.moveTo(hx-rw,hy-10);ctx.lineTo(hx+rw,hy-10);ctx.stroke();if(hx>W+60)heli=null}
+      // lightning
+      if(bolt){ctx.strokeStyle=`rgba(255,240,150,${bolt.l})`;ctx.lineWidth=2.5;ctx.beginPath();bolt.pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();bolt.l-=dt*4;if(bolt.l<=0)bolt=null}
+      if(flash>0){ctx.fillStyle=`rgba(255,255,255,${flash*0.5})`;ctx.fillRect(0,0,W,H);flash-=dt*2}
+      // distance meter
+      ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(10,8,W*0.42,10);ctx.fillStyle='#ffd23f';ctx.fillRect(10,8,W*0.42*(1-gap/0.95),10);
+      ctx.fillStyle='#fff';ctx.font='700 11px system-ui';ctx.fillText(captured?'INTERCEPT!':'closing in…',14,30);
+      if(capT>0){capT-=dt;ctx.fillStyle=`rgba(255,210,63,${Math.min(1,capT)})`;ctx.font=`900 ${Math.round(H*0.16)}px system-ui`;ctx.textAlign='center';ctx.fillText('INTERCEPT!',W/2,H*0.5);ctx.textAlign='left';if(capT<=0)captured=0}
+    }
+    if(cur==='home')homeArt.draw(dt);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return {reset,boost,probe,heli:heliFn,hail,capture,resize};
+})();
+const homeArt=(()=>{
+  const cv=$('homeArt'),ctx=cv.getContext('2d');let W=300,H=120,dpr=1,t=0;
+  function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  function draw(dt){t+=dt;if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5a7fb0');g.addColorStop(1,'#d8b98a');ctx.fillStyle=g;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(0,0,W,H,16):ctx.rect(0,0,W,H);ctx.fill();
+    ctx.fillStyle='#b8925b';ctx.fillRect(0,H*0.75,W,H*0.25);
+    const x=W*0.62+Math.sin(t*0.7)*W*0.08;
+    for(let i=0;i<14;i++){const f=i/14,y=H*0.8-H*0.6*f,w=H*0.3*(0.15+0.85*f*f),ox=Math.sin(t*2.4+f*5)*6;ctx.fillStyle=i%2?'#c9a36a':'#a5804f';ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(x+ox,y,w,4,0,0,7);ctx.fill()}
+    ctx.globalAlpha=1;ctx.fillStyle='#f2f5fa';const tx=W*0.18+Math.sin(t*3)*2;ctx.fillRect(tx-26,H*0.68,40,14);ctx.fillStyle='#ff9f1c';ctx.fillRect(tx+14,H*0.71,14,11);
+    ctx.fillStyle='#111';ctx.beginPath();ctx.arc(tx-16,H*0.83,5,0,7);ctx.arc(tx+20,H*0.83,5,0,7);ctx.fill()}
+  return {resize,draw};
+})();
+
+/* ================= DIVIDE THE STORM (division mode, added Dec 1, 2026) =================
+   TEKS: 3.4J review (facts), 4.4E (arrays, area models, equations), 4.4F (standard algorithm), 4.4H (word problems, remainders).
+   No timer. Careful (first-try) answers power the truck; "check" = multiply back for a bonus star. */
+const DV_SKILLS={
+  facts:{name:'Division facts',teks:'3.4J review'},
+  arrays:{name:'Arrays & equal groups',teks:'4.4E'},
+  area:{name:'Area model',teks:'4.4E'},
+  algo:{name:'Long division (standard algorithm)',teks:'4.4F'},
+  rem:{name:'Remainders',teks:'4.4F'},
+  word:{name:'Word problems',teks:'4.4H'}};
+const DV_STEPS={divide:'Divide',multiply:'Multiply',subtract:'Subtract',bring:'Bring down'};
+const DV_LEVELS=[
+  {id:'facts',name:'Fact Families',skill:'facts',n:10,desc:'56 ÷ 8: use the × facts you know'},
+  {id:'arrays',name:'Equal Groups',skill:'arrays',n:8,desc:'Arrays and fair shares'},
+  {id:'area',name:'Area Model',skill:'area',n:8,desc:'Split into friendly parts'},
+  {id:'ld1',name:'Long Division: Guided',skill:'algo',n:4,fade:0,desc:'Divide, multiply, subtract, bring down'},
+  {id:'ld2',name:'Long Division: Less Help',skill:'algo',n:4,fade:1,desc:'3- and 4-digit numbers'},
+  {id:'ld3',name:'Long Division: Solo',skill:'algo',n:3,fade:2,desc:'4-digit numbers on your own'},
+  {id:'rem',name:'Remainders',skill:'rem',n:8,desc:'Answer with R for left over'},
+  {id:'word',name:'Storm Stories',skill:'word',n:6,desc:'Word problems: read it slowly'},
+];
+Object.assign(CFG,{dvReadMin:5000,dvReadPerWord:220,dvReadMax:11000,dvNextMs:900,dvPass:0.7});
+let D=null,P=null,dLock=0,dActShown=0,dOptSig='';
+
+function dvUnlocked(i){return S.dv.unlockAll||i<S.dv.unlocked}
+function dvNextLevel(){for(let i=0;i<DV_LEVELS.length;i++){const L=DV_LEVELS[i],st=S.dv.levels[L.id];if(!st||!st.passed)return dvUnlocked(i)?L:DV_LEVELS[Math.max(0,S.dv.unlocked-1)]}return null}
+function sceneTo(where){const cv=$('scene');
+  if(where==='div'){if(cv.parentNode!==$('dLeft'))$('dLeft').insertBefore(cv,$('dWork'))}
+  else{const l=document.querySelector('#play .left');if(cv.parentNode!==l)l.insertBefore(cv,$('qbox'))}}
+
+/* ---------- small builders ---------- */
+const DIGW=v=>String(v).length;
+function dotsHTML(rows,cols,extra,cap){
+  const w=Math.min(14,Math.max(6,Math.floor(280/Math.max(cols,extra||0,1))-3));
+  let h=`<div class="dots" style="--d:${w}px">`;
+  for(let r=0;r<rows;r++){h+='<div class="row">';for(let c=0;c<cols;c++)h+='<i></i>';h+='</div>'}
+  if(extra){h+='<div class="row">';for(let c=0;c<extra;c++)h+='<i class="x"></i>';h+='</div>'}
+  if(cap)h+=`<div class="cap">${cap}</div>`;
+  return h+'</div>';
+}
+function chkDiv(qid,rid,d,T){return{
+  text:v=>`Multiply back: ${+v[qid]} × ${d}`+(rid?` + ${+v[rid]}`:'')+' = ?',
+  val:v=>(+v[qid])*d+(rid?+v[rid]:0),goal:T}}
+const numStep=(o)=>Object.assign({type:'num'},o);
+
+/* ---------- long division plan ---------- */
+function ldPlan(T,d){
+  const Dg=String(T).split('').map(Number),n=Dg.length;
+  let k=0,cur=Dg[0];while(cur<d&&k<n-1){k++;cur=cur*10+Dg[k]}
+  const stages=[];
+  for(let i=k;i<n;i++){
+    const qd=Math.floor(cur/d),prod=qd*d,diff=cur-prod;
+    const w=stages.length?DIGW(stages[stages.length-1].diff)+1:k+1;
+    stages.push({i,cur,qd,prod,diff,w,bd:i<n-1?Dg[i+1]:null});
+    if(i<n-1)cur=diff*10+Dg[i+1];
+  }
+  return{Dg,n,k,stages,q:Math.floor(T/d),r:T%d};
+}
+function genLDNums(o){
+  for(let g=0;g<500;g++){
+    const d=rint(o.minD,o.maxD),nd=pick(o.digits),lo=10**(nd-1),hi=10**nd-1;let T;
+    if(o.rem){T=rint(lo,hi);if(T%d===0)continue}
+    else{const q=rint(Math.ceil(lo/d),Math.floor(hi/d));T=q*d}
+    const plan=ldPlan(T,d);
+    if(!o.allowShort&&plan.k>0)continue;
+    if(!o.allowZero&&plan.stages.some(s=>s.qd===0))continue;
+    return{T,d,plan};
+  }
+  return{T:84,d:4,plan:ldPlan(84,4)};
+}
+function ldProblem(o,fade,withR,skill,variant){
+  const {T,d,plan}=genLDNums(o);const steps=[];
+  plan.stages.forEach((s,si)=>{
+    const first=si===0&&plan.k>0;
+    steps.push(numStep({stat:'divide',fields:[{id:'q'+s.i,ans:s.qd,w:1}],grid:true,
+      prompt:fade===0?(first?`${d} won't fit in ${plan.Dg[0]}, so use ${s.cur}. How many ${d}s fit in ${s.cur}?`:`Divide: how many ${d}s fit in ${s.cur}?`):fade===1?'Divide.':'Your turn: next number?',
+      explain:()=>s.qd===0?`${d} is bigger than ${s.cur}, so 0 fit. Write 0 on top.`:`${d} × ${s.qd} = ${s.prod} fits in ${s.cur}. ${d} × ${s.qd+1} = ${d*(s.qd+1)} is too big. So ${s.qd} goes on top.`}));
+    steps.push(numStep({stat:'multiply',fields:[{id:'m'+s.i,ans:s.prod,w:s.w}],grid:true,
+      prompt:fade===0?`Multiply: ${s.qd} × ${d} = ?`:fade===1?'Multiply.':'Your turn: next number?',
+      explain:()=>`Multiply: ${s.qd} × ${d} = ${s.prod}. Write it under ${s.cur}.`}));
+    steps.push(numStep({stat:'subtract',fields:[{id:'s'+s.i,ans:s.diff,w:s.w}],grid:true,
+      prompt:fade===0?`Subtract: ${s.cur} − ${s.prod} = ?`:fade===1?'Subtract.':'Your turn: next number?',
+      explain:()=>`Subtract: ${s.cur} − ${s.prod} = ${s.diff}.`}));
+    if(s.bd!==null)steps.push(numStep({stat:'bring',fields:[{id:'b'+s.i,ans:s.bd,w:1}],grid:true,bringIdx:s.i+1,
+      prompt:fade===0?'Bring down the next digit. Which digit comes down?':fade===1?'Bring down.':'Your turn: next number?',
+      explain:()=>`Bring down the next digit: ${s.bd}. Now we have ${s.diff*10+s.bd}.`}));
+  });
+  const q=plan.q,r=plan.r;
+  steps.push(numStep({final:true,fields:withR?[{id:'aq',ans:q},{id:'ar',ans:r}]:[{id:'aq',ans:q}],
+    prompt:withR?'Write the answer: the number on top, then the remainder (what is left at the bottom).':'Write the answer: read the number on top.',
+    check:chkDiv('aq',withR?'ar':null,d,T),
+    explain:()=>`${T} ÷ ${d} = ${q}${withR?' R '+r:''}. The answer is the number on top${withR?', and the remainder is the number left at the bottom':''}.`}));
+  return{skill,variant,T,d,plan,fade,withR,steps,view:viewLD};
+}
+
+/* ---------- generators per variant ---------- */
+function dvFactPair(same){
+  if(same)return same;
+  const m=[];for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)if(status(a,b)===3)m.push([a,b]);
+  const t=[];for(const a of S.tables)if(a>=2&&a<=10)for(let b=2;b<=10;b++){t.push([a,b]);t.push([b,a])}
+  const all=[];for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)all.push([a,b]);
+  const recent=(D&&D.recent)||[];
+  for(let g=0;g<40;g++){
+    const src=m.length>=6&&Math.random()<0.75?m:(t.length?t:all);
+    const f=pick(src);if(!recent.includes(f[0]*f[1]+'/'+f[0]))return f;
+  }
+  return pick(all);
+}
+function dvGen(v,same){
+  if(v==='fact'){
+    const [d,q]=dvFactPair(same),T=d*q;
+    return{skill:'facts',variant:v,same:[d,q],T,d,
+      steps:[numStep({final:true,fields:[{id:'q',ans:q}],prompt:`Think: ${d} × ? = ${T}`,check:chkDiv('q',null,d,T),
+        explain:()=>`Think: ${d} × ? = ${T}. <b>${d} × ${q} = ${T}</b>, so ${T} ÷ ${d} = ${q}.`+dotsHTML(d,q,0,`${d} rows of ${q} = ${T}`)})],
+      view:P=>`<div class="dEq">${T} ÷ ${d} = ${F('q')}</div>`};
+  }
+  if(v==='array'){
+    const d=rint(2,6),q=rint(3,9),T=d*q;
+    return{skill:'arrays',variant:v,T,d,
+      steps:[numStep({final:true,fields:[{id:'q',ans:q}],prompt:`${T} clouds in ${d} equal rows. How many in each row?`,check:chkDiv('q',null,d,T),
+        explain:()=>`Count one row: ${q}. ${d} rows of ${q} = ${T}, so ${T} ÷ ${d} = ${q}.`})],
+      view:P=>`<div class="dcap">${T} storm clouds in ${d} equal rows</div>`+dotsHTML(d,q,0)+`<div class="dEq m">${T} ÷ ${d} = ${F('q')}</div>`};
+  }
+  if(v==='share'){
+    const d=rint(2,5),q=rint(2,8),T=d*q;
+    return{skill:'arrays',variant:v,T,d,
+      steps:[numStep({final:true,fields:[{id:'q',ans:q}],prompt:`Share ${T} sandbags equally into ${d} trucks. How many in each truck?`,check:chkDiv('q',null,d,T),
+        explain:()=>`Deal them out one at a time: each truck gets ${q}. ${d} × ${q} = ${T}, so ${T} ÷ ${d} = ${q}.`})],
+      view:P=>{const solved=!!P.state.q;
+        let h=`<div class="dcap">Share ${T} sandbags equally into ${d} trucks</div>`;
+        h+=solved?'':`<div class="pile">${'<i></i>'.repeat(T)}</div>`;
+        h+='<div class="trucks">';for(let i=0;i<d;i++)h+=`<div class="trk">${solved?'<i></i>'.repeat(q):''}</div>`;h+='</div>';
+        return h+`<div class="dEq m">${F('q')} <span class="rlab">in each truck</span></div>`}};
+  }
+  if(v==='a2'||v==='a3'){
+    let d,q,T;
+    for(let g=0;g<500;g++){d=rint(2,9);
+      if(v==='a2'){q=rint(11,49);T=d*q;if(T>=100||q%10===0)continue}
+      else{q=rint(21,199);T=d*q;if(T<100||T>999)continue;const parts=[Math.floor(q/100),Math.floor(q/10)%10,q%10].filter(x=>x>0);if(parts.length<2)continue}
+      break}
+    const pq=[];const h=Math.floor(q/100)*100,t=Math.floor(q/10)%10*10,o=q%10;for(const x of [h,t,o])if(x>0)pq.push(x);
+    const parts=pq.map(x=>x*d);
+    const steps=pq.map((x,i)=>numStep({fields:[{id:'p'+i,ans:x}],prompt:`How many ${d}s in ${parts[i]}?  ${parts[i]} ÷ ${d} = ?`,stat:null,
+      explain:()=>`${parts[i]} ÷ ${d} = ${x}, because ${d} × ${x} = ${parts[i]}.`}));
+    steps.push(numStep({final:true,fields:[{id:'t',ans:q}],prompt:`Add the parts: ${pq.join(' + ')} = ?`,check:chkDiv('t',null,d,T),
+      explain:()=>`${pq.join(' + ')} = ${q}. So ${T} ÷ ${d} = ${q}.`}));
+    return{skill:'area',variant:v,T,d,pq,parts,steps,view:P=>{
+      let h=`<div class="dcap">Split ${T} into friendly parts: ${parts.join(' + ')}</div><div class="area"><div class="aLeft">${d}</div><div class="aRow">`;
+      parts.forEach((p,i)=>{h+=`<div class="aSeg${P.state['p'+i]?' ok':''}" style="flex:${Math.max(1,Math.sqrt(pq[i]))}"><div class="aTop">${P.vis('p'+i)?F('p'+i):''}</div><div class="aBox">${p}</div></div>`});
+      h+=`</div></div><div class="dEq s">${T} ÷ ${d} = ${pq.map((x,i)=>P.state['p'+i]?x:'?').join(' + ')} = ${P.vis('t')?F('t'):'?'}</div>`;
+      return h}};
+  }
+  if(v==='ld1')return ldProblem({minD:2,maxD:5,digits:[2,3,3,3],allowShort:false,allowZero:false},0,false,'algo',v);
+  if(v==='ld2')return ldProblem({minD:3,maxD:9,digits:[3,3,4],allowShort:true,allowZero:true},1,false,'algo',v);
+  if(v==='ld3')return ldProblem({minD:3,maxD:9,digits:[4],allowShort:true,allowZero:true},2,false,'algo',v);
+  if(v==='rld')return ldProblem({minD:3,maxD:9,digits:[3],allowShort:true,allowZero:false,rem:true},1,true,'rem',v);
+  if(v==='rs'){
+    const d=rint(2,9),q=rint(2,9),r=rint(1,d-1),T=d*q+r;
+    return{skill:'rem',variant:v,T,d,
+      steps:[numStep({final:true,fields:[{id:'q',ans:q},{id:'r',ans:r}],prompt:`How many ${d}s fit in ${T}? Then how many are left over?`,check:chkDiv('q','r',d,T),
+        explain:his=>(his&&+his.r>=d?`A remainder has to be smaller than ${d}. If ${his.r} are left, another ${d} still fits!<br>`:'')+
+          `${d} × ${q} = ${d*q}. ${T} − ${d*q} = ${r} left over. So ${T} ÷ ${d} = <b>${q} R ${r}</b>.`+dotsHTML(d,q,r,`${d} rows of ${q} = ${d*q}, plus ${r} left over (orange)`)})],
+      view:P=>`<div class="dEq">${T} ÷ ${d} = ${F('q')} <span class="rlab">R</span> ${F('r')}</div>`};
+  }
+  if(WORD[v])return wordProblem(v);
+  return dvGen('fact');
+}
+
+/* ---------- word problems (4.4H). Every number is computed, then double-checked by test.js ---------- */
+const WB={each:['each','for every one'],equally:['equally','the same amount for all'],inall:['in all','the total'],
+  left:['left over','extra after equal groups'],split:['share / split','make equal groups'],full:['all the way','full, no extra room'],empty:['empty','nothing in it'],more:['more','add on']};
+const REM_OPTS=['Round up: add one more','Drop it: only count full groups','The leftover is the answer'];
+function tx(strs,...vals){const toks=[];strs.forEach((s,i)=>{if(s)toks.push({t:s});if(i<vals.length)toks.push(vals[i])});return toks}
+const K=n=>({n,key:true}),X=n=>({n,key:false});
+function remSteps(T,d,choice,final,finalPrompt,unit,choiceWhy,finalWhy){
+  const q=Math.floor(T/d),r=T%d;
+  return[numStep({fields:[{id:'s1q',ans:q},{id:'s1r',ans:r}],prompt:`First divide: ${T} ÷ ${d}`,check:chkDiv('s1q','s1r',d,T),
+      line:()=>`${T} ÷ ${d} = ${F('s1q')} <span class="rlab">R</span> ${F('s1r')}`,
+      explain:()=>`${d} × ${q} = ${d*q}. ${T} − ${d*q} = ${r}. So ${T} ÷ ${d} = <b>${q} R ${r}</b>.`}),
+    {type:'choice',id:'c2',options:REM_OPTS,ans:choice,prompt:`There ${r===1?'is':'are'} ${r} left over. What do we do?`,explain:()=>choiceWhy},
+    numStep({final:true,fields:[{id:'s3',ans:final}],prompt:finalPrompt,line:()=>`${F('s3')} <span class="rlab">${unit}</span>`,explain:()=>finalWhy})];
+}
+const WORD={
+  w1(){const d=rint(3,8),q=rint(12,40),T=d*q;return{p:{T,d},ans:q,
+    story:tx`The Storm Chasers have ${K(T)} sandbags. They share them equally with ${K(d)} towns. How many sandbags does each town get?`,
+    find:['Sandbags for each town','Sandbags in all','How many towns'],bank:[WB.split,WB.equally,WB.each],
+    steps:[numStep({final:true,fields:[{id:'a',ans:q}],prompt:'How many sandbags does each town get?',check:chkDiv('a',null,d,T),line:()=>`${F('a')} <span class="rlab">sandbags for each town</span>`,
+      explain:()=>`${T} ÷ ${d} = ${q}. Each town gets ${q} sandbags. Check: ${q} × ${d} = ${T}.`})]}},
+  w2(){const d=rint(4,9),q=rint(11,25),T=d*q;return{p:{T,d},ans:q,
+    story:tx`A weather team has ${K(T)} weather balloons. They pack ${K(d)} balloons in each box. How many boxes can they fill?`,
+    find:['How many boxes they fill','Balloons in each box','Balloons in all'],bank:[WB.each],
+    steps:[numStep({final:true,fields:[{id:'a',ans:q}],prompt:'How many boxes can they fill?',check:chkDiv('a',null,d,T),line:()=>`${F('a')} <span class="rlab">boxes</span>`,
+      explain:()=>`${T} ÷ ${d} = ${q} boxes. Check: ${q} × ${d} = ${T}.`})]}},
+  w3(){const d=rint(3,6),q=rint(11,19),T=d*q;let m;do{m=rint(2,9)}while(m===d);return{p:{T,d,m},ans:q,
+    story:tx`The team counts ${K(T)} lightning flashes in ${K(d)} minutes. The storm is ${X(m)} miles away. They count the same number of flashes each minute. How many flashes is that each minute?`,
+    find:['Flashes each minute','How far away the storm is','Flashes in all'],bank:[WB.each],
+    steps:[numStep({final:true,fields:[{id:'a',ans:q}],prompt:'How many flashes each minute?',check:chkDiv('a',null,d,T),line:()=>`${F('a')} <span class="rlab">flashes each minute</span>`,
+      explain:()=>`We don't need the ${m} miles. ${T} ÷ ${d} = ${q} flashes each minute.`})]}},
+  w11(){const k=rint(12,48),d=rint(3,9),A=k*d;return{p:{k,d},ans:A,
+    story:tx`Each storm probe has ${K(k)} sensors. The team builds ${K(d)} probes. How many sensors are there in all?`,
+    find:['Sensors in all','Sensors on each probe','How many probes'],bank:[WB.each,WB.inall],
+    steps:[numStep({final:true,fields:[{id:'a',ans:A}],prompt:'How many sensors in all?',line:()=>`${F('a')} <span class="rlab">sensors in all</span>`,
+      check:{text:v=>`Divide back: ${+v.a} ÷ ${d} = ?`,val:v=>(+v.a)/d,goal:k},
+      explain:()=>{const t=Math.floor(k/10)*10,o=k%10;return `This one is ×, not ÷! ${d} probes with ${k} each: ${k} × ${d} = `+(o?`${t} × ${d} + ${o} × ${d} = ${t*d} + ${o*d} = `:'')+`${A}.`}})]}},
+  w4(){let d,q,tot,a,b;do{d=rint(3,6);q=rint(10,25);tot=d*q}while(tot<50||tot>150);a=rint(Math.ceil(tot*0.3),Math.floor(tot*0.7));b=tot-a;return{p:{a,b,d},ans:q,
+    story:tx`In the morning, the Chasers find ${K(a)} hailstones. In the afternoon, they find ${K(b)} more. They put all of them into ${K(d)} cups. Each cup gets the same number. How many hailstones go in each cup?`,
+    find:['Hailstones in each cup','Hailstones found in the morning','How many cups'],bank:[WB.more,WB.inall,WB.each],
+    steps:[numStep({fields:[{id:'s1',ans:tot}],prompt:'Step 1: How many hailstones in all?',line:()=>`Step 1: ${F('s1')} <span class="rlab">hailstones in all</span>`,explain:()=>`${a} + ${b} = ${tot} hailstones in all.`}),
+      numStep({final:true,fields:[{id:'s2',ans:q}],prompt:'Step 2: How many go in each cup?',check:chkDiv('s2',null,d,tot),line:()=>`Step 2: ${F('s2')} <span class="rlab">in each cup</span>`,explain:()=>`${tot} ÷ ${d} = ${q} in each cup. Check: ${q} × ${d} = ${tot}.`})]}},
+  w5(){let t,k,tot,d,q;for(let g=0;g<200;g++){t=rint(2,6);k=rint(4,12);tot=t*k;const ds=[];for(let x=2;x<=9;x++)if(tot%x===0&&x!==t&&x!==k&&tot/x>=2)ds.push(x);if(ds.length){d=pick(ds);q=tot/d;break}}
+    return{p:{t,k,d},ans:q,
+    story:tx`The team has ${K(t)} boxes of storm sensors. Each box holds ${K(k)} sensors. They share all the sensors equally among ${K(d)} trucks. How many sensors go in each truck?`,
+    find:['Sensors in each truck','Sensors in each box','How many trucks'],bank:[WB.each,WB.equally,WB.inall],
+    steps:[numStep({fields:[{id:'s1',ans:tot}],prompt:'Step 1: How many sensors in all?',line:()=>`Step 1: ${F('s1')} <span class="rlab">sensors in all</span>`,explain:()=>`${t} boxes of ${k}: ${t} × ${k} = ${tot} sensors in all.`}),
+      numStep({final:true,fields:[{id:'s2',ans:q}],prompt:'Step 2: How many in each truck?',check:chkDiv('s2',null,d,tot),line:()=>`Step 2: ${F('s2')} <span class="rlab">in each truck</span>`,explain:()=>`${tot} ÷ ${d} = ${q} in each truck.`})]}},
+  w6(){const d=rint(3,6),q=rint(6,15),T=d*q,Pg=q+rint(3,12);return{p:{T,d,Pg},ans:Pg-q,
+    story:tx`The Chasers took ${K(T)} storm photos. They put ${K(d)} photos on each page of an album. The album has ${K(Pg)} pages. How many pages are still empty?`,
+    find:['Empty pages','Photos on each page','Photos in all'],bank:[WB.each,WB.empty],
+    steps:[numStep({fields:[{id:'s1',ans:q}],prompt:'Step 1: How many pages get photos?',line:()=>`Step 1: ${F('s1')} <span class="rlab">pages with photos</span>`,explain:()=>`${T} ÷ ${d} = ${q} pages get photos.`}),
+      numStep({final:true,fields:[{id:'s2',ans:Pg-q}],prompt:'Step 2: How many pages are empty?',line:()=>`Step 2: ${F('s2')} <span class="rlab">empty pages</span>`,
+        check:{text:v=>`Add back: ${q} + ${+v.s2} = ?`,val:v=>q+(+v.s2),goal:Pg},explain:()=>`${Pg} − ${q} = ${Pg-q} empty pages.`})]}},
+  w7(){const d=rint(4,8),q=rint(3,9),r=rint(1,d-1),T=d*q+r;return{p:{T,d},ans:q+1,
+    story:tx`${K(T)} storm spotters are going to a weather class. Each van holds ${K(d)} people. How many vans do they need?`,
+    find:['How many vans they need','People in each van','How many spotters'],bank:[WB.each,WB.left],
+    steps:remSteps(T,d,0,q+1,'So how many vans do they need?','vans',`The ${r} extra ${r===1?'person':'people'} still need a ride, so round up: add one more van.`,`${q} full vans + 1 more for the ${r} extra = ${q+1} vans.`)}},
+  w8(){const d=rint(3,6),q=rint(4,12),r=rint(1,d-1),T=d*q+r;return{p:{T,d},ans:q,
+    story:tx`The team has ${K(T)} batteries. Each radar kit needs ${K(d)} batteries. How many kits can they fill all the way?`,
+    find:['How many full kits','Batteries in each kit','Batteries in all'],bank:[WB.each,WB.full,WB.left],
+    steps:remSteps(T,d,1,q,'So how many kits can they fill?','full kits',`The ${r} extra ${r===1?'battery':'batteries'} can't fill a whole kit, so drop ${r===1?'it':'them'}.`,`They can fill ${q} kits all the way. ${r} ${r===1?'battery is':'batteries are'} left over.`)}},
+  w9(){const d=rint(3,8),q=rint(3,12),r=rint(1,d-1),T=d*q+r;return{p:{T,d},ans:r,
+    story:tx`The lab has ${K(T)} hail samples. They share them equally with ${K(d)} scientists. Each scientist gets as many as they can. How many samples are left over?`,
+    find:['Samples left over','Samples for each scientist','How many scientists'],bank:[WB.split,WB.equally,WB.left],
+    steps:remSteps(T,d,2,r,'So how many samples are left over?','left over','The question asks how many are left over, so the remainder is the answer.',`${T} ÷ ${d} = ${q} R ${r}, so ${r} ${r===1?'sample is':'samples are'} left over.`)}},
+  w10(){const d=rint(5,9),q=rint(3,9),r=rint(1,d-1),T=d*q+r;return{p:{T,d},ans:q+1,
+    story:tx`The Chasers need to move ${K(T)} sandbags. The truck can carry ${K(d)} sandbags on each trip. How many trips does the truck need?`,
+    find:['How many trips','Sandbags on each trip','Sandbags in all'],bank:[WB.each,WB.left],
+    steps:remSteps(T,d,0,q+1,'So how many trips does the truck need?','trips',`The last ${r} ${r===1?'sandbag needs':'sandbags need'} a trip too, so round up: add one more trip.`,`${q} full trips + 1 more for the last ${r} = ${q+1} trips.`)}},
+};
+function wordProblem(id){
+  const w=WORD[id]();
+  const order=shuffle([0,1,2]);
+  w.findOpts=order.map(i=>w.find[i]);w.findAns=order.indexOf(0);
+  w.toks=w.story.map(t=>Object.assign({},t));
+  w.text=w.story.map(t=>t.t!==undefined?t.t:t.n).join('');
+  w.words=w.text.split(/\s+/).length;
+  return{skill:'word',variant:id,word:w,steps:w.steps,view:viewWord};
+}
+function viewWord(P){
+  const w=P.word,ph=P.phase;
+  let h='';
+  if(w.found)h+=`<div class="finding">FINDING: ${w.find[0]}</div>`;
+  h+='<div class="story">'+w.toks.map((t,i)=>t.t!==undefined?t.t:`<button class="nchip${t.on?' on':''}${t.no?' no':''}" data-tok="${i}">${t.n}</button>`).join('')+'</div>';
+  h+='<div class="wbank">'+w.bank.map(b=>`<span><b>${b[0]}</b> = ${b[1]}</span>`).join('')+'</div>';
+  if(ph!=='read'&&ph!=='find'&&ph!=='keys'){
+    P.steps.forEach((s,i)=>{if(i>P.si&&!(P.si>=P.steps.length))return;
+      if(s.type==='choice'){if(i<P.si||P.state[s.id])h+=`<div class="wline"><span class="rlab">→</span> ${REM_OPTS[s.ans]}</div>`}
+      else if(s.line)h+=`<div class="wline">${s.line()}</div>`});
+  }
+  return h;
+}
+function viewLD(P){
+  const {T,d,plan,fade}=P,{Dg,n,stages}=plan,C=i=>i+3;
+  const st=P.steps[P.si];
+  const bringHint=fade===0&&P.phase==='steps'&&st&&st.bringIdx!==undefined?st.bringIdx:-1;
+  const cell=(r,c,span,html,cls)=>`<div class="ldc ${cls||''}" style="grid-row:${r};grid-column:${c} / span ${span}">${html}</div>`;
+  const GF=(r,end,w,id,under)=>{
+    if(!P.vis(id))return'';
+    const act=id===activeFid(),val=act?P.buf:String(P.vals[id]??''),stt=P.state[id]||'';
+    let h=cell(r,end-w+1,w,'',`fbox${act?' act':''}${stt||(!act&&val!=='')?' done':''}${under?' under':''}" data-f="${id}`);
+    const ch=val.split('');ch.forEach((c,j)=>{h+=cell(r,end-ch.length+1+j,1,c,'dig '+stt)});
+    return h;
+  };
+  let h='';
+  if(fade<2){const names=['divide','multiply','subtract','bring'];const on=P.phase==='steps'&&st?st.stat:null;
+    h+='<div class="stepbar">'+names.map(k=>`<span class="${on===k?'on':''}">${DV_STEPS[k]}</span>`).join('')+'</div>'}
+  h+=`<div class="ld" style="grid-template-columns:repeat(${n+2},1em)">`;
+  stages.forEach(s=>{h+=GF(1,C(s.i),1,'q'+s.i)});
+  h+=cell(2,1,1,d,'dv')+cell(2,2,1,')','br');
+  Dg.forEach((x,i)=>{h+=cell(2,C(i),1,x,'dd'+(i===bringHint?' hint':''))});
+  stages.forEach((s,si)=>{
+    const end=C(s.i);
+    if(P.vis('m'+s.i))h+=cell(3+2*si,end-s.w,1,'−','minus');
+    h+=GF(3+2*si,end,s.w,'m'+s.i,true);
+    h+=GF(4+2*si,end,s.w,'s'+s.i);
+    if(s.bd!==null)h+=GF(4+2*si,C(s.i+1),1,'b'+s.i);
+  });
+  h+='</div>';
+  if(P.vis('aq'))h+=`<div class="dEq s">${T} ÷ ${d} = ${F('aq')}${P.withR?` <span class="rlab">R</span> ${F('ar')}`:''}</div>`;
+  return h;
+}
+
+/* ---------- field rendering ---------- */
+function activeFid(){
+  if(!P)return null;
+  if(P.phase==='checking')return'chk';
+  if(P.phase!=='steps')return null;
+  const st=P.steps[P.si];if(!st||st.type!=='num')return null;
+  return st.fields[P.fi].id;
+}
+function F(id){
+  const act=id===activeFid();
+  const val=act?P.buf:(P.vals[id]??'');
+  const stt=P.state[id]||'';
+  return `<span class="fld${act?' act':''}${stt?' '+stt:''}" data-f="${id}">${val}</span>`;
+}
+
+/* ---------- round flow ---------- */
+function dvPlan(L){
+  const n=L.n;
+  if(L.id==='facts')return Array(n).fill('fact');
+  if(L.id==='arrays')return Array.from({length:n},(_,i)=>i%2?'share':'array');
+  if(L.id==='area')return['a2','a2','a2','a3','a2','a3','a3','a3'].slice(0,n);
+  if(L.id==='rem')return['rs','rs','rs','rld','rs','rs','rs','rld'].slice(0,n);
+  if(L.id==='word'){const two=shuffle(['w4','w5','w6']);return[pick(['w1','w2']),pick(['w3','w11']),two[0],two[1],pick(['w7','w10']),pick(['w8','w9'])]}
+  return Array(n).fill(L.id);
+}
+function startDiv(id){
+  ac();
+  const L=DV_LEVELS.find(l=>l.id===id);if(!L)return;
+  R=null;Q=null;
+  D={lvl:L,start:now(),idx:-1,total:L.n,base:L.n,plan:dvPlan(L),pp:0,retry:[],log:[],stars:0,checks:0,caught:0,careful:0,streak:0,best:0,probes:0,ended:false,recent:[]};
+  sceneTo('div');show('dplay');scene.reset('tornado');
+  $('dLabel').textContent='Level '+(DV_LEVELS.indexOf(L)+1)+': '+L.name;
+  nextDivProblem();
+}
+function nextDivProblem(){
+  if(!D||D.ended)return;
+  D.idx++;
+  if(D.idx>=D.total){endDiv(true);return}
+  let v,same=null,retry=false;
+  const ri=D.retry.findIndex(x=>x.due<=D.idx);
+  if(ri>=0){const x=D.retry.splice(ri,1)[0];v=x.variant;same=x.same;retry=true}
+  else{v=D.plan[D.pp++];if(v===undefined)v=pick(D.plan)}
+  P=dvGen(v,same);
+  Object.assign(P,{retry,vals:{},state:{},si:0,fi:0,buf:'',missed:false,checked:false,caught:false,fix:false,msg:'',fb:''});
+  P.fstep={};P.steps.forEach((s,i)=>{if(s.fields)s.fields.forEach(f=>P.fstep[f.id]=i);if(s.id)P.fstep[s.id]=i});
+  P.vis=id=>P.fstep[id]!==undefined&&(P.fstep[id]<=P.si);
+  if(P.T&&P.d){D.recent.push(P.T+'/'+P.d);if(D.recent.length>4)D.recent.shift()}
+  if(P.word){P.phase='read';const ms=clamp(P.word.words*CFG.dvReadPerWord,CFG.dvReadMin,CFG.dvReadMax);P.readMs=ms;P.readUntil=now()+ms;
+    const me=P;setTimeout(()=>{if(P===me&&P.phase==='read'){P.phase='find';renderDiv()}},ms)}
+  else P.phase='steps';
+  dLock=0;renderDiv();
+}
+function curStep(){return P.steps[P.si]}
+function dvExpect(){ // test hook: the value a careful player would type next
+  if(!P)return null;
+  switch(P.phase){
+    case'find':return String(P.word.findAns+1);
+    case'keys':{const t=P.word.toks.find(t=>t.key&&!t.on);return t?String(t.n):null}
+    case'steps':{const st=curStep();if(st.type==='choice')return String(st.ans+1);return String(st.fields[P.fi].ans)}
+    case'checking':return String(curStep().check.val(P.vals));
+    default:return null;
+  }
+}
+function maxLen(){
+  if(P.phase==='find'||(P.phase==='steps'&&curStep().type==='choice'))return 1;
+  if(P.phase==='steps'){const f=curStep().fields[P.fi];if(curStep().grid)return f.w||1}
+  return 5;
+}
+function dpress(k){
+  if(!D||D.ended||!P)return;
+  if(now()<dLock)return;
+  const ph=P.phase;
+  if(ph==='read'){P.fb='<span class="nudge">Read it slowly first. The pad opens soon.</span>';renderDiv();return}
+  if(ph==='wrong'||ph==='msg'){if(k==='E')dContinue();return}
+  if(ph==='pending'){if(k==='C')dStartCheck();else if(k==='E')dLockIn();return}
+  if(ph==='done')return;
+  if(k==='C')return;
+  if(k==='B'){P.buf=P.buf.slice(0,-1);renderDiv();return}
+  if(k==='E'){if(P.buf!=='')dSubmit();return}
+  if(P.buf.length>=maxLen()){if(maxLen()===1)P.buf='';else return}
+  if(P.buf==='0')P.buf='';
+  P.buf+=k;sfx('tap');renderDiv();
+}
+function dSubmit(){
+  const ph=P.phase,b=P.buf;P.buf='';P.fb='';
+  if(ph==='find'){
+    const i=+b-1;
+    if(i===P.word.findAns){S.dv.read.find++;P.word.found=true;P.phase='keys';P.fb='<span class="muted">Now tap (or type) the numbers we need.</span>';sfx('ok')}
+    else if(i>=0&&i<3){S.dv.read.findMiss++;P.fb='<span class="nudge">Not quite. Read the question at the end again.</span>';sfx('bad')}
+    persist();renderDiv();return;
+  }
+  if(ph==='keys'){tapKeyVal(+b);return}
+  if(ph==='checking'){finishCheck(+b);return}
+  if(ph!=='steps')return;
+  const st=curStep();
+  if(st.type==='choice'){const i=+b-1;if(i<0||i>=st.options.length){renderDiv();return}P.choice=i;validateStep();return}
+  const f=st.fields[P.fi];P.vals[f.id]=b;
+  if(P.fi<st.fields.length-1){P.fi++;renderDiv();return}
+  if(st.check&&!P.fix){P.phase='pending';renderDiv();return}
+  validateStep();
+}
+function tapKeyVal(v){
+  const w=P.word;
+  const t=w.toks.find(t=>t.n===v&&t.key&&!t.on);
+  if(t){t.on=true;sfx('tap')}
+  else if(w.toks.some(t=>t.n===v&&!t.key)){const x=w.toks.find(t=>t.n===v&&!t.key);x.no=true;S.dv.read.extra++;P.fb=`<span class="nudge">Do we need ${v}? Read the question again.</span>`;sfx('bad')}
+  else if(!w.toks.some(t=>t.n===v))P.fb='<span class="nudge">That number is not in the story.</span>';
+  if(w.toks.every(t=>!t.key||t.on)){S.dv.read.keys++;P.phase='steps';P.fb='<span class="muted">Great reading! Now solve it.</span>'}
+  persist();renderDiv();
+}
+function validateStep(){
+  const st=curStep();let ok;
+  if(st.type==='choice')ok=P.choice===st.ans;
+  else ok=st.fields.every(f=>P.vals[f.id]!==''&&P.vals[f.id]!==undefined&&+P.vals[f.id]===f.ans);
+  if(st.stat){S.dv.steps[st.stat].n++;if(!ok)S.dv.steps[st.stat].w++}
+  if(ok){
+    if(st.type==='choice')P.state[st.id]='ok';else st.fields.forEach(f=>P.state[f.id]='ok');
+    sfx('ok');stepAdvance();return;
+  }
+  P.missed=true;const his={};
+  if(st.type==='choice'){P.state[st.id]='fixed';P.his=REM_OPTS[P.choice]}
+  else st.fields.forEach(f=>{his[f.id]=P.vals[f.id];P.vals[f.id]=String(f.ans);P.state[f.id]='fixed'});
+  P.phase='wrong';
+  P.fb=`<div class="exp"><b>Good try!</b> ${st.explain(his)}</div>`;
+  sfx('bad');persist();renderDiv();
+}
+function stepAdvance(){
+  P.si++;P.fi=0;P.buf='';P.fix=false;
+  if(P.si>=P.steps.length){finishProblem();return}
+  P.phase='steps';renderDiv();
+}
+function dLockIn(){validateStep()}
+function dStartCheck(){P.phase='checking';P.buf='';P.fb='';renderDiv()}
+function finishCheck(typed){
+  const st=curStep(),c=st.check,v=P.vals,val=c.val(v),good=Number.isInteger(val)&&typed===val;
+  const right=st.fields.every(f=>+v[f.id]===f.ans);
+  const expr=c.text(v).replace(' = ?','');
+  if(good){P.checked=true;D.stars++;D.checks++;S.dv.checks++;sfx('ok');scene.boost(D.streak,true,0.02)}
+  if(right){
+    P.fb=good?`<div class="good">✔ ${expr} = ${val}. It matches ${c.goal}! <b>Checked work: +1 ★</b></div>`
+             :`<div class="exp">Let's see: ${expr} = ${val}. That matches ${c.goal}, so your answer is right. (No bonus this time.)</div>`;
+    P.phase='msg';P.after=()=>validateStep();
+  }else{
+    P.caught=true;if(good){D.caught++;S.dv.caught++}
+    P.fb=`<div class="${good?'good':'exp'}">${good?'<b>You caught it! +1 ★</b> ':''}${Number.isInteger(val)?`${expr} = ${val}, not ${c.goal}.`:`${expr} does not come out even.`} Something is off. Fix your answer!</div>`;
+    P.phase='msg';P.after=()=>{P.fix=true;st.fields.forEach(f=>{P.vals[f.id]=''});P.fi=0;P.phase='steps';P.fb='<span class="muted">Fix it, then tap ✓.</span>';renderDiv()};
+  }
+  updateDHud();persist();renderDiv();
+}
+function dContinue(){
+  if(P.phase==='wrong'){stepAdvance();return}
+  if(P.phase==='msg'){const f=P.after;P.after=null;f&&f()}
+}
+function finishProblem(){
+  const careful=!P.missed,sk=S.dv.skills[P.skill];
+  sk.n++;if(careful)sk.c++;if(P.checked)sk.chk++;if(P.caught&&careful)sk.caught++;
+  D.log.push({skill:P.skill,variant:P.variant,ok:careful,checked:P.checked,caught:P.caught,retry:P.retry});
+  if(careful){
+    D.careful++;D.streak++;D.best=Math.max(D.best,D.streak);D.stars++;
+    scene.boost(D.streak,false,0.11);
+    if(D.streak%5===0){D.probes++;S.life.probes++;scene.probe();sfx('probe')}
+  }else{
+    D.streak=0;
+    let due=D.idx+rint(2,4);
+    if(due>=D.total)D.total=Math.min(due+1,D.base+3);
+    if(due>=D.total)due=D.total-1;
+    if(due>D.idx)D.retry.push({variant:P.variant,same:P.same||null,due});
+  }
+  updateDHud();persist();
+  if(careful){
+    P.phase='done';P.fb=`<div class="good"><b>Careful answer! +1 ★</b>${P.checked?' (and checked!)':''}</div>`;renderDiv();
+    dLock=now()+CFG.dvNextMs;const me=P;
+    setTimeout(()=>{if(P===me&&D&&!D.ended)nextDivProblem()},CFG.dvNextMs);
+  }else nextDivProblem();
+}
+function updateDHud(){
+  if(!D)return;
+  $('dStars').textContent='★'+D.stars;
+  const c=$('dCare');c.textContent='careful x'+D.streak;c.classList.toggle('hot',D.streak>=5);
+  $('dProg').textContent=Math.min(D.idx+1,D.total)+'/'+D.total;
+}
+function speak(t){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=0.85;speechSynthesis.speak(u)}catch(e){}}
+function renderDiv(){
+  if(!P)return;
+  const w=$('dWork'),ph=P.phase,st=P.steps[P.si];
+  w.innerHTML=P.view(P);
+  Object.assign(w.dataset,{qn:D.idx,phase:ph,skill:P.skill,variant:P.variant});
+  w.className='qbox dwork'+(ph==='wrong'?' bad':ph==='done'?' ok':'');
+  let pr='';
+  if(ph==='read')pr=`Read it slowly…<div class="rbar"><i style="animation-duration:${P.readMs}ms"></i></div>`;
+  else if(ph==='find')pr='What are we finding?<div class="dopts">'+P.word.findOpts.map((o,i)=>`<button class="dopt" data-o="${i+1}"><i>${i+1}</i>${o}</button>`).join('')+'</div>';
+  else if(ph==='keys'){const left=P.word.toks.filter(t=>t.key&&!t.on).length;pr=`Tap the numbers we need (${left} left)${P.buf?` · <span class="y">${P.buf}</span>`:''}`}
+  else if(ph==='steps'&&st){
+    if(st.type==='choice')pr=st.prompt+'<div class="dopts">'+st.options.map((o,i)=>`<button class="dopt" data-o="${i+1}"><i>${i+1}</i>${o}</button>`).join('')+'</div>';
+    else pr=(P.fix?'Fix it: ':'')+st.prompt;
+  }
+  else if(ph==='pending')pr='Done? Check your work first for a bonus star!';
+  else if(ph==='checking')pr=`<div class="dEq s">${st.check.text(P.vals).replace('?','')} ${F('chk')}</div>`;
+  else if(ph==='wrong')pr='Here is how it works:';
+  $('dPrompt').innerHTML=pr;
+  $('dFb').innerHTML=P.fb||'';
+  let act='';
+  if(P.word&&(ph==='read'||ph==='find'||ph==='keys'))act=`<button class="read" data-act="read">🔊 Read to me</button>`;
+  if(ph==='pending')act=`<button class="chk" data-act="check">Check it: × back (+★)</button><button data-act="lock">Lock it in</button>`;
+  if(ph==='wrong'||ph==='msg')act=`<button class="primary" data-act="next">Got it ➜</button>`;
+  if($('dAct').dataset.sig!==act){$('dAct').innerHTML=act;$('dAct').dataset.sig=act;dActShown=now()} // guard: ignore ghost clicks right after buttons appear
+  const optSig=$('dPrompt').querySelector('.dopts')?pr:'';if(optSig!==dOptSig){dOptSig=optSig;if(optSig)dActShown=now()}
+  const hidePad=ph==='pending'||ph==='wrong'||ph==='msg';
+  $('dpad').classList.toggle('hidden',hidePad);
+  $('dpad').classList.toggle('locked',ph==='read'||ph==='done');
+  updateDHud();
+  const a=w.querySelector('.act');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});
+}
+function endDiv(done){
+  if(!D||D.ended)return;
+  D.ended=true;const ms=now()-D.start,n=D.log.length,L=D.lvl;dLock=0;
+  if(!done&&!n){D=null;P=null;showDivMenu();return}
+  const acc=n?D.careful/n:0,li=DV_LEVELS.indexOf(L);
+  const ls=S.dv.levels[L.id]||(S.dv.levels[L.id]={plays:0,best:0,bestAcc:0,passed:false});
+  let unlockedNew=null;
+  if(done){
+    ls.plays++;ls.best=Math.max(ls.best,D.stars);ls.bestAcc=Math.max(ls.bestAcc,Math.round(acc*100));
+    S.dv.done++;if(L.skill==='algo')S.dv.algoDone++;
+    if(acc>=CFG.dvPass){ls.passed=true;if(S.dv.unlocked<li+2){S.dv.unlocked=Math.min(DV_LEVELS.length,li+2);if(li+1<DV_LEVELS.length)unlockedNew=DV_LEVELS[li+1]}}
+  }
+  S.life.rounds++;S.totalMs+=ms;
+  S.sessions.push({d:Date.now(),mode:'divide',lvl:L.id,correct:D.careful,total:n,ms:Math.round(ms),avg:0,streak:D.best,stars:D.stars,checks:D.checks,tables:S.tables.slice()});
+  if(S.sessions.length>200)S.sessions=S.sessions.slice(-200);
+  const newCards=checkCards({mode:'divide',done});
+  persist();scene.capture();sfx('win');
+  showDivReport(done,acc,unlockedNew,newCards,ms);
+}
+function showDivReport(done,acc,unlockedNew,newCards,ms){
+  const r=D,L=r.lvl,li=DV_LEVELS.indexOf(L),n=r.log.length;
+  const title=!done?'Chase stopped':acc>=CFG.dvPass?'Storm level cleared!':'Good practice!';
+  let h=`<h2>${title}</h2><div class="sub">Divide the Storm · Level ${li+1}: ${L.name}</div>
+  <div class="stats">
+   <div class="stat"><b id="dvCareful">${r.careful}/${n}</b><span>careful answers</span></div>
+   <div class="stat"><b id="dvStarsR">${r.stars}</b><span>stars</span></div>
+   <div class="stat"><b id="dvChecks">${r.checks}</b><span>work checked</span></div>
+   <div class="stat"><b>${r.best}</b><span>careful streak</span></div>
+  </div>`;
+  if(unlockedNew)h+=`<div class="pb">NEW LEVEL UNLOCKED! ${unlockedNew.name}</div>`;
+  else if(done&&acc<CFG.dvPass&&li+1<DV_LEVELS.length&&!dvUnlocked(li+1))h+=`<div class="pb" style="background:#16202f;color:#c9d6e8">Get ${Math.ceil(CFG.dvPass*100)}% careful answers to open the next level. Slow and steady!</div>`;
+  h+=`<div class="datarep" id="dataReport">STORM DATA REPORT: STORM CHASERS<br>
+   Mission ....... Divide the Storm, level ${li+1}<br>
+   Chase time .... ${(ms/1000).toFixed(0)}s (no timer: careful wins)<br>
+   Careful answers ${r.careful} of ${n}<br>
+   Work checked .. ${r.checks} time${r.checks===1?'':'s'}${r.caught?` (caught ${r.caught} mistake${r.caught>1?'s':''}!)`:''}<br>
+   Probes launched ${r.probes}</div>`;
+  if(newCards.length)h+=`<h3 style="margin:14px 0 6px">New storm card${newCards.length>1?'s':''}!</h3><div class="cards">`+newCards.map(c=>cardHTML(c,true,true)).join('')+'</div>';
+  const canNext=li+1<DV_LEVELS.length&&dvUnlocked(li+1);
+  h+=`<div class="btnrow"><button id="rLevels">Levels</button><button id="rDivAgain">Again</button>${canNext?'<button class="primary" id="rDivNext">Next level ➜</button>':''}</div>
+  <div class="btnrow"><button id="rHome">Home</button></div>`;
+  $('reportBody').innerHTML=h;
+  $('rHome').onclick=goHome;$('rLevels').onclick=showDivMenu;
+  $('rDivAgain').onclick=()=>startDiv(L.id);
+  if(canNext)$('rDivNext').onclick=()=>startDiv(DV_LEVELS[li+1].id);
+  D=null;P=null;
+  show('report');
+  setTimeout(()=>{const b=$('rDivNext')||$('rDivAgain');if(b)b.focus({preventScroll:true})},50);
+}
+function showDivMenu(){
+  D=null;P=null;
+  let h=`<h2>Divide the Storm</h2><div class="sub">No timer. Careful answers power the truck. Check your work for bonus stars!</div><div class="lvls">`;
+  DV_LEVELS.forEach((L,i)=>{const st=S.dv.levels[L.id],open=dvUnlocked(i);
+    h+=`<button class="lvl" data-lvl="${L.id}" ${open?'':'disabled'}><span class="num">${i+1}</span><div><b>${L.name}</b><span>${open?L.desc:'Locked: clear level '+i+' first'} · TEKS ${DV_SKILLS[L.skill].teks}</span></div><span class="st">${st&&st.passed?'✔ ':''}${st?'★'+st.best:''}</span></button>`});
+  h+=`</div><div class="btnrow"><button class="primary" id="dmBack">Back</button></div>`;
+  $('divMenuBody').innerHTML=h;
+  $('divMenuBody').querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{if(!b.disabled)startDiv(b.dataset.lvl)});
+  $('dmBack').onclick=goHome;
+  show('divMenu');
+}
+function dvParentHTML(){
+  const pc=(c,n)=>n?Math.round(100*c/n):null;
+  const bar=a=>a===null?'<span class="muted">-</span>':`<span class="bar" style="width:${Math.max(4,a*0.6)}px;background:${a>=90?'#34c76f':a>=70?'#ffd23f':'#ff5d5d'}"></span> ${a}%`;
+  let h=`<div class="panel"><h3>Divide the Storm: by skill</h3><div class="muted" style="font-size:13px;margin-bottom:6px">Accuracy = solved right on the first try (or caught by checking). No timer in this mode.</div><table class="pt" id="pDiv"><tr><th>Skill</th><th>TEKS</th><th>Accuracy</th><th>Problems</th><th>Checked</th></tr>`;
+  for(const k in DV_SKILLS){const s=S.dv.skills[k];h+=`<tr data-skill="${k}"><td>${DV_SKILLS[k].name}</td><td>${DV_SKILLS[k].teks}</td><td>${bar(pc(s.c,s.n))}</td><td>${s.n}</td><td>${s.chk}</td></tr>`}
+  h+=`</table></div><div class="panel"><h3>Long division: which step trips him up</h3><table class="pt" id="pSteps"><tr><th>Step</th><th>Missed</th><th>Tries</th><th>Accuracy</th></tr>`;
+  let worst=null;
+  for(const k in DV_STEPS){const s=S.dv.steps[k],a=pc(s.n-s.w,s.n);if(s.w&&(!worst||s.w/s.n>worst.r))worst={k,r:s.w/s.n};
+    h+=`<tr data-step="${k}"><td>${DV_STEPS[k]}</td><td>${s.w}</td><td>${s.n}</td><td>${bar(a)}</td></tr>`}
+  h+=`</table><div id="pStepNote" style="margin-top:6px;font-weight:700">${worst?'Most misses: <span class="y">'+DV_STEPS[worst.k]+'</span>':'<span class="muted">No long-division misses yet.</span>'}</div></div>`;
+  const rd=S.dv.read;
+  h+=`<div class="panel"><h3>Checking and reading habits</h3><div id="pHabits" style="line-height:1.6">Checked work (multiply back): <b>${S.dv.checks}</b> times · caught his own mistake: <b>${S.dv.caught}</b><br>
+   Word problems: picked "what are we finding" right ${rd.find} · wrong first ${rd.findMiss} · tapped an extra number ${rd.extra}</div></div>`;
+  h+=`<div class="panel"><h3>Divide the Storm levels</h3><table class="pt" id="pLevels"><tr><th>Level</th><th>Plays</th><th>Best</th><th>Cleared</th></tr>`;
+  DV_LEVELS.forEach((L,i)=>{const s=S.dv.levels[L.id];h+=`<tr><td>${i+1}. ${L.name}</td><td>${s?s.plays:0}</td><td>${s?s.bestAcc+'% · ★'+s.best:'-'}</td><td>${s&&s.passed?'yes':dvUnlocked(i)?'open':'locked'}</td></tr>`});
+  h+=`</table><div class="opts"><button class="tog${S.dv.unlockAll?' on':''}" id="pUnlockAll">Unlock all levels (to match class)</button></div></div>`;
+  return h;
+}
+function showNews(){
+  $('newsBody').innerHTML=`<h2>What's new</h2>
+  <div class="news" id="news-2026-12-01"><h3>December 1, 2026 — Divide the Storm</h3><ul>
+   <li>New mode on the home screen with 8 short levels that build up: fact families, arrays and equal groups, area model, long division (guided, then less help, then solo), remainders, and storm word problems.</li>
+   <li>No timer here. Careful answers power the Storm Chasers truck, and "Check it" (multiply back) earns a bonus star. If the check finds a mistake, you get to fix it.</li>
+   <li>Long division goes one step at a time: divide, multiply, subtract, bring down.</li>
+   <li>Misses show the right way with an array, area model, or worked step, and that kind of problem comes back 2–4 problems later.</li>
+   <li>Word problems: read first (the pad opens after a short read), pick what we are finding, tap the key numbers, then solve. "Read to me" reads the story out loud.</li>
+   <li>3 new Storm Cards: Doppler Radar, Hurricane Eye, and Storm Spotter.</li>
+   <li>Parent corner: accuracy for each division skill with its TEKS, which long-division step trips him up, and checking habits.</li></ul>
+   <p><b>Why:</b> His class is on division right now (TEKS 4.4E/F), and division was his toughest STAAR area. This mode rewards slowing down and checking work instead of speed.</p></div>
+  <div class="btnrow"><button class="primary" id="nBack">Back</button></div>`;
+  $('nBack').onclick=goHome;show('newsScreen');
+}
+$('mDivide').onclick=showDivMenu;
+$('newsBtn').onclick=showNews;
+$('dQuit').onclick=()=>{if(D&&!D.ended)endDiv(false)};
+$('dpad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();
+  b.classList.add('press');setTimeout(()=>b.classList.remove('press'),90);dpress(b.dataset.k)});
+$('dPrompt').addEventListener('click',e=>{const b=e.target.closest('.dopt');if(!b||!P||now()<dLock||now()-dActShown<400)return;P.buf=b.dataset.o;dSubmit()});
+$('dWork').addEventListener('click',e=>{const b=e.target.closest('.nchip');if(!b||!P||P.phase!=='keys')return;tapKeyVal(+b.textContent)});
+$('dAct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!P||now()-dActShown<400)return;const a=b.dataset.act;
+  if(a==='read')speak(P.word.text);else if(a==='check')dpress('C');else if(a==='lock'||a==='next')dpress('E')});
+
+/* ================= test hooks ================= */
+window.__sf={get S(){return S},get R(){return R},get Q(){return Q},get D(){return D},get P(){return P},CFG,status,isTrouble,troubleList,pairStat,storageOk:()=>Store.ok,masteredCount,
+  dvExpect,DV_LEVELS,WORD,wordProblem,dvGen,ldPlan,CARDS};
+
+renderHome();show('home');
+})();
+</script>
+</body>
+</html>

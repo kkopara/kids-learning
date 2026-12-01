@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Energy Detective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3B2F45;--soft:#6E6178;--bg:#FFF6E9;--card:#FFFFFF;--line:#EADBC8;--pe:#4C7BE8;--ke:#FF8A3D;--th:#E2526B;--ok:#2E9E5B;--okbg:#E5F7EC;--no:#D9573F;--nobg:#FFF0E8;--acc:#7C6CF0;--gold:#FFC93C}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg) radial-gradient(circle at 12% 8%,#FFE7C7 0,transparent 35%),radial-gradient(circle at 90% 30%,#FFE3EC 0,transparent 30%);background-attachment:fixed;color:var(--ink);font-family:'Nunito','Quicksand','Trebuchet MS','Segoe UI',system-ui,sans-serif;font-size:19px;line-height:1.4;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+h1,h2,h3{margin:.2em 0;line-height:1.2}
+h1{font-size:30px;font-weight:900}
+h2{font-size:23px;font-weight:900}
+h3{font-size:20px;font-weight:800}
+p{margin:.4em 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 18px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-weight:800;font-size:19px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.choice:focus-visible,.chip:focus-visible,.cell:focus-visible,.bucket:focus-visible,.slot:focus-visible,.spot:focus-visible,.folder:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.btn.primary{background:var(--acc);color:#fff}
+.btn.sun{background:var(--gold)}
+.btn.mint{background:#BDEBDD}
+.btn.pink{background:#FFD0DE}
+.btn.sm{min-height:46px;font-size:17px;padding:6px 14px}
+.btn.icon{min-width:52px;padding:6px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn svg{width:24px;height:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.muted{color:var(--soft)}
+.hero{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:10px 14px;box-shadow:0 5px 0 var(--ink);position:relative}
+.hero .av{width:86px;height:86px;flex:none}
+.hero .ttl{flex:1;min-width:0}
+.hero .ttl p{margin:0;color:var(--soft);font-weight:700}
+.pal{width:78px;height:78px;flex:none}
+.pal.sm{width:58px;height:58px}
+.bubble{position:relative;background:#FFFBEA;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin:14px 0 6px 0;font-weight:700}
+.bubble:before{content:"";position:absolute;right:38px;top:-14px;border:12px solid transparent;border-bottom-color:var(--ink);border-top:0}
+.sect{margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.sect svg{width:30px;height:30px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.folderbox{display:flex;flex-direction:column;gap:6px}
+.folder{flex:1;position:relative;background:#FCE3B0;border:3px solid var(--ink);border-radius:6px 18px 18px 18px;padding:12px 10px 10px;cursor:pointer;text-align:left;box-shadow:0 5px 0 var(--ink);min-height:178px;display:flex;flex-direction:column;gap:4px}
+.folder:before{content:"";position:absolute;left:-3px;top:-16px;width:44%;height:16px;background:#FCE3B0;border:3px solid var(--ink);border-bottom:0;border-radius:10px 12px 0 0}
+.folder:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.folder .num{font-size:14px;font-weight:900;color:#8a6a3a;letter-spacing:.06em}
+.folder .ft{font-weight:900;font-size:18px;line-height:1.15}
+.folder .ficon{height:64px;display:flex;justify-content:center}
+.folder .ficon svg{height:64px;width:auto}
+.folder .sticker-on{position:absolute;right:-8px;top:-12px;width:46px;height:46px}
+.stars{display:flex;gap:2px}
+.stars svg{width:24px;height:24px}
+.cardsbtn{min-height:44px;font-size:16px}
+.bigrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bigbtn{justify-content:flex-start;text-align:left;min-height:72px;padding:10px 14px}
+.bigbtn svg{width:42px;height:42px;flex:none}
+.bigbtn small{display:block;font-weight:700;font-size:15px;opacity:.85}
+.stickerbook{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border:3px dashed #d9c3a5;border-radius:18px;padding:12px}
+.sticker{width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid var(--c,#ccc);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.15);overflow:hidden;position:relative}
+.sticker svg{width:56px;height:56px}
+.sticker.empty{filter:grayscale(1);opacity:.25}
+.foot{margin-top:28px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.linkbtn{background:none;border:none;text-decoration:underline;color:var(--soft);font-weight:700;cursor:pointer;min-height:44px;padding:6px 8px;font-size:16px}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px}
+.qtitle{flex:1;min-width:0;display:flex;flex-direction:column}
+.qtitle span{color:var(--soft);font-weight:700;font-size:16px}
+.meter{margin:10px 0 12px;display:flex;align-items:center;gap:8px}
+.meter svg{width:30px;height:30px;flex:none}
+.meter .bar{flex:1;height:22px;border:3px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden}
+.meter .fill{height:100%;width:0;background:linear-gradient(90deg,#FFD23F,#FF9F43,#FF6FA0);transition:width .6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 12px #ffd23f}
+.meter b{font-size:15px;min-width:70px;text-align:right}
+.qcard{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:14px;box-shadow:0 6px 0 var(--ink);border-top:12px solid var(--tc,#7C6CF0)}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qhead .say{margin-left:auto}
+.tag{display:inline-block;font-size:14px;font-weight:900;padding:3px 10px;border-radius:999px;background:#F1EAFE;color:#5b48c7}
+.tag.again{background:#FFE9A8;color:#7a5600}
+.qtext{font-size:23px;margin:10px 0 12px}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#FFFDF7;font-weight:700;font-size:19px;text-align:left;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.choice .key{flex:none;width:32px;height:32px;border-radius:50%;background:#F1EAFE;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.choice:hover:not([disabled]){background:#FFF3D6}
+.choice.right{background:var(--okbg);border-color:var(--ok)}
+.choice.right .key{background:var(--ok);color:#fff}
+.choice.wrong{background:var(--nobg);border-color:var(--no)}
+.choice.wrong .key{background:var(--no);color:#fff}
+.choice[disabled]{cursor:default}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfrow .choice{justify-content:center;font-size:22px;min-height:70px}
+.whyq{margin:14px 0 8px;font-weight:900;color:var(--acc)}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.pop{animation:pop .4s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.fb{margin-top:14px;border-radius:18px;padding:12px;border:3px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.no{background:var(--nobg);border-color:var(--no)}
+.fbhead{display:flex;align-items:center;gap:8px;font-weight:900;font-size:21px}
+.fbhead svg{width:34px;height:34px;flex:none}
+.fbbody{display:flex;gap:12px;align-items:center;margin:8px 0 10px}
+.fbpic{flex:none;width:190px;background:#fff;border-radius:14px;border:2px solid var(--line);padding:4px}
+.fbpic svg{width:100%;height:auto;display:block}
+.fbtext p{margin:4px 0}
+.fb .again-note{font-size:16px;font-weight:700;color:#8a4b00}
+@media (max-width:480px){.wtable thead th{font-size:14px;padding:6px 2px}.wtable tbody th{font-size:14px}.wtable{border-spacing:4px}.cell{font-size:14px}}
+@media (max-width:560px){.fbbody{flex-direction:column;align-items:stretch}.fbpic{width:100%;max-width:300px;align-self:center}}
+/* sort / order / table */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:10px;border:3px dashed #d4c2ad;border-radius:16px;background:#FFFCF5;margin-bottom:12px}
+.pool.target{border-color:var(--acc);background:#F4F1FF}
+.chip{min-height:48px;padding:8px 12px;border-radius:14px;border:3px solid var(--ink);background:#fff;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 3px 0 var(--ink);text-align:left;line-height:1.2}
+.chip.sel{background:#FFE58A;transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
+.chip.right{background:var(--okbg);border-color:var(--ok)}
+.chip.wrong{background:var(--nobg);border-color:var(--no)}
+.chip svg{width:120px;height:56px;display:block}
+.chip .fix{display:block;font-size:14px;color:var(--no)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.bucket{border:3px solid var(--ink);border-radius:18px;background:#F6F2FF;min-height:130px;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.bucket .bt{font-weight:900;font-size:18px;text-align:center;padding-bottom:4px;border-bottom:2px dashed #c9bdf2}
+.bucket.ready{background:#EAE4FF;box-shadow:0 0 0 4px #c9bdf2}
+.bucket .bin{display:flex;flex-wrap:wrap;gap:6px}
+.slots{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.slot{display:flex;align-items:center;gap:10px;min-height:56px;border:3px dashed #bdaee0;border-radius:16px;padding:6px 10px;background:#FBF9FF;cursor:pointer;text-align:left;font-weight:800;font-size:18px}
+.slot .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.slot.filled{border-style:solid;background:#fff}
+.slot.right{border-color:var(--ok);background:var(--okbg)}
+.slot.wrong{border-color:var(--no);background:var(--nobg)}
+.slot .arrow{color:var(--soft)}
+.chkrow{display:flex;justify-content:center;margin-top:6px}
+.wtable{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
+.wtable th{font-size:16px;text-align:left;vertical-align:middle}
+.wtable thead th{text-align:center;font-size:18px;background:#F1EAFE;border-radius:12px;padding:6px}
+.wtable tbody th{width:24%;font-size:15px}
+.cell{width:100%;min-height:64px;border:3px dashed #bdaee0;border-radius:14px;background:#FBF9FF;cursor:pointer;font-weight:800;font-size:16px;padding:6px;line-height:1.2}
+.cell.filled{border-style:solid;background:#fff}
+.cell.right{border-color:var(--ok);background:var(--okbg)}
+.cell.wrong{border-color:var(--no);background:var(--nobg)}
+.cell svg{width:100%;max-width:140px;height:52px}
+/* label */
+.labelpic{background:#F7FBFF;border:3px solid var(--line);border-radius:18px;padding:6px;margin-bottom:10px}
+.labelpic svg{width:100%;height:auto;display:block}
+.spot{cursor:pointer}
+.spot .mk{fill:#fff;stroke:var(--ink);stroke-width:3}
+.spot .mkt{font-weight:900;font-size:20px;fill:var(--ink);pointer-events:none}
+.spot .ptr{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.spot .tdot{fill:var(--ink)}
+.spot:hover .mk{fill:#FFE58A}
+.spot.right .mk{fill:#7BD89E;stroke:var(--ok)}
+.spot.wrong .mk{fill:#FFB5A3;stroke:var(--no)}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+.letters .choice{justify-content:center;font-size:22px}
+/* bars */
+.barsq{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:stretch}
+@media (max-width:640px){.barsq{grid-template-columns:1fr}}
+.scene{background:#F7FBFF;border:3px solid var(--line);border-radius:18px;padding:6px;display:flex;align-items:center}
+.scene svg{width:100%;height:auto}
+.bargrid{display:flex;gap:10px;justify-content:center;align-items:flex-end;background:#FFFCF5;border:3px solid var(--line);border-radius:18px;padding:10px}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bcol .bb{width:56px;height:170px;border:3px solid var(--ink);border-radius:10px;background:repeating-linear-gradient(0deg,#fff 0 15px,#f1ece4 15px 17px);position:relative;overflow:hidden}
+.bcol .bf{position:absolute;left:0;right:0;bottom:0;transition:height .25s}
+.bcol.pe .bf{background:var(--pe)}
+.bcol.ke .bf{background:var(--ke)}
+.bcol.th .bf{background:var(--th)}
+.bcol.tot .bf{background:#9C8FB0}
+.bcol .bv{font-weight:900;font-size:20px}
+.bcol .bl{font-weight:900;font-size:15px;text-align:center;line-height:1.1}
+.bcol .btn{min-height:46px;min-width:56px;padding:4px;font-size:22px}
+.totline{text-align:center;font-weight:800;margin:8px 0}
+.totline.bad{color:var(--no)}
+.totline.good{color:var(--ok)}
+/* sims */
+.simbox{margin-bottom:12px}
+.simwrap{display:flex;gap:10px;align-items:stretch;background:#F7FBFF;border:3px solid var(--line);border-radius:18px;padding:8px}
+.simwrap canvas{flex:1;min-width:0;width:100%;touch-action:none;border-radius:12px;background:#EAF4FF;display:block}
+.ebars{display:flex;gap:6px;align-items:flex-end}
+.eb{width:34px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:900}
+.eb .ebb{width:30px;height:150px;border:3px solid var(--ink);border-radius:8px;background:#fff;position:relative;overflow:hidden}
+.eb .ebf{position:absolute;left:0;right:0;bottom:0;height:0}
+.eb.pe .ebf{background:var(--pe)}.eb.ke .ebf{background:var(--ke)}.eb.th .ebf{background:var(--th)}.eb.tot .ebf{background:#9C8FB0;height:100%}
+.simctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.simctl .on{background:#FFE58A}
+.tog{display:inline-flex;align-items:center;gap:8px;font-weight:800;min-height:46px;padding:0 10px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer}
+.tog input{width:24px;height:24px}
+.simhint{font-weight:700;color:var(--soft);font-size:16px;margin:6px 2px 0}
+@media (max-width:560px){.simwrap{flex-direction:column}.ebars{justify-content:center}.eb .ebb{height:90px}.eb{width:60px}.eb .ebb{width:44px}}
+/* flip cards */
+.flipwrap{perspective:1200px;margin:10px 0}
+.flip{display:grid;cursor:pointer;transition:transform .6s;transform-style:preserve-3d;width:100%;border:none;background:none;padding:0;text-align:left}
+.flip.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:16px;box-shadow:0 6px 0 var(--ink);min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-top:12px solid var(--tc,#7C6CF0)}
+.face.back{transform:rotateY(180deg);background:#FFFDF4;align-items:stretch}
+.face .term{font-size:32px;font-weight:900;text-align:center}
+.face .cpic{width:100%;max-width:330px}
+.face .cpic svg{width:100%;height:auto}
+.face .hint{color:var(--soft);font-weight:700;font-size:16px}
+.face .def{font-size:21px;font-weight:800}
+.face .ex{font-size:19px;background:#FFF1D6;border-radius:14px;padding:10px;font-weight:700}
+.face .note{font-size:16px;background:#EDE8FF;border-radius:12px;padding:8px;font-weight:700}
+.dots{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:#e2d6c4;display:block}
+.dots i.on{background:var(--acc)}
+.cardnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* summary */
+.sumhead{text-align:center;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:16px;box-shadow:0 6px 0 var(--ink)}
+.sumhead .bigstars{display:flex;justify-content:center;gap:6px}
+.sumhead .bigstars svg{width:56px;height:56px}
+.sumhead .bigstars svg.on{animation:starpop .6s backwards}
+@keyframes starpop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.sumlist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.sumitem{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 12px}
+.sumitem.miss{border-color:#f2b9a6;background:#FFF8F4}
+.sumitem .si{display:flex;gap:12px;align-items:center}
+.sumitem .si .fbpic{width:150px}
+@media (max-width:560px){.sumitem .si{flex-direction:column;align-items:stretch}.sumitem .si .fbpic{align-self:center}}
+.gotlist{display:flex;flex-direction:column;gap:6px}
+.gotlist div{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:17px}
+.gotlist svg{width:22px;height:22px;flex:none;margin-top:2px}
+.ready{font-size:24px;font-weight:900;color:var(--ok)}
+.earned{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-weight:900}
+.earned .sticker{animation:starpop .8s .4s backwards;width:84px;height:84px}
+.earned .sticker svg{width:72px;height:72px}
+/* parent */
+.ptable{width:100%;border-collapse:collapse;font-size:17px;background:#fff;border-radius:14px;overflow:hidden}
+.ptable th,.ptable td{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.accbar{height:14px;background:#eee;border-radius:8px;overflow:hidden;min-width:80px}
+.accbar i{display:block;height:100%;background:var(--ok)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;box-shadow:0 5px 0 var(--ink);margin-top:14px}
+/* me */
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);cursor:pointer}
+.sw.on{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--acc)}
+.palpick{display:flex;gap:10px;flex-wrap:wrap}
+.palpick button{width:110px;min-height:120px;flex-direction:column;padding:6px}
+.palpick button svg{width:80px;height:80px}
+.palpick button.on{background:#FFE58A}
+input.name{font:inherit;font-weight:800;font-size:20px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;min-height:52px;width:100%;max-width:320px}
+/* fx */
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.conf{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;z-index:60;animation:toast 2.2s forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+/* svg anims */
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.glow{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.swing{animation:swing 2.2s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}
+.burst{animation:burst 2s ease-out infinite}
+@keyframes burst{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:scale(1.1);opacity:0}}
+.flick{animation:flick .3s steps(2) infinite}
+@keyframes flick{50%{transform:scale(.6)}}
+.topple{animation:topple 4s ease-in infinite}
+@keyframes topple{0%,8%{transform:rotate(0)}14%,86%{transform:rotate(52deg)}96%,100%{transform:rotate(0)}}
+.breathe{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12)}}
+.diaph{animation:diaph 3s ease-in-out infinite}
+@keyframes diaph{50%{transform:translateY(8px)}}
+.swim{animation:swim 5s ease-in-out infinite alternate}
+@keyframes swim{to{transform:translateX(60px)}}
+.rollback{animation:rollback 4s ease-in-out infinite}
+@keyframes rollback{0%,100%{transform:translateX(0)}45%,55%{transform:translateX(80px)}}
+.spin{animation:spin 4s linear infinite}
+.spinr{animation:spin 4s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boing{animation:boing 1.4s ease-in-out infinite}
+@keyframes boing{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.boinghead{animation:boinghead 1.4s ease-in-out infinite}
+@keyframes boinghead{0%,100%{transform:translateY(33px)}50%{transform:translateY(0)}}
+.ring{animation:ring 1.6s ease-out infinite}
+.ring2{animation:ring 1.6s .5s ease-out infinite}
+@keyframes ring{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.rise{animation:rise 2.4s ease-in-out infinite}
+.rise2{animation:rise 2.4s 1.2s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.jit1{animation:jit 1.8s ease-in-out infinite alternate}
+.jit2{animation:jit 1.5s ease-in-out infinite alternate-reverse}
+.jitf1{animation:jitf .32s linear infinite alternate}
+.jitf2{animation:jitf .27s linear infinite alternate-reverse}
+@keyframes jit{to{transform:translate(3px,2px)}}
+@keyframes jitf{0%{transform:translate(-7px,5px)}50%{transform:translate(6px,-6px)}100%{transform:translate(7px,6px)}}
+.roll{animation:rollball 3s ease-in infinite}
+@keyframes rollball{0%{transform:translateX(0)}60%,100%{transform:translateX(105px)}}
+.pinfall{animation:pinfall 3s ease-in infinite}
+@keyframes pinfall{0%,55%{transform:rotate(0)}70%,100%{transform:rotate(70deg)}}
+.duckbob{animation:duckbob 2s ease-in-out infinite}
+@keyframes duckbob{0%,100%{transform:translateY(-12px)}50%{transform:translateY(12px)}}
+.wavemove{animation:wavemove 2s linear infinite}
+@keyframes wavemove{to{transform:translateX(-100px)}}
+.barswap1{animation:bs1 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.barswap2{animation:bs2 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes bs1{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+@keyframes bs2{0%,100%{transform:scaleY(.08)}50%{transform:scaleY(1)}}
+.rub{animation:rub .5s ease-in-out infinite alternate}
+@keyframes rub{to{transform:translateX(10px)}}
+.drip{animation:drip 2s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="fx"></div>
+<script>
+'use strict';
+/* =====================================================================
+   ENERGY DETECTIVE  -  Unit 5: Energy and Systems (grade 5)
+   ---------------------------------------------------------------------
+   ALL CONTENT IS IN TWO OBJECTS RIGHT BELOW:  TOPICS  and  BANK.
+   Question fields:
+     id     unique id
+     type   'mc' (multiple choice)   c: choices, FIRST ONE IS CORRECT (shown shuffled)
+            'tf' (true/false + why) a: true|false, why: reasons, FIRST IS CORRECT
+            'sort' (tap item, tap bucket)  b: bucket names, items: [[text, bucketIndex],...]
+            'order' (tap steps in order)   steps: in the CORRECT order (shown shuffled)
+            'label' (tap the spot on a picture) img: picture key, a: [correct spot id(s)]
+            'bars' (set PE / KE bars)  scene: 'ramp'|'pend', h: height 0..1, side: -1|1,
+                   th: fixed thermal units, pe/ke: target units (total is always 10), tol: +/- allowed
+            'table' (complete the table)  cols, rows: [{h: row name, v:[col0, col1]}] ('@key' = picture)
+     sim    optional interactive simulation shown above the choices ('pend','skate','skatef','slinkyL','slinkyT')
+     q      question text,  exp  1-2 sentence kind explanation,  pic  picture key for the explanation
+     pin    always included when that case is played
+   ===================================================================== */
+const TOPICS=[
+ {id:'phen',n:1,title:'The Firework Mystery',short:'Phenomenon',color:'#FF7A59',icon:'firework',
+  cards:[
+   {term:'Phenomenon',pic:'firework',def:'A phenomenon is something we observe (see, hear or notice) that we can explain with science.',ex:'Example: a tiny spark makes a giant firework light up the sky.'},
+   {term:'The big question',pic:'spark',def:'How can a small spark create such a big effect? The firework already has LOTS of energy stored inside it as chemical potential energy.',ex:'The spark only adds a little energy to START the reaction. Then the stored energy changes into light, sound, thermal and kinetic (motion) energy.'},
+   {term:'Dominoes do it too',pic:'dominoes',def:'A small push can release a lot of stored energy.',ex:'Each standing domino stores gravitational potential energy. One little push starts the whole chain.'}
+  ]},
+ {id:'sys',n:2,title:'The System Squad',short:'Systems',color:'#2BB3A3',icon:'gears',
+  cards:[
+   {term:'System',pic:'gears',def:'A system is a group of parts that work together to do a job. The parts interact with each other.',ex:'Example: your respiratory system, a video game system, an aquarium.'},
+   {term:'Inputs and outputs',pic:'controller',def:'Input = what goes IN to a system. Output = what comes OUT.',ex:'Video game system: button presses and electrical energy go in. Light and sound come out.'},
+   {term:'Parts depend on each other',pic:'aquarium',def:'If you change or remove one part, the whole system is affected.',ex:'Aquarium: take out the filter and the water gets dirty, so the fish can get sick.'},
+   {term:'Respiratory system',pic:'lungs',def:'Parts: nose and mouth, trachea (windpipe), lungs, diaphragm.',ex:'Its job: take in oxygen and give off carbon dioxide.'}
+  ]},
+ {id:'store',n:3,title:'Stored Energy Clues',short:'Stored energy',color:'#9B6BCF',icon:'spring',
+  cards:[
+   {term:'Potential energy',pic:'shelf',def:'Potential energy is STORED energy. It is stored because of an object\'s position or condition.',ex:'Three kinds to know: gravitational, elastic and chemical.'},
+   {term:'Gravitational PE',pic:'shelf',def:'Objects that are raised up store gravitational potential energy.',ex:'Higher and heavier = more stored energy. A book on a high shelf has more than a book on the floor.'},
+   {term:'Elastic PE',pic:'can',def:'Things that are stretched, squished or twisted store elastic potential energy.',ex:'A spring toy, a stretched rubber band, the twisted rubber band inside a comeback can.'},
+   {term:'Chemical PE',pic:'battery',def:'Energy stored in the chemicals of food, batteries, fuel and fireworks.',ex:'A battery\'s chemical energy becomes electrical energy. Food\'s chemical energy keeps your body going.'}
+  ]},
+ {id:'pk',n:4,title:'Potential vs Kinetic',short:'PE vs KE',color:'#4C7BE8',icon:'pendulum',
+  cards:[
+   {term:'Kinetic energy',pic:'skater',def:'Kinetic energy is the energy of MOTION.',ex:'Faster = more kinetic energy. A heavier moving thing has more kinetic energy than a lighter one at the same speed.'},
+   {term:'The pendulum trade',pic:'pendulum',def:'Highest points of the swing: most PE, least KE. Bottom: most KE, least PE.',ex:'The energy trades back and forth: PE to KE to PE to KE...'},
+   {term:'Mechanical energy',pic:'bars',def:'Mechanical energy = potential energy + kinetic energy.',ex:'If one goes down, the other goes up. Without friction the total stays the same.'},
+   {term:'Roller coasters and skaters',pic:'coaster',def:'Top of the first hill = most PE. Bottom = most KE. The first hill is the tallest because the car can\'t go higher than its starting energy allows.',ex:'Friction and air turn some energy into thermal energy and sound, so a skater slowly goes lower. The energy is not lost; it changes form.'}
+  ]},
+ {id:'forms',n:5,title:'Forms of Energy Lineup',short:'Forms of energy',color:'#E9A23B',icon:'bulb',
+  cards:[
+   {term:'Stored forms',pic:'battery',def:'Chemical potential (food, batteries, fuel), gravitational potential (raised objects), elastic potential (stretched or squished things).',ex:'Mechanical energy = potential + kinetic energy of an object.'},
+   {term:'Light and sound',pic:'speaker',def:'Light energy lets us see (sun, lamps, flashlights). Sound energy is vibrations that travel (drums, voices, music).',ex:'A ringing bell makes sound energy. A glow stick makes light energy.'},
+   {term:'Electrical and thermal',pic:'cocoa',def:'Electrical energy flows through wires (outlets, batteries, lightning). Thermal energy is the energy of moving particles; we feel it as heat.',ex:'Hot cocoa has lots of thermal energy. A lamp plugged in uses electrical energy.'}
+  ]},
+ {id:'tt',n:6,title:'Transfer or Transformation?',short:'Transfer vs transform',color:'#E2526B',icon:'flashlight',
+  cards:[
+   {term:'Energy transfer',pic:'cocoa',def:'Energy MOVES from one object to another and stays the same form.',ex:'Thermal energy moves from hot cocoa to your hands. A bowling ball\'s kinetic energy moves into the pins.'},
+   {term:'Energy transformation',pic:'toaster',def:'Energy CHANGES from one form to another.',ex:'A toaster changes electrical energy into thermal energy and light.'},
+   {term:'Transformation chains',pic:'flashlight',def:'Flashlight: chemical (battery) -> electrical -> light + thermal.',ex:'Speaker: electrical -> sound. Solar panel: light -> electrical. You running: chemical (food) -> kinetic + thermal.'}
+  ]},
+ {id:'matter',n:7,title:'Matter and Energy',short:'Matter & energy',color:'#3FA37A',icon:'particles',
+  cards:[
+   {term:'Particles',pic:'particles',def:'All matter is made of tiny particles that are always moving.',ex:'Add thermal energy and the particles move faster. Hotter = faster-moving particles.'},
+   {term:'Changing state',pic:'melt',def:'Adding energy can change the state of matter: ice melts into water, water boils into steam.',ex:'Taking energy away does the opposite: water freezes into ice.'},
+   {term:'Same mass!',pic:'melt',def:'When matter changes state, the mass stays the SAME.',ex:'100 grams of ice melts into 100 grams of water. Only the particles\' motion and arrangement change.'}
+  ]},
+ {id:'cons',n:8,title:'Conservation Station',short:'Conservation',color:'#C77D2E',icon:'dominoes',
+  cards:[
+   {term:'Conservation of energy',pic:'bars',def:'Energy cannot be created or destroyed. It can only be transferred or transformed.',ex:'The total amount of energy always stays the same.'},
+   {term:'Domino chain',pic:'dominoes',def:'Each standing domino has gravitational potential energy. A small push makes it fall (PE -> KE) and it transfers energy to the next one.',ex:'At the end, the energy has become sound (click, click!) and a little thermal energy.'},
+   {term:'Never "used up"',pic:'bounce',def:'When things slow down and stop, their energy did not disappear.',ex:'It changed into thermal energy and sound that spread out into the surroundings.'}
+  ]},
+ {id:'waves',n:9,title:'The Wave Case',short:'Waves',color:'#2F8AD8',icon:'twave',
+  cards:[
+   {term:'Waves carry energy',pic:'duck',def:'A wave carries ENERGY from place to place, but not the matter. The matter just moves back and forth or up and down in place.',ex:'Mechanical waves need a medium (a solid, liquid or gas, like air, water, a rope or a slinky). Sound can\'t travel through empty space. Light can!'},
+   {term:'Transverse wave',pic:'twave',def:'The medium moves UP and DOWN, at a right angle to the way the wave travels. Parts: crest (top), trough (bottom), wavelength (crest to crest), amplitude (rest line to crest).',ex:'Examples: shaking a rope or slinky side to side, ripples on water, light.',note:'Transverse (sometimes misheard as "transitional")'},
+   {term:'Longitudinal wave',pic:'lwave',def:'The medium moves BACK and FORTH, in the same direction the wave travels. Parts: compression (squished together), rarefaction (spread apart), wavelength (compression to compression).',ex:'Examples: sound in air, pushing and pulling a slinky. Also called a compression wave.'},
+   {term:'Amplitude = energy',pic:'amp',def:'A bigger amplitude means the wave carries MORE energy.',ex:'A loud shout has a bigger amplitude than a whisper. A big ocean wave carries more energy than a ripple.'}
+  ]}
+];
+
+const BANK={
+/* ---------------- 1. Phenomenon ---------------- */
+phen:[
+ {id:'phen1',type:'mc',q:'What is a phenomenon?',c:['Something we observe that science can explain','A made-up story','A kind of battery','A math problem'],exp:'A phenomenon is anything we can observe, like a firework exploding, that we can explain with science.',pic:'magnifier'},
+ {id:'phen2',type:'mc',q:'Which of these is a phenomenon?',c:['A firework bursting into light and sound','The spelling of the word "energy"','Your favorite color','A list of names'],exp:'A firework bursting is something we can observe and explain with science, so it is a phenomenon.',pic:'firework'},
+ {id:'phen3',type:'mc',q:'Where does most of a firework\'s energy come from?',c:['Chemical potential energy stored inside it','The tiny spark','The air around it','The sound it makes'],exp:'The spark only starts it. The big energy was already stored inside as chemical potential energy.',pic:'spark'},
+ {id:'phen4',type:'tf',q:'True or false: the small spark gives the firework ALL of its energy.',a:false,why:['The spark only adds a little energy to start the reaction; the big energy was already stored inside','Sparks are bigger than fireworks','Fireworks have no energy at all'],exp:'False! The spark is just the starter. The firework\'s stored chemical energy is what makes the big boom.',pic:'spark'},
+ {id:'phen5',type:'order',q:'Put the firework story in order.',steps:['The firework stores chemical potential energy','A small spark adds a little energy','The reaction starts','Stored energy changes into light, sound, thermal and kinetic energy'],exp:'Stored energy first, then a little spark to start it, then the big release of light, sound, heat and motion.',pic:'firework'},
+ {id:'phen6',type:'mc',q:'When a firework explodes, its stored chemical energy changes into...',c:['Light, sound, thermal and kinetic energy','Only sound','More chemical energy','Nothing; it is used up'],exp:'The stored chemical energy transforms into light, sound, thermal (heat) and kinetic (motion) energy.',pic:'firework'},
+ {id:'phen7',type:'mc',q:'How are dominoes like a firework?',c:['A small push releases a lot of stored energy','Dominoes explode','Dominoes need batteries','Both are made of water'],exp:'In both, a small start releases energy that was already stored: chemical in the firework, gravitational in each standing domino.',pic:'dominoes'},
+ {id:'phen8',type:'tf',q:'True or false: when a firework explodes, its energy is used up and disappears.',a:false,why:['Energy is never destroyed; it changes into light, sound, thermal and kinetic energy','Fireworks keep their energy forever','The energy turns into more fireworks'],exp:'False! Energy cannot be destroyed. It changes form and spreads out.',pic:'firework'},
+ {id:'phen9',type:'mc',q:'Why does a firework need a spark at all?',c:['To add a little energy that starts the reaction','To give it all of its energy','To make it heavier','To cool it down'],exp:'The spark adds just a little energy to get the reaction started. Then the stored energy does the rest.',pic:'spark'},
+ {id:'phen10',type:'mc',q:'A big rock sits at the top of a hill. A small kick makes it roll all the way down. How is this like a firework?',c:['A small push released big stored energy','The kick gave it all of its energy','The rock had no energy','Rocks are made of fireworks'],exp:'The high-up rock stored gravitational potential energy. The kick only started it moving.',pic:'shelf'},
+ {id:'phen11',type:'mc',q:'Which sentence explains the firework phenomenon best?',c:['A small spark starts the firework, and its big stored energy is released','The spark makes energy out of nothing','Loud things have no energy','Fireworks get their energy from the sky'],exp:'This is the answer to our guiding question: the energy was stored all along, and the spark just let it out.',pic:'spark'}
+],
+/* ---------------- 2. Systems ---------------- */
+sys:[
+ {id:'sys1',type:'mc',q:'What is a system?',c:['A group of parts that work together','One part that does nothing','A kind of energy','A loud noise'],exp:'A system is a group of parts that work together to do a job.',pic:'gears'},
+ {id:'sys2',type:'mc',q:'Which is a part of the respiratory system?',c:['Lungs','Stomach','Fish','Battery'],exp:'The lungs are where your body takes in oxygen. They are part of the respiratory system.',pic:'lungs'},
+ {id:'sys3',type:'mc',q:'What is the job of the respiratory system?',c:['Take in oxygen and give off carbon dioxide','Pump blood','Break down food','Make light'],exp:'You breathe in oxygen and breathe out carbon dioxide. That is the respiratory system\'s job.',pic:'lungs'},
+ {id:'sys4',type:'sort',q:'Sort each part into its system.',b:['Respiratory system','Video game system','Aquarium'],items:[['Lungs',0],['Diaphragm',0],['Trachea (windpipe)',0],['Buttons',1],['Screen',1],['Console',1],['Filter',2],['Fish',2],['Plants',2]],exp:'Each system has its own parts that work together.',pic:'gears'},
+ {id:'sys5',type:'mc',q:'In a video game system, what is an INPUT?',c:['Pressing a button','Sound coming from the speaker','Light from the screen','The game ending'],exp:'An input goes IN to the system. Pressing a button sends a signal in.',pic:'controller'},
+ {id:'sys6',type:'mc',q:'In a video game system, what are the OUTPUTS?',c:['Light and sound','Button presses','The battery','Your fingers'],exp:'Outputs come OUT of the system: light from the screen and sound from the speakers.',pic:'controller'},
+ {id:'sys7',type:'mc',q:'What happens if the filter is taken out of an aquarium?',c:['The water gets dirty and the fish can get sick','Nothing changes','The fish grow bigger','The water turns into ice'],exp:'The parts of a system depend on each other. Without the filter, the whole aquarium is affected.',pic:'aquarium'},
+ {id:'sys8',type:'tf',q:'True or false: changing one part of a system can affect the whole system.',a:true,why:['The parts interact and depend on each other','Systems only have one part','The parts never touch each other'],exp:'True! Parts of a system work together, so a change in one part affects the others.',pic:'aquarium'},
+ {id:'sys9',type:'mc',q:'What does the diaphragm do?',c:['It is a muscle that helps the lungs fill with air','It makes sounds','It cleans the water','It stores food'],exp:'The diaphragm is a muscle under your lungs. When it moves down, air rushes into your lungs.',pic:'lungs'},
+ {id:'sys10',type:'order',q:'Put the path of air in order when you breathe in.',steps:['Nose or mouth','Trachea (windpipe)','Lungs'],exp:'Air comes in through your nose or mouth, goes down the trachea, and fills your lungs.',pic:'lungs'},
+ {id:'sys11',type:'mc',q:'The battery in a game controller dies. What happens?',c:['The controller stops working, so the game can\'t get your button presses','The game gets louder','Nothing changes','The screen gets brighter'],exp:'The battery gives the controller electrical energy. Without that part, the system can\'t work the same.',pic:'controller'},
+ {id:'sys12',type:'mc',q:'In an aquarium, what do the plants give to the fish?',c:['Oxygen','Electricity','Sound','Gravel'],exp:'Plants give off oxygen that fish need. The fish give off carbon dioxide that plants use. They depend on each other!',pic:'aquarium'},
+ {id:'sys13',type:'sort',q:'Video game system: is it an input or an output?',b:['Input (goes in)','Output (comes out)'],items:[['Pressing a button',0],['Electrical energy from the battery',0],['Light from the screen',1],['Sound from the speakers',1]],exp:'Inputs go into the system (button presses, electrical energy). Outputs come out (light and sound).',pic:'controller'},
+ {id:'sys14',type:'tf',q:'True or false: a system can only have one part.',a:false,why:['A system is a group of parts that work together','Systems are always one solid piece','Parts can\'t work together'],exp:'False! A system always has more than one part, and the parts work together.',pic:'gears'},
+ {id:'sys15',type:'mc',q:'The heater in an aquarium breaks and the water gets too cold. What does this show?',c:['One part can affect the whole system','Heaters are not part of systems','Fish like cold water best','Water has no energy'],exp:'When one part stops working, other parts (like the fish) are affected. That\'s how systems work.',pic:'aquarium'}
+],
+/* ---------------- 3. Stored energy ---------------- */
+store:[
+ {id:'st1',type:'mc',q:'What kind of energy is stored in a stretched rubber band?',c:['Elastic potential energy','Sound energy','Light energy','Chemical potential energy'],exp:'Stretched, squished or twisted things store elastic potential energy.',pic:'can'},
+ {id:'st2',type:'mc',q:'A book on a high shelf has what kind of stored energy?',c:['Gravitational potential energy','Elastic potential energy','Sound energy','Electrical energy'],exp:'Things that are raised up store gravitational potential energy. If the book falls, that energy turns into motion.',pic:'shelf'},
+ {id:'st3',type:'mc',q:'What kind of energy is stored in food?',c:['Chemical potential energy','Gravitational potential energy','Elastic potential energy','Sound energy'],exp:'Food stores chemical potential energy. Your body changes it into motion and heat.',pic:'food'},
+ {id:'st4',type:'mc',q:'A battery stores chemical potential energy. When you use it, that energy changes into...',c:['Electrical energy','Only sound energy','Elastic energy','Nothing'],exp:'A battery transforms its stored chemical energy into electrical energy.',pic:'battery'},
+ {id:'st5',type:'sort',q:'Sort each object by HOW it stores energy.',b:['Gravitational','Elastic','Chemical'],items:[['Rock on a cliff',0],['Kid at the top of a slide',0],['Squished spring',1],['Pulled-back bow string',1],['Twisted rubber band',1],['Apple',2],['Battery',2],['Firework',2]],exp:'Raised up = gravitational. Stretched or squished = elastic. Food, batteries and fuel = chemical.',pic:'shelf'},
+ {id:'st6',type:'mc',q:'How does a comeback can roll back to you?',c:['The twisted rubber band stores elastic energy, then turns it back into kinetic energy','It has a tiny motor','The wind blows it back','Gravity pulls it uphill'],exp:'As the can rolls, the rubber band inside twists up and stores elastic energy. Then it untwists and rolls the can back.',pic:'can'},
+ {id:'st7',type:'order',q:'Put the comeback can\'s energy story in order.',steps:['You push the can (kinetic energy)','The rubber band twists up (elastic potential energy)','The can stops for a moment','The rubber band untwists and the can rolls back (kinetic energy)'],exp:'Kinetic to elastic potential, then back to kinetic. Energy changes form, back and forth!',pic:'can'},
+ {id:'st8',type:'mc',q:'Which ball has MORE gravitational potential energy?',c:['A ball on a high shelf','The same ball on the floor'],exp:'Higher up = more gravitational potential energy.',pic:'shelf'},
+ {id:'st9',type:'mc',q:'Two rocks sit on the same high cliff. Which has more gravitational potential energy?',c:['The heavier rock','The lighter rock','They always have the same'],exp:'At the same height, the heavier object stores more gravitational potential energy.',pic:'shelf'},
+ {id:'st10',type:'tf',q:'True or false: a spring toy pushed down flat stores elastic potential energy.',a:true,why:['Squishing the spring stores energy that is released when it jumps','Springs only store energy in batteries','Flat things have no energy'],exp:'True! A squished spring stores elastic potential energy, ready to jump.',pic:'spring'},
+ {id:'st11',type:'mc',q:'A squished spring toy is let go and jumps up. Its elastic potential energy changes into...',c:['Kinetic energy','Chemical energy','Light energy','Electrical energy'],exp:'The stored elastic energy becomes kinetic energy (motion) as the toy jumps.',pic:'spring'},
+ {id:'st12',type:'tf',q:'True or false: potential energy is energy that is stored.',a:true,why:['It is energy waiting to be used, because of an object\'s position or condition','It is the energy of moving things','It is only found in light'],exp:'True! Potential energy is stored energy.',pic:'spring'},
+ {id:'st13',type:'mc',q:'How can energy be stored?',c:['By raising something up, stretching or squishing it, or in chemicals','Only in moving things','Only in sound','Energy can\'t be stored'],exp:'Energy is stored as gravitational (height), elastic (stretch or squish) or chemical potential energy.',pic:'battery'},
+ {id:'st14',type:'mc',q:'Which has the MOST elastic potential energy?',c:['A rubber band stretched very far','A rubber band stretched a little','A rubber band lying loose'],exp:'The more you stretch it, the more elastic energy it stores. That\'s why it flies farther!',pic:'can'}
+],
+/* ---------------- 4. Potential vs kinetic ---------------- */
+pk:[
+ {id:'pk1',type:'mc',q:'What is kinetic energy?',c:['The energy of motion','Stored energy','Energy in food','Only the energy of light'],exp:'Kinetic energy is the energy something has because it is moving.',pic:'skater'},
+ {id:'pk2',type:'mc',q:'Which has MORE kinetic energy?',c:['A bike going fast','The same bike going slow'],exp:'Faster = more kinetic energy.',pic:'skater'},
+ {id:'pk3',type:'mc',q:'A bowling ball and a tennis ball roll at the same speed. Which has more kinetic energy?',c:['The bowling ball','The tennis ball','They have the same'],exp:'At the same speed, the heavier object has more kinetic energy.',pic:'bowling'},
+ {id:'pk4',type:'sort',q:'Is it mostly POTENTIAL (stored) or mostly KINETIC (moving)?',b:['Potential (stored)','Kinetic (moving)'],items:[['Kid waiting at the top of a slide',0],['Stretched slingshot',0],['Battery on a table',0],['Car driving down the road',1],['Rolling soccer ball',1],['Running dog',1]],exp:'Stored and still = potential. Moving = kinetic.',pic:'pendulum'},
+ {id:'pk5',type:'label',img:'pend',a:['bottom'],q:'Tap the spot where the pendulum has the MOST kinetic energy.',exp:'At the bottom of the swing, the pendulum moves fastest, so it has the most kinetic energy.',pic:'pendulum'},
+ {id:'pk6',type:'label',img:'pend',a:['left','right'],q:'Tap a spot where the pendulum has the MOST potential energy.',exp:'At the highest points of the swing, the pendulum is highest up, so it has the most potential energy.',pic:'pendulum'},
+ {id:'pk7',type:'label',img:'coaster',a:['top1'],q:'Tap where the coaster car has the MOST potential energy.',exp:'The top of the first hill is the highest point, so the car has the most potential energy there.',pic:'coaster'},
+ {id:'pk8',type:'label',img:'coaster',a:['valley'],q:'Tap where the coaster car has the MOST kinetic energy.',exp:'At the lowest point, most of the potential energy has changed into kinetic energy, so the car is fastest there.',pic:'coaster'},
+ {id:'pk9',type:'label',img:'ramp',a:['half'],q:'Tap where the skater has about EQUAL potential and kinetic energy.',exp:'Halfway down, about half of her potential energy has changed into kinetic energy.',pic:'skater'},
+ {id:'pk10',type:'bars',scene:'ramp',h:1,side:-1,th:0,pe:10,ke:0,tol:0,q:'The skater is at the very TOP of the ramp and not moving yet. Set the energy bars. (Total = 10)',exp:'At the top she is high up and not moving: all potential energy (10), no kinetic energy (0).',pic:'bars'},
+ {id:'pk11',type:'bars',scene:'ramp',h:0,side:0,th:0,pe:0,ke:10,tol:0,q:'Now the skater zooms through the BOTTOM of the ramp. Set the energy bars. (No friction. Total = 10)',exp:'At the bottom all of the potential energy has changed into kinetic energy: PE 0, KE 10.',pic:'bars'},
+ {id:'pk12',type:'bars',scene:'ramp',h:0.5,side:1,th:0,pe:5,ke:5,tol:1,q:'The skater is HALFWAY up the ramp. Set the energy bars. (No friction. Total = 10)',exp:'Halfway up, about half is potential and half is kinetic: about 5 and 5. The total is still 10.',pic:'bars'},
+ {id:'pk13',type:'bars',scene:'pend',h:1,side:1,th:2,pe:8,ke:0,tol:0,q:'After many swings, air friction has turned 2 units into thermal energy. The pendulum is at the TOP of its swing. Set PE and KE.',exp:'At the top it stops for an instant, so KE is 0. The total is still 10, so PE = 10 - 2 thermal = 8.',pic:'pendulum'},
+ {id:'pk14',type:'mc',sim:'pend',pin:true,q:'Drag the ball up and let go (or press Release). Watch the bars. Where is KINETIC energy the biggest?',c:['At the bottom of the swing','At the highest points','It is the same everywhere','Pendulums have no kinetic energy'],exp:'At the bottom the pendulum moves fastest, so the orange KE bar is tallest there.',pic:'pendulum'},
+ {id:'pk15',type:'mc',sim:'skatef',q:'Friction is ON. Release the skater and watch. Why does she go a little lower each time?',c:['Some energy changes into thermal energy and sound','Energy gets destroyed','Gravity turns off','She gains extra energy'],exp:'Friction changes some energy into thermal energy and sound. The energy isn\'t gone; it changed form (watch the red bar grow).',pic:'skater'},
+ {id:'pk16',type:'mc',q:'Why is the first hill of a roller coaster the tallest?',c:['The car can\'t go higher than the energy from the first hill allows','Tall hills look prettier','Cars speed up going uphill','It makes the ride shorter'],exp:'All the car\'s energy comes from the first hill. Friction changes a little into thermal energy and sound, so later hills must be lower.',pic:'coaster'},
+ {id:'pk17',type:'tf',q:'True or false: at the very top of its swing, a pendulum stops for an instant, so its kinetic energy is zero.',a:true,why:['It isn\'t moving for that instant, so its energy is all potential','It is moving fastest there','It has no energy at all there'],exp:'True! For a split second at the top it stops, so all its energy is potential.',pic:'pendulum'},
+ {id:'pk18',type:'tf',q:'True or false: when a skater goes a little lower each time, her energy has been destroyed.',a:false,why:['Friction changed some energy into thermal energy and sound','Energy shrinks over time','Skaters make energy out of nothing'],exp:'False! Energy is never destroyed. Friction turned some into thermal energy and sound.',pic:'skater'},
+ {id:'pk19',type:'mc',q:'Mechanical energy is...',c:['Potential energy + kinetic energy','Only sound energy','Only stored chemical energy','Light + sound'],exp:'Mechanical energy is an object\'s potential energy and kinetic energy added together.',pic:'bars'},
+ {id:'pk20',type:'mc',q:'As a roller coaster car rolls DOWN a hill, what happens?',c:['Potential energy changes into kinetic energy','Kinetic energy changes into potential energy','All of its energy disappears','It gains chemical energy'],exp:'Going down, height (PE) turns into speed (KE).',pic:'coaster'},
+ {id:'pk21',type:'mc',q:'As a skater rolls UP the ramp, what happens?',c:['Kinetic energy changes into potential energy, so she slows down','She speeds up','Potential energy changes into kinetic energy','She loses all her energy'],exp:'Going up, speed (KE) turns into height (PE), so she slows down.',pic:'skater'},
+ {id:'pk22',type:'order',q:'Put the pendulum\'s swing in order, starting at the top.',steps:['Top of the swing: most PE','Swinging down: PE changes into KE','Bottom: most KE','Swinging up: KE changes back into PE','Other top: most PE again'],exp:'The energy trades back and forth: PE, then KE, then PE again.',pic:'pendulum'},
+ {id:'pk23',type:'mc',q:'A ball is dropped. Right before it hits the ground, it has...',c:['The most kinetic energy','The most potential energy','No energy','Only sound energy'],exp:'As it falls, PE changes into KE. Right before landing it is moving fastest, so KE is greatest.',pic:'bounce'},
+ {id:'pk24',type:'tf',q:'True or false: potential and kinetic energy can trade back and forth, and without friction the total stays the same.',a:true,why:['Energy is conserved; it only changes form','The total doubles at the bottom','Energy is made at the top'],exp:'True! Energy is conserved. PE + KE stays the same when there is no friction.',pic:'bars'}
+],
+/* ---------------- 5. Forms of energy ---------------- */
+forms:[
+ {id:'f1',type:'sort',q:'Sort each example into its form of energy.',b:['Light','Sound','Thermal (heat)'],items:[['Glow stick',0],['Flashlight beam',0],['Drum beat',1],['Dog barking',1],['Warm oven',2],['Hot cocoa',2]],exp:'Light lets us see, sound is vibrations we hear, and thermal energy is what we feel as heat.',pic:'bulb'},
+ {id:'f2',type:'sort',q:'Sort each example into its form of energy.',b:['Electrical','Chemical potential','Elastic potential'],items:[['Lightning',0],['Electricity in wires',0],['Sandwich',1],['Gasoline',1],['Stretched trampoline',2],['Wound-up toy spring',2]],exp:'Electricity flows; chemicals in food and fuel store energy; stretched or squished things store elastic energy.',pic:'battery'},
+ {id:'f3',type:'mc',q:'What form of energy does a drum make when you hit it?',c:['Sound','Light','Electrical','Chemical'],exp:'The drum vibrates and makes sound energy that travels to your ears.',pic:'drum'},
+ {id:'f4',type:'mc',q:'Energy that flows through wires to power a lamp is...',c:['Electrical energy','Sound energy','Elastic energy','Gravitational energy'],exp:'Electrical energy flows through wires.',pic:'bulb'},
+ {id:'f5',type:'mc',q:'Hot soup has a lot of...',c:['Thermal energy','Sound energy','Elastic energy','Light energy'],exp:'Hot things have lots of thermal energy: their particles move fast.',pic:'cocoa'},
+ {id:'f6',type:'mc',q:'Gasoline in a car stores which kind of energy?',c:['Chemical potential energy','Elastic potential energy','Sound energy','Light energy'],exp:'Fuels like gasoline store chemical potential energy.',pic:'car'},
+ {id:'f7',type:'mc',q:'Which form of energy lets you see?',c:['Light energy','Sound energy','Elastic energy','Chemical energy'],exp:'Light energy enters your eyes so you can see.',pic:'bulb'},
+ {id:'f8',type:'mc',q:'A kid sitting at the top of a tall slide has...',c:['Gravitational potential energy','Elastic potential energy','Electrical energy','Sound energy'],exp:'Being high up stores gravitational potential energy. Sliding down turns it into kinetic energy.',pic:'shelf'},
+ {id:'f9',type:'tf',q:'True or false: sound is a form of energy.',a:true,why:['Sound carries energy as vibrations that travel through matter','Sound is a kind of light','Sound is a kind of matter'],exp:'True! Sound is energy carried by vibrations.',pic:'speaker'},
+ {id:'f10',type:'mc',q:'What is thermal energy?',c:['The energy of moving particles; we feel it as heat','The energy of sound','Energy found only in batteries','Light from stars only'],exp:'Thermal energy comes from the motion of tiny particles. Faster particles = hotter.',pic:'particles'},
+ {id:'f11',type:'mc',q:'A rolling ball has which form of energy?',c:['Kinetic (mechanical) energy','Chemical energy','Sound energy','Elastic energy'],exp:'Anything that moves has kinetic energy, which is part of mechanical energy.',pic:'skater'},
+ {id:'f12',type:'sort',q:'Is the energy STORED or IN ACTION?',b:['Stored (potential)','In action (moving or given off)'],items:[['Chemical energy in food',0],['Elastic energy in a stretched rubber band',0],['Gravitational energy in a raised hammer',0],['Light from a lamp',1],['Sound from a bell',1],['Kinetic energy of a running dog',1]],exp:'Potential energy is stored. Light, sound and kinetic energy are energy in action.',pic:'battery'},
+ {id:'f13',type:'mc',q:'Which is an example of elastic potential energy?',c:['A pulled-back slingshot','A hot stove','A ringing bell','A shining flashlight'],exp:'A pulled-back slingshot is stretched, so it stores elastic potential energy.',pic:'spring'},
+ {id:'f14',type:'mc',q:'A lightning bolt is mostly which form of energy?',c:['Electrical energy','Elastic energy','Chemical energy in food','Gravitational energy'],exp:'Lightning is a giant spark of electricity. It also makes light, sound (thunder) and heat.',pic:'bulb'},
+ {id:'f15',type:'tf',q:'True or false: mechanical energy is an object\'s kinetic energy plus its potential energy.',a:true,why:['It is kinetic + potential energy added together','It is only energy from machines with motors','It is the same thing as sound'],exp:'True! Mechanical energy = kinetic + potential.',pic:'bars'}
+],
+/* ---------------- 6. Transfer vs transformation ---------------- */
+tt:[
+ {id:'tt1',type:'mc',q:'What is an energy TRANSFER?',c:['Energy moves from one object to another','Energy changes into a different form','Energy is destroyed','Energy is created'],exp:'Transfer = energy moves to another object and stays the same form.',pic:'cocoa'},
+ {id:'tt2',type:'mc',q:'What is an energy TRANSFORMATION?',c:['Energy changes from one form to another','Energy moves to another object but stays the same form','Energy disappears','Energy is made from nothing'],exp:'Transformation = energy changes form, like electrical into light.',pic:'toaster'},
+ {id:'tt3',type:'sort',q:'Transfer (moves) or transformation (changes form)?',b:['Transfer (moves)','Transformation (changes form)'],items:[['Hot cocoa warms your hands',0],['Bowling ball knocks over pins',0],['Your foot kicks a ball',0],['Toaster gets hot',1],['Solar panel makes electricity',1],['Speaker plays music',1]],exp:'Moving to another object = transfer. Changing form = transformation.',pic:'bowling'},
+ {id:'tt4',type:'order',q:'Flashlight! Put the energy chain in order.',steps:['Chemical energy in the battery','Electrical energy in the wires','Light and thermal energy from the bulb'],exp:'Chemical -> electrical -> light + thermal. That\'s a transformation chain!',pic:'flashlight'},
+ {id:'tt5',type:'order',q:'You eat breakfast and go for a run. Put the energy chain in order.',steps:['Food stores chemical potential energy','Your muscles use that chemical energy','You run (kinetic energy) and get warm (thermal energy)'],exp:'Chemical energy from food transforms into kinetic and thermal energy.',pic:'runner'},
+ {id:'tt6',type:'order',q:'Solar fan! Put the energy chain in order.',steps:['Light energy from the Sun','The solar panel makes electrical energy','The fan spins (kinetic energy)'],exp:'Light -> electrical -> kinetic.',pic:'solar'},
+ {id:'tt7',type:'mc',q:'A toaster transforms electrical energy into...',c:['Thermal energy and light','Only sound','Chemical energy','Elastic energy'],exp:'The toaster\'s wires get hot (thermal) and glow (light).',pic:'toaster'},
+ {id:'tt8',type:'mc',q:'A speaker transforms electrical energy into...',c:['Sound energy','Light energy','Chemical energy','Gravitational energy'],exp:'A speaker vibrates and turns electrical energy into sound.',pic:'speaker'},
+ {id:'tt9',type:'mc',q:'A solar panel transforms...',c:['Light energy into electrical energy','Sound into light','Electrical energy into food','Thermal energy into elastic energy'],exp:'Solar panels catch sunlight and make electricity.',pic:'solar'},
+ {id:'tt10',type:'mc',q:'Your hands get warm holding hot cocoa. Which way does the thermal energy move?',c:['From the cocoa to your hands','From your hands to the cocoa','It doesn\'t move','Cold moves into the cocoa'],exp:'Thermal energy always moves from the hotter thing to the cooler thing.',pic:'cocoa'},
+ {id:'tt11',type:'tf',q:'True or false: a bowling ball knocking down pins is an energy TRANSFER.',a:true,why:['The ball\'s kinetic energy moves into the pins','The ball turns into light','The pins create new energy'],exp:'True! Kinetic energy moves from the ball to the pins.',pic:'bowling'},
+ {id:'tt12',type:'tf',q:'True or false: a flashlight bulb gets warm because some energy becomes thermal energy.',a:true,why:['Energy often changes into more than one form; some becomes heat','Bulbs only warm up from sunlight','The switch makes the heat'],exp:'True! Electrical energy becomes light AND some thermal energy.',pic:'flashlight'},
+ {id:'tt13',type:'mc',q:'You rub your hands together fast and they get warm. What happens?',c:['Kinetic energy transforms into thermal energy','Thermal energy transforms into sound','Chemical energy becomes light','Nothing happens'],exp:'Friction changes the motion (kinetic) energy into thermal energy.',pic:'hands'},
+ {id:'tt14',type:'mc',q:'You wind up a toy car and let it go. What happens to the energy?',c:['Elastic potential energy changes into kinetic energy','Electrical energy changes into light','Sound changes into chemical energy','Thermal energy changes into elastic energy'],exp:'Winding stores elastic energy in a spring. Letting go turns it into motion.',pic:'spring'},
+ {id:'tt15',type:'mc',q:'A car engine transforms gasoline\'s chemical energy mostly into...',c:['Kinetic energy (motion) and thermal energy','Only light','Elastic energy','More gasoline'],exp:'The engine turns chemical energy into motion, and a lot becomes heat too.',pic:'car'},
+ {id:'tt16',type:'mc',q:'Which one is a TRANSFORMATION?',c:['A lamp changes electrical energy into light','Thermal energy moves from a stove to a pot','A bat\'s kinetic energy moves into a ball','Thermal energy moves from cocoa to your hands'],exp:'The lamp changes the FORM of the energy. The others move energy without changing its form (transfers).',pic:'bulb'}
+],
+/* ---------------- 7. Matter and energy ---------------- */
+matter:[
+ {id:'m1',type:'mc',q:'When you heat water, what happens to its particles?',c:['They move faster','They stop moving','They disappear','They shrink'],exp:'Adding thermal energy makes particles move faster.',pic:'particles'},
+ {id:'m2',type:'mc',q:'An ice cube melts in your hand. Where did the energy come from?',c:['Thermal energy moved from your warm hand to the ice','The ice made its own energy','Cold moved into your hand','Sound energy'],exp:'Thermal energy moves from warmer things to cooler things, so your hand gave energy to the ice.',pic:'melt'},
+ {id:'m3',type:'tf',q:'True or false: when ice melts into water, the mass stays the same.',a:true,why:['It is the same particles; only how they move and are arranged changes','Water is always heavier than ice','Melting makes brand new particles'],exp:'True! Melting changes the state, not the amount of matter.',pic:'melt'},
+ {id:'m4',type:'mc',q:'Ice, liquid water and steam. In which do the particles move FASTEST?',c:['Steam','Liquid water','Ice'],exp:'Steam has the most thermal energy, so its particles move fastest.',pic:'particles'},
+ {id:'m5',type:'sort',q:'Is energy being ADDED or TAKEN AWAY?',b:['Energy added (heating)','Energy taken away (cooling)'],items:[['Ice melting',0],['Water boiling',0],['Water freezing',1],['Steam turning into drops on a cold mirror',1]],exp:'Melting and boiling need energy added. Freezing and condensing happen when energy is taken away.',pic:'melt'},
+ {id:'m6',type:'mc',q:'Which cup of cocoa has faster-moving particles?',c:['The hotter cup','The cooler cup','They are the same'],exp:'Hotter = faster-moving particles.',pic:'particles'},
+ {id:'m7',type:'mc',q:'When water freezes into ice, its particles...',c:['Slow down and lock into place','Speed up','Disappear','Turn into air'],exp:'Taking energy away slows the particles down until they lock into a solid.',pic:'particles'},
+ {id:'m8',type:'tf',q:'True or false: melted ice (water) has LESS mass than the ice cube had.',a:false,why:['Melting only changes the particles\' motion and arrangement; the mass stays the same','Water has no mass','Ice has no mass'],exp:'False! 100 grams of ice melts into 100 grams of water.',pic:'melt'},
+ {id:'m9',type:'order',q:'Put these in order from SLOWEST particles to FASTEST particles.',steps:['Ice (solid)','Liquid water','Steam (gas)'],exp:'Solid particles vibrate in place, liquid particles slide around, gas particles zoom around.',pic:'particles'},
+ {id:'m10',type:'mc',q:'What does a thermometer measure?',c:['How hot or cold something is (how fast its particles move)','How heavy something is','How big something is','How loud something is'],exp:'Temperature tells how hot or cold something is. Hotter means faster-moving particles.',pic:'particles'},
+ {id:'m11',type:'mc',q:'A chocolate bar melts in a hot car. The melted chocolate has...',c:['The same mass as before','Less mass','More mass','No mass'],exp:'Melting doesn\'t add or remove matter, so the mass stays the same.',pic:'melt'}
+],
+/* ---------------- 8. Conservation & dominoes ---------------- */
+cons:[
+ {id:'c1',type:'mc',q:'What does "energy is conserved" mean?',c:['Energy cannot be created or destroyed, only transferred or transformed','Energy gets used up','Energy is made from nothing','Energy only lives in batteries'],exp:'This is the law of conservation of energy.',pic:'bars'},
+ {id:'c2',type:'mc',q:'Why does a standing domino have energy?',c:['It is standing up, so it has gravitational potential energy','It has a battery','It is moving fast','It is hot'],exp:'A standing domino\'s middle is raised up, so it stores gravitational potential energy.',pic:'dominoes'},
+ {id:'c3',type:'order',q:'Put the domino chain in order.',steps:['Push the first domino','It falls (PE changes into KE)','It hits the next domino (energy transfer)','The chain keeps going','The last domino falls: click! (sound and a little thermal energy)'],exp:'Each domino\'s stored energy becomes motion, and it transfers energy to the next one.',pic:'dominoes'},
+ {id:'c4',type:'tf',q:'True or false: when the dominoes stop, all their energy is gone forever.',a:false,why:['It changed into sound and a little thermal energy that spread out','Dominoes eat energy','Energy disappears when things stop'],exp:'False! The energy changed form and spread out into the room.',pic:'dominoes'},
+ {id:'c5',type:'mc',q:'A ball bounces lower and lower and then stops. Where did its energy go?',c:['Into thermal energy and sound','It was destroyed','Into the ball\'s color','Back into the sky'],exp:'Each bounce changes some energy into sound and thermal energy.',pic:'bounce'},
+ {id:'c6',type:'mc',q:'A swing slows down if no one pushes it. The energy is...',c:['Changed into thermal energy and sound by friction and air','Destroyed','Created','Turned into new matter'],exp:'Friction and air change the swing\'s energy into thermal energy and sound. None is destroyed.',pic:'pendulum'},
+ {id:'c7',type:'bars',scene:'ramp',h:0,side:0,th:1,pe:0,ke:9,tol:0,q:'Friction changed 1 unit of energy into thermal energy. The skater is at the BOTTOM. Set PE and KE so the total stays 10.',exp:'At the bottom PE is 0. The total must stay 10, so KE = 10 - 1 thermal = 9.',pic:'bars'},
+ {id:'c8',type:'tf',q:'True or false: the total amount of energy stays the same, even when it changes form.',a:true,why:['Energy is conserved','The total grows every time','Energy is always lost'],exp:'True! That is the law of conservation of energy.',pic:'bars'},
+ {id:'c9',type:'mc',q:'A small push can knock down a long line of dominoes because...',c:['Each domino already has stored energy that the push releases','The push has enormous energy','Dominoes are magnetic','The last domino pulls them'],exp:'Each standing domino stores its own gravitational potential energy. The push just starts the chain.',pic:'dominoes'},
+ {id:'c10',type:'mc',q:'Which sentence is TRUE?',c:['Energy changes form, but the total stays the same','Energy gets used up and vanishes','Energy can be made from nothing','Things that stop have destroyed their energy'],exp:'Energy is conserved: it changes form, but the total stays the same.',pic:'bars'},
+ {id:'c11',type:'mc',q:'A spinning top slows down and falls over. Its kinetic energy mostly became...',c:['Thermal energy and sound from friction','Chemical energy','Nothing; it vanished','Light energy'],exp:'Friction with the floor and air changes the top\'s motion into thermal energy and sound.',pic:'hands'}
+],
+/* ---------------- 9. Waves ---------------- */
+waves:[
+ {id:'w1',type:'mc',q:'What does a wave carry from place to place?',c:['Energy','The water and sand','The rope itself','All the air in the room'],exp:'A wave carries energy. The matter only moves back and forth or up and down in place.',pic:'duck'},
+ {id:'w2',type:'tf',q:'True or false: a wave carries matter along with it as it travels.',a:false,why:['The matter moves back and forth or up and down in place; only the energy travels','Waves carry everything they touch','Waves are made of matter that travels far'],exp:'False! The energy travels, but the matter stays close to where it started.',pic:'duck'},
+ {id:'w3',type:'mc',q:'What is a medium?',c:['The matter a wave travels through, like air, water or a rope','The middle size of a wave','A kind of energy','How fast a wave goes'],exp:'A medium can be a solid, a liquid or a gas.',pic:'lwave'},
+ {id:'w4',type:'mc',q:'Why can\'t sound travel through outer space?',c:['Space is empty; there is no medium for sound to travel through','Space is too cold','Sound is too slow','Space is too bright'],exp:'Sound needs matter to travel through. Space has almost no matter, so sound can\'t travel there.',pic:'space'},
+ {id:'w5',type:'sort',q:'Does it need a medium (matter) to travel?',b:['Needs a medium','Does NOT need a medium'],items:[['Sound',0],['Water waves',0],['A wave on a rope',0],['Sunlight',1],['Light from stars',1]],exp:'Sound and other mechanical waves need a medium. Light can travel through empty space; that\'s how sunlight reaches us.',pic:'space'},
+ {id:'w6',type:'label',img:'twave',a:['crest'],q:'Tap the CREST of this transverse wave.',exp:'The crest is the highest point of a transverse wave.',pic:'twave'},
+ {id:'w7',type:'label',img:'twave',a:['trough'],q:'Tap the TROUGH of this transverse wave.',exp:'The trough is the lowest point of a transverse wave.',pic:'twave'},
+ {id:'w8',type:'label',img:'twave',a:['wavelength'],q:'Tap the WAVELENGTH.',exp:'The wavelength is the distance from one crest to the next crest.',pic:'twave'},
+ {id:'w9',type:'label',img:'twave',a:['amplitude'],q:'Tap the AMPLITUDE.',exp:'Amplitude is the height from the rest line up to the crest. Bigger amplitude = more energy.',pic:'amp'},
+ {id:'w10',type:'label',img:'lwave',a:['compression'],q:'Tap a COMPRESSION in this longitudinal wave.',exp:'A compression is where the coils (or particles) are squished close together.',pic:'lwave'},
+ {id:'w11',type:'label',img:'lwave',a:['rarefaction'],q:'Tap a RAREFACTION in this longitudinal wave.',exp:'A rarefaction is where the coils (or particles) are spread apart.',pic:'lwave'},
+ {id:'w12',type:'label',img:'lwave',a:['wavelength'],q:'Tap the WAVELENGTH of this longitudinal wave.',exp:'In a longitudinal wave, the wavelength is from one compression to the next compression.',pic:'lwave'},
+ {id:'w13',type:'mc',q:'In a TRANSVERSE wave, the medium moves...',c:['Up and down, at a right angle to the wave\'s direction','Back and forth, in the same direction as the wave','Not at all','In big circles only'],exp:'Transverse: the medium moves up and down while the wave travels forward.',pic:'twave'},
+ {id:'w14',type:'mc',q:'In a LONGITUDINAL wave, the medium moves...',c:['Back and forth, in the same direction the wave travels','Up and down, at a right angle to the wave','Not at all','Only upward'],exp:'Longitudinal: the medium moves back and forth along the same line the wave travels.',pic:'lwave'},
+ {id:'w15',type:'sort',q:'Transverse or longitudinal?',b:['Transverse','Longitudinal'],items:[['Shaking a slinky side to side',0],['Shaking a jump rope up and down',0],['Light',0],['Sound traveling through air',1],['Pushing and pulling a slinky',1],['Your voice reaching a friend',1]],exp:'Up-and-down or side-to-side shaking makes transverse waves (light is transverse too). Sound and push-pull make longitudinal waves.',pic:'twave'},
+ {id:'w16',type:'mc',sim:'slinkyL',pin:true,q:'Watch the RED coil in this push-pull wave. How does it move?',c:['Back and forth, in the same direction as the wave','Up and down','It travels all the way to the end','It doesn\'t move'],exp:'In a longitudinal wave, each coil moves back and forth along the slinky, the same direction the wave travels.',pic:'lwave'},
+ {id:'w17',type:'mc',sim:'slinkyT',pin:true,q:'Watch the RED coil as the wave passes. What does it show?',c:['The coil moves up and down but stays in its place; the energy travels','The coil travels to the end with the wave','The coil doesn\'t move at all','The wave carries the coil away'],exp:'The coil only bobs up and down. The ENERGY is what travels along the slinky.',pic:'twave'},
+ {id:'w18',type:'mc',q:'What is amplitude?',c:['How tall the wave is, from the rest line to the crest','The distance from crest to crest','How fast the wave moves','The bottom of the wave'],exp:'Amplitude is the height from the rest line to the crest.',pic:'amp'},
+ {id:'w19',type:'mc',q:'A wave with a BIGGER amplitude carries...',c:['More energy','Less energy','No energy','The same energy as a tiny wave'],exp:'Bigger amplitude = more energy. That\'s why big ocean waves are so powerful.',pic:'amp'},
+ {id:'w20',type:'mc',q:'Which sound has a bigger amplitude?',c:['A loud shout','A soft whisper'],exp:'Louder sounds have bigger amplitudes and carry more energy.',pic:'amp'},
+ {id:'w21',type:'mc',q:'What is a wavelength?',c:['The distance from one crest to the next crest','The height of the wave','How loud the wave is','The bottom of the wave'],exp:'Wavelength is measured from one crest to the next (or one compression to the next).',pic:'twave'},
+ {id:'w22',type:'table',pin:true,q:'Complete the wave table! Tap a card, then tap the box where it belongs.',cols:['Longitudinal','Transverse'],rows:[{h:'How the medium moves',v:['Back and forth, same direction as the wave','Up and down, at a right angle to the wave']},{h:'Parts',v:['Compression and rarefaction','Crest and trough']},{h:'Picture',v:['@lmini','@tmini']},{h:'Example',v:['Sound traveling through air','Shaking a rope up and down']}],exp:'Longitudinal = back and forth, compressions and rarefactions, like sound. Transverse = up and down, crests and troughs, like a shaken rope.',pic:'lwave'},
+ {id:'w23',type:'mc',q:'In a longitudinal wave, a COMPRESSION is where...',c:['The coils or particles are squished close together','The coils are spread far apart','The wave is tallest','There is no medium'],exp:'Compression = squished together.',pic:'lwave'},
+ {id:'w24',type:'mc',q:'A RAREFACTION is where...',c:['The coils or particles are spread apart','The coils are squished together','The top of the wave is','The wave stops'],exp:'Rarefaction = spread apart.',pic:'lwave'},
+ {id:'w25',type:'tf',q:'True or false: sound is a longitudinal wave.',a:true,why:['Air particles squish together and spread apart in the same direction the sound travels','Sound moves up and down like a shaken rope','Sound doesn\'t need anything to travel through'],exp:'True! Sound is made of compressions and rarefactions moving through a medium.',pic:'speaker'},
+ {id:'w26',type:'tf',q:'True or false: light needs air to travel.',a:false,why:['Light can travel through empty space; that\'s how sunlight reaches Earth','Light only travels through water','Light is a sound wave'],exp:'False! Light doesn\'t need a medium. Sound does.',pic:'space'},
+ {id:'w27',type:'mc',q:'A duck floats on a pond as waves pass. What happens to the duck?',c:['It bobs up and down but mostly stays in the same place','It gets carried all the way to shore','It sinks','It doesn\'t move at all'],exp:'The wave\'s energy passes by. The duck (and the water) mostly just bob in place.',pic:'duck'},
+ {id:'w28',type:'mc',q:'Another name for a longitudinal wave is...',c:['A compression wave','A light wave','A crest wave','A space wave'],exp:'Longitudinal waves are also called compression waves because they have compressions.',pic:'lwave'}
+]
+};
+
+/* ===================== helpers ===================== */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ALLQ=[];Object.keys(BANK).forEach(t=>BANK[t].forEach(q=>{q.topic=t;ALLQ.push(q)}));
+const QBYID={};ALLQ.forEach(q=>QBYID[q.id]=q);
+const topicOf=id=>TOPICS.find(t=>t.id===id);
+
+/* ===================== storage (works without localStorage) ===================== */
+const KEY='energy-detective-v1';
+const store={get(){try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+function defState(){return{name:'Detective',look:{skin:0,hair:0,hat:0,coat:0,pal:'firefly'},stars:{},stickers:{},stats:{},missed:{},hist:[]}}
+let S=defState();
+(function(){const v=store.get();if(v&&typeof v==='object'){S=Object.assign(defState(),v);S.look=Object.assign(defState().look,v.look||{})}})();
+function save(){store.set(S)}
+
+/* ===================== speech ===================== */
+function say(text){try{if(!('speechSynthesis' in window))return toast('Read-aloud isn\'t available on this device');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+
+/* ===================== pictures (inline SVG) ===================== */
+const sv=(inner,vb)=>`<svg viewBox="${vb||'0 0 200 140'}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+const INK='#3B2F45';
+const T=(x,y,s,txt,fill,anchor)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" fill="${fill||INK}" text-anchor="${anchor||'middle'}" font-family="Nunito,Trebuchet MS,sans-serif">${txt}</text>`;
+function smooth(pts){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1]}`}return d}
+function sinePath(x0,x1,y,amp,lam,step){let d='';for(let x=x0;x<=x1+.01;x+=step||4){const yy=y-amp*Math.sin(2*Math.PI*(x-x0)/lam);d+=(d?' L':'M')+x.toFixed(1)+','+yy.toFixed(1)}return d}
+const COASTER_PTS=[[5,62],[60,45],[105,118],[150,185],[200,150],[250,100],[290,118],[330,150],[395,152]];
+function twaveAnim(){let s='<rect width="400" height="200" rx="16" fill="#EAF6FF"/>';s+=`<line x1="20" y1="100" x2="380" y2="100" stroke="#9fb7cc" stroke-width="2" stroke-dasharray="6 5"/>`;
+ for(let x=20;x<=380;x+=12){const f=((x-20)/160)%1;const red=x===200;s+=`<circle cx="${x}" cy="100" r="${red?8:6}" fill="${red?'#E2526B':'#2F8AD8'}"><animate attributeName="cy" values="100;55;100;145;100" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" dur="1.6s" begin="${(-(1-f)*1.6).toFixed(2)}s" repeatCount="indefinite"/></circle>`}
+ s+=T(200,190,15,'wave travels to the right  &#8594;')+T(200,22,15,'beads only move up and down &#8597;');return sv(s,'0 0 400 200')}
+function lwaveAnim(){let s='<rect width="400" height="200" rx="16" fill="#F1FFF6"/>';
+ for(let i=0;i<=40;i++){const x=20+i*9;const f=((x-20)/120)%1;const red=i===20;s+=`<line x1="${x}" y1="62" x2="${x}" y2="138" stroke="${red?'#E2526B':'#3FA37A'}" stroke-width="${red?5:3}" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;11 0;0 0;-11 0;0 0" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" dur="1.4s" begin="${(-(1-f)*1.4).toFixed(2)}s" repeatCount="indefinite"/></line>`}
+ s+=T(200,180,15,'wave travels to the right  &#8594;')+T(200,40,15,'coils only move back and forth &#8596;');return sv(s,'0 0 400 200')}
+const PIC={
+ magnifier:()=>sv(`<circle cx="85" cy="62" r="38" fill="#DFF1FF" stroke="${INK}" stroke-width="8"/><path d="M68 48 Q78 36 94 40" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="113" y1="90" x2="150" y2="125" stroke="#8C6B4F" stroke-width="16" stroke-linecap="round"/><g class="glow"><circle cx="160" cy="30" r="5" fill="#FFD23F"/><circle cx="30" cy="110" r="4" fill="#FFD23F"/></g>`),
+ firework:()=>{let r='';const cols=['#FFD23F','#FF7AA2','#7DE3FF','#B9F27C','#FFA94D','#C9A7FF'];for(let i=0;i<12;i++){const a=i*Math.PI/6,x=100+Math.cos(a)*44,y=55+Math.sin(a)*44;r+=`<line x1="${100+Math.cos(a)*12}" y1="${55+Math.sin(a)*12}" x2="${x}" y2="${y}" stroke="${cols[i%6]}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="${cols[(i+2)%6]}"/>`}
+  return sv(`<rect width="200" height="140" rx="14" fill="#2E2A5A"/><circle cx="20" cy="20" r="1.5" fill="#fff"/><circle cx="175" cy="30" r="1.5" fill="#fff"/><circle cx="160" cy="110" r="1.5" fill="#fff"/><circle cx="35" cy="95" r="1.5" fill="#fff"/><line x1="100" y1="135" x2="100" y2="90" stroke="#FFD23F" stroke-width="3" stroke-dasharray="4 5"/><g class="burst" style="transform-origin:100px 55px">${r}</g>`)},
+ spark:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF4E0"/><rect x="62" y="40" width="58" height="88" rx="8" fill="#E2526B" stroke="${INK}" stroke-width="3"/><rect x="62" y="62" width="58" height="10" fill="#FFD23F"/><rect x="62" y="96" width="58" height="10" fill="#FFD23F"/><path d="M91 40 Q95 22 112 18" stroke="${INK}" stroke-width="3" fill="none"/><g class="flick" style="transform-origin:114px 17px"><path d="M114 6 L117 14 L126 15 L118 20 L121 29 L114 23 L107 29 L110 20 L102 15 L111 14Z" fill="#FFD23F" stroke="#FF8A3D" stroke-width="2"/></g>${T(150,30,12,'small spark')}${T(150,44,11,'(a little energy)')}${T(160,88,12,'BIG stored')}${T(160,102,12,'chemical')}${T(160,116,12,'energy')}`),
+ dominoes:()=>{let r='';for(let i=0;i<6;i++){const x=28+i*26;r+=`<g class="topple" style="transform-origin:${x+10}px 118px;animation-delay:${(i*.18).toFixed(2)}s"><rect x="${x}" y="70" width="10" height="48" rx="2" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x+5}" cy="82" r="1.8" fill="${INK}"/><circle cx="${x+5}" cy="104" r="1.8" fill="${INK}"/></g>`}
+  return sv(`<rect width="200" height="140" rx="14" fill="#FFF4E0"/><line x1="10" y1="119" x2="190" y2="119" stroke="${INK}" stroke-width="3"/>${r}<path d="M6 82 L20 82" stroke="#E2526B" stroke-width="4" stroke-linecap="round"/><path d="M15 76 L22 82 L15 88" stroke="#E2526B" stroke-width="4" fill="none" stroke-linecap="round"/>${T(100,30,13,'tiny push')}${T(100,46,12,'stored energy released!')}`)},
+ lungs:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF0F3"/><rect x="94" y="12" width="12" height="40" rx="5" fill="#F7B3C2" stroke="${INK}" stroke-width="3"/><g class="breathe" style="transform-origin:100px 80px"><path d="M94 50 C70 40 50 60 52 92 C54 112 80 114 92 104 Z" fill="#FF8FA8" stroke="${INK}" stroke-width="3"/><path d="M106 50 C130 40 150 60 148 92 C146 112 120 114 108 104 Z" fill="#FF8FA8" stroke="${INK}" stroke-width="3"/></g><path class="diaph" d="M40 116 Q100 96 160 116" stroke="#C77D2E" stroke-width="6" fill="none" stroke-linecap="round"/>${T(150,22,12,'trachea','#3B2F45','start')}${T(30,70,12,'lung','#3B2F45','middle')}${T(100,134,12,'diaphragm')}${T(36,24,11,'oxygen in','#2E9E5B')}${T(164,62,10,'CO2 out','#D9573F')}`),
+ controller:()=>sv(`<rect width="200" height="140" rx="14" fill="#EEF0FF"/><path d="M18 78 Q20 58 40 58 L84 58 Q102 58 104 78 L108 104 Q110 116 98 114 L86 100 L38 100 L26 114 Q14 116 16 104Z" fill="#7C6CF0" stroke="${INK}" stroke-width="3"/><circle cx="84" cy="74" r="5" fill="#FFD23F"/><circle cx="94" cy="84" r="5" fill="#FF7AA2"/><rect x="32" y="74" width="18" height="6" rx="2" fill="#fff"/><rect x="38" y="68" width="6" height="18" rx="2" fill="#fff"/><rect x="126" y="34" width="62" height="46" rx="6" fill="${INK}"/><rect x="131" y="39" width="52" height="36" rx="3" fill="#7DE3FF" class="glow"/><rect x="150" y="80" width="14" height="10" fill="${INK}"/><path d="M108 70 L122 62" stroke="#2E9E5B" stroke-width="3" stroke-dasharray="4 3"/>${T(60,40,13,'INPUT: buttons')}${T(158,108,13,'OUTPUT:')}${T(158,124,12,'light + sound')}`),
+ aquarium:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF8EC"/><rect x="20" y="24" width="160" height="104" rx="8" fill="#BFE8FF" stroke="${INK}" stroke-width="3"/><rect x="20" y="18" width="160" height="8" rx="3" fill="#FFD23F" stroke="${INK}" stroke-width="2"/><rect x="22" y="110" width="156" height="16" fill="#D8B48A"/><path d="M50 110 Q40 90 52 76 Q60 64 50 50" stroke="#3FA37A" stroke-width="5" fill="none"/><path d="M60 110 Q66 92 58 80" stroke="#3FA37A" stroke-width="4" fill="none"/><rect x="150" y="30" width="20" height="34" rx="3" fill="#9C8FB0" stroke="${INK}" stroke-width="2"/><rect x="30" y="34" width="6" height="40" rx="3" fill="#E2526B"/><g class="swim"><ellipse cx="88" cy="74" rx="16" ry="10" fill="#FF8A3D" stroke="${INK}" stroke-width="2"/><path d="M72 74 L62 66 L62 82Z" fill="#FF8A3D" stroke="${INK}" stroke-width="2"/><circle cx="96" cy="71" r="2" fill="${INK}"/></g><circle class="rise" cx="120" cy="96" r="3" fill="#fff"/><circle class="rise2" cx="126" cy="100" r="2.5" fill="#fff"/>${T(160,76,10,'filter')}${T(33,86,9,'heater')}`),
+ can:()=>sv(`<rect width="200" height="140" rx="14" fill="#F4EEFF"/><line x1="10" y1="122" x2="190" y2="122" stroke="${INK}" stroke-width="3"/><g class="rollback"><rect x="22" y="58" width="70" height="62" rx="10" fill="#C9D3E3" stroke="${INK}" stroke-width="3"/><path d="M28 66 L86 112 M86 66 L28 112" stroke="#E2526B" stroke-width="4"/><rect x="50" y="82" width="14" height="14" rx="2" fill="#555" /></g>${T(100,26,13,'rubber band twists up')}${T(100,42,12,'= elastic potential energy')}`),
+ spring:()=>sv(`<rect width="200" height="140" rx="14" fill="#F4EEFF"/><line x1="40" y1="124" x2="160" y2="124" stroke="${INK}" stroke-width="3"/><g class="boing" style="transform-origin:100px 122px"><path d="M100 122 L80 114 L120 106 L80 98 L120 90 L80 82 L120 74 L80 66 L100 60" stroke="#9B6BCF" stroke-width="5" fill="none" stroke-linejoin="round"/></g><g class="boinghead"><circle cx="100" cy="46" r="16" fill="#FFD23F" stroke="${INK}" stroke-width="3"/><circle cx="94" cy="44" r="2.4" fill="${INK}"/><circle cx="106" cy="44" r="2.4" fill="${INK}"/><path d="M95 51 Q100 55 105 51" stroke="${INK}" stroke-width="2" fill="none"/></g>${T(160,40,12,'squish =')}${T(160,54,12,'stored')}${T(160,68,12,'energy')}`),
+ shelf:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF4E0"/><rect x="20" y="40" width="80" height="8" fill="#C77D2E" stroke="${INK}" stroke-width="2"/><rect x="40" y="18" width="34" height="22" rx="3" fill="#4C7BE8" stroke="${INK}" stroke-width="2"/><line x1="10" y1="128" x2="190" y2="128" stroke="${INK}" stroke-width="3"/><rect x="140" y="108" width="34" height="20" rx="3" fill="#4C7BE8" stroke="${INK}" stroke-width="2"/><path d="M114 120 L114 30" stroke="#E2526B" stroke-width="3"/><path d="M108 38 L114 28 L120 38" stroke="#E2526B" stroke-width="3" fill="none"/>${T(56,70,12,'high up =')}${T(56,84,12,'more stored')}${T(56,98,12,'energy')}${T(157,98,11,'low = less')}`),
+ battery:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF8E0"/><rect x="20" y="50" width="70" height="40" rx="6" fill="#3FA37A" stroke="${INK}" stroke-width="3"/><rect x="90" y="62" width="8" height="16" fill="${INK}"/><rect x="20" y="50" width="22" height="40" rx="6" fill="${INK}"/>${T(64,75,13,'+','#fff')}<path d="M98 70 Q120 70 128 80" stroke="${INK}" stroke-width="3" fill="none"/><circle cx="150" cy="62" r="24" fill="#FFE58A" class="glow"/><path d="M138 66 Q150 40 162 66" stroke="${INK}" stroke-width="3" fill="none"/><rect x="142" y="84" width="16" height="14" fill="#9C8FB0" stroke="${INK}" stroke-width="2"/>${T(56,112,12,'chemical energy')}${T(150,124,12,'-> electrical')}`),
+ food:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF0E8"/><path d="M100 40 C70 26 46 56 56 90 C64 118 88 124 100 114 C112 124 136 118 144 90 C154 56 130 26 100 40Z" fill="#E2526B" stroke="${INK}" stroke-width="3"/><path d="M100 40 Q98 26 104 18" stroke="#8C6B4F" stroke-width="4" fill="none"/><path d="M104 26 Q120 14 130 24 Q116 32 104 26Z" fill="#3FA37A"/><circle cx="80" cy="66" r="6" fill="#fff" opacity=".6"/>${T(100,136,12,'stored chemical energy')}`),
+ pendulum:()=>sv(`<rect width="200" height="140" rx="14" fill="#EEF4FF"/><rect x="60" y="8" width="80" height="8" rx="3" fill="#8C6B4F"/><path d="M42 72 Q100 150 158 72" stroke="#9fb7cc" stroke-width="2" stroke-dasharray="4 4" fill="none"/><g class="swing" style="transform-origin:100px 14px"><line x1="100" y1="14" x2="100" y2="104" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="110" r="13" fill="#7C6CF0" stroke="${INK}" stroke-width="3"/></g>${T(28,60,11,'most PE','#4C7BE8')}${T(172,60,11,'most PE','#4C7BE8')}${T(100,136,12,'bottom: most KE','#FF8A3D')}`),
+ coaster:()=>sv(`<rect width="400" height="220" rx="20" fill="#EEF4FF"/><path d="${smooth(COASTER_PTS)}" stroke="${INK}" stroke-width="6" fill="none"/><circle r="11" fill="#E2526B" stroke="${INK}" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" path="${smooth(COASTER_PTS.slice(1))}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .5 1"/></circle>${T(60,26,18,'most PE','#4C7BE8')}${T(150,212,18,'most KE','#FF8A3D')}`,'0 0 400 220'),
+ skater:()=>{const p='M40,40 A160,160 0 0 0 360,40';return sv(`<rect width="400" height="220" rx="20" fill="#EEF4FF"/><path d="${p}" stroke="${INK}" stroke-width="7" fill="none"/><g><circle r="13" fill="#FF7AA2" stroke="${INK}" stroke-width="3"/><animateMotion dur="3s" repeatCount="indefinite" path="M60,62 A140,140 0 0 0 340,62" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g>${T(48,22,16,'most PE','#4C7BE8')}${T(352,22,16,'most PE','#4C7BE8')}${T(200,150,16,'most KE','#FF8A3D')}`,'0 0 400 220')},
+ bars:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFFCF5"/><line x1="20" y1="116" x2="180" y2="116" stroke="${INK}" stroke-width="3"/><rect class="barswap1" x="40" y="26" width="34" height="90" fill="#4C7BE8"/><rect class="barswap2" x="90" y="26" width="34" height="90" fill="#FF8A3D"/><rect x="140" y="26" width="34" height="90" fill="#9C8FB0"/>${T(57,132,12,'PE')}${T(107,132,12,'KE')}${T(157,132,12,'Total')}${T(100,18,12,'PE + KE = same total')}`),
+ flashlight:()=>sv(`<rect width="200" height="140" rx="14" fill="#2E2A5A"/><path d="M108 56 L196 20 L196 116 L108 84Z" fill="#FFE58A" opacity=".75" class="glow"/><rect x="20" y="56" width="70" height="28" rx="6" fill="#9C8FB0" stroke="#fff" stroke-width="2"/><path d="M90 50 L108 56 L108 84 L90 90Z" fill="#C9D3E3" stroke="#fff" stroke-width="2"/><rect x="28" y="62" width="40" height="16" rx="3" fill="#3FA37A"/>${T(48,108,11,'battery','#fff')}${T(100,30,11,'chemical -> electrical','#fff')}${T(150,132,11,'-> light + thermal','#fff')}`),
+ toaster:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF0E8"/><g class="rise"><path d="M80 30 Q86 20 80 10" stroke="#E2526B" stroke-width="3" fill="none"/></g><g class="rise2"><path d="M110 30 Q116 20 110 10" stroke="#E2526B" stroke-width="3" fill="none"/></g><rect x="60" y="30" width="30" height="30" rx="6" fill="#E9C07B" stroke="${INK}" stroke-width="2"/><rect x="100" y="30" width="30" height="30" rx="6" fill="#E9C07B" stroke="${INK}" stroke-width="2"/><rect x="40" y="48" width="120" height="70" rx="20" fill="#C9D3E3" stroke="${INK}" stroke-width="3"/><rect x="60" y="54" width="30" height="8" rx="3" fill="#FF5A3D" class="glow"/><rect x="100" y="54" width="30" height="8" rx="3" fill="#FF5A3D" class="glow"/>${T(100,134,12,'electrical -> thermal + light')}`),
+ speaker:()=>sv(`<rect width="200" height="140" rx="14" fill="#EEF0FF"/><rect x="30" y="30" width="60" height="84" rx="10" fill="${INK}"/><circle cx="60" cy="86" r="18" fill="#9C8FB0"/><circle cx="60" cy="86" r="7" fill="#C9D3E3"/><circle cx="60" cy="48" r="8" fill="#9C8FB0"/><g class="ring" style="transform-origin:90px 70px"><path d="M110 50 Q124 70 110 90" stroke="#7C6CF0" stroke-width="4" fill="none"/></g><g class="ring2" style="transform-origin:90px 70px"><path d="M126 40 Q146 70 126 100" stroke="#7C6CF0" stroke-width="4" fill="none"/></g>${T(140,128,12,'electrical -> sound')}`),
+ solar:()=>sv(`<rect width="200" height="140" rx="14" fill="#E7F6FF"/><circle cx="34" cy="30" r="16" fill="#FFD23F" class="glow"/><path d="M50 40 L74 62 M40 50 L60 76" stroke="#FFB000" stroke-width="3" stroke-dasharray="4 4"/><path d="M64 70 L120 56 L130 100 L74 114Z" fill="#2F5DA8" stroke="${INK}" stroke-width="3"/><path d="M78 67 L88 111 M92 63 L102 107 M106 60 L116 104 M68 86 L124 72" stroke="#9fc3ff" stroke-width="2"/><path d="M130 90 L150 90" stroke="${INK}" stroke-width="3"/><g class="spin" style="transform-origin:168px 70px"><path d="M168 70 L168 50 Q176 58 168 70 L188 70 Q180 78 168 70 L168 90 Q160 82 168 70 L148 70 Q156 62 168 70" fill="#7DE3FF" stroke="${INK}" stroke-width="2"/></g>${T(100,134,12,'light -> electrical -> motion')}`),
+ cocoa:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF4E0"/><g class="rise"><path d="M90 30 Q96 20 90 10" stroke="#C9A7A0" stroke-width="3" fill="none"/></g><g class="rise2"><path d="M110 30 Q116 20 110 10" stroke="#C9A7A0" stroke-width="3" fill="none"/></g><rect x="72" y="40" width="56" height="64" rx="10" fill="#E2526B" stroke="${INK}" stroke-width="3"/><ellipse cx="100" cy="44" rx="26" ry="5" fill="#7A4A2A"/><path d="M128 54 Q146 60 128 82" stroke="${INK}" stroke-width="5" fill="none"/><ellipse cx="54" cy="80" rx="22" ry="16" fill="#F6C9A0" stroke="${INK}" stroke-width="3"/><ellipse cx="150" cy="96" rx="20" ry="14" fill="#F6C9A0" stroke="${INK}" stroke-width="3"/><path d="M76 64 L60 64" stroke="#E2526B" stroke-width="3"/><path d="M64 59 L58 64 L64 69" stroke="#E2526B" stroke-width="3" fill="none"/>${T(100,128,12,'thermal energy: hot cocoa -> hands')}`),
+ bowling:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF8EC"/><line x1="10" y1="112" x2="190" y2="112" stroke="${INK}" stroke-width="3"/><g class="roll"><circle cx="36" cy="94" r="18" fill="#4C3B8C" stroke="${INK}" stroke-width="3"/><circle cx="30" cy="88" r="3" fill="#fff"/><circle cx="40" cy="86" r="3" fill="#fff"/></g>${[150,166,182].map((x,i)=>`<g class="pinfall" style="transform-origin:${x}px 112px;animation-delay:${i*.05}s"><path d="M${x} 112 C${x-9} 100 ${x-6} 86 ${x-3} 80 C${x-6} 74 ${x-4} 66 ${x} 66 C${x+4} 66 ${x+6} 74 ${x+3} 80 C${x+6} 86 ${x+9} 100 ${x} 112Z" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="${x-4}" y="76" width="8" height="3" fill="#E2526B"/></g>`).join('')}${T(100,30,12,'kinetic energy moves')}${T(100,46,12,'from the ball to the pins')}`),
+ particles:()=>{let a='',b='';const pts=[[30,60],[50,80],[70,62],[40,100],[64,98],[80,82]];pts.forEach((p,i)=>{a+=`<circle class="${i%2?'jit1':'jit2'}" cx="${p[0]}" cy="${p[1]}" r="6" fill="#4C7BE8"/>`;b+=`<circle class="${i%2?'jitf1':'jitf2'}" cx="${p[0]+94}" cy="${p[1]}" r="6" fill="#E2526B"/>`});
+  return sv(`<rect width="200" height="140" rx="14" fill="#FFFCF5"/><rect x="16" y="44" width="80" height="74" rx="8" fill="#EAF4FF" stroke="${INK}" stroke-width="3"/><rect x="108" y="44" width="80" height="74" rx="8" fill="#FFECEC" stroke="${INK}" stroke-width="3"/>${a}${b}${T(56,32,13,'cool: slow','#4C7BE8')}${T(148,32,13,'hot: fast','#E2526B')}${T(100,134,11,'more thermal energy = faster particles')}`)},
+ melt:()=>sv(`<rect width="200" height="140" rx="14" fill="#F2FBFF"/><rect x="20" y="96" width="60" height="12" rx="3" fill="#9C8FB0" stroke="${INK}" stroke-width="2"/><rect x="34" y="62" width="32" height="32" rx="5" fill="#CDEBFF" stroke="${INK}" stroke-width="3"/><path d="M40 70 L50 66" stroke="#fff" stroke-width="3"/><circle class="drip" cx="62" cy="96" r="3" fill="#7DB9FF"/><path d="M92 82 L112 82" stroke="${INK}" stroke-width="3"/><path d="M106 76 L114 82 L106 88" stroke="${INK}" stroke-width="3" fill="none"/><rect x="120" y="96" width="60" height="12" rx="3" fill="#9C8FB0" stroke="${INK}" stroke-width="2"/><path d="M134 62 L166 62 L162 94 L138 94Z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M136 76 L164 76 L162 94 L138 94Z" fill="#7DB9FF"/>${T(50,126,13,'100 g')}${T(150,126,13,'100 g')}${T(100,28,13,'melting: same mass!')}`),
+ twave:twaveAnim,lwave:lwaveAnim,
+ amp:()=>sv(`<rect width="400" height="200" rx="16" fill="#EAF6FF"/><line x1="20" y1="60" x2="380" y2="60" stroke="#9fb7cc" stroke-dasharray="6 5"/><line x1="20" y1="150" x2="380" y2="150" stroke="#9fb7cc" stroke-dasharray="6 5"/><g class="wavemove"><path d="${sinePath(20,480,60,12,100)}" stroke="#2F8AD8" stroke-width="4" fill="none"/><path d="${sinePath(20,480,150,38,100)}" stroke="#E2526B" stroke-width="5" fill="none"/></g><rect x="0" y="0" width="20" height="200" fill="#EAF6FF"/><rect x="380" y="0" width="20" height="200" fill="#EAF6FF"/>${T(200,22,15,'small amplitude = less energy','#2F8AD8')}${T(200,196,15,'BIG amplitude = more energy','#E2526B')}`,'0 0 400 200'),
+ duck:()=>sv(`<rect width="400" height="200" rx="16" fill="#EAF6FF"/><g class="wavemove"><path d="${sinePath(0,520,130,14,100)} L520,200 L0,200Z" fill="#7DB9FF"/></g><g class="duckbob"><ellipse cx="200" cy="112" rx="30" ry="16" fill="#FFD23F" stroke="${INK}" stroke-width="3"/><circle cx="222" cy="90" r="13" fill="#FFD23F" stroke="${INK}" stroke-width="3"/><path d="M233 90 L246 94 L233 97Z" fill="#FF8A3D"/><circle cx="225" cy="87" r="2.5" fill="${INK}"/></g>${T(200,28,15,'the duck bobs up and down in place')}${T(200,48,15,'the wave\'s ENERGY moves on &#8594;')}`,'0 0 400 200'),
+ space:()=>sv(`<rect width="200" height="140" rx="14" fill="#1E1B3A"/><circle cx="20" cy="70" r="26" fill="#FFD23F" class="glow"/><path d="M50 70 L150 70" stroke="#FFE58A" stroke-width="3" stroke-dasharray="6 5"/><circle cx="172" cy="70" r="18" fill="#4C7BE8"/><path d="M164 62 Q172 70 168 80" stroke="#3FA37A" stroke-width="5" fill="none"/>${T(100,58,11,'light travels through space','#FFE58A')}<path d="M86 96 L100 120 L114 96Z" fill="#C9D3E3"/><path d="M118 98 Q124 106 118 114" stroke="#9C8FB0" stroke-width="3" fill="none"/><line x1="112" y1="94" x2="132" y2="118" stroke="#FF7AA2" stroke-width="3"/><line x1="132" y1="94" x2="112" y2="118" stroke="#FF7AA2" stroke-width="3"/>${T(100,134,10,'no air = no sound','#FF7AA2')}<circle cx="60" cy="20" r="1.5" fill="#fff"/><circle cx="140" cy="28" r="1.5" fill="#fff"/><circle cx="180" cy="120" r="1.5" fill="#fff"/>`),
+ runner:()=>sv(`<rect width="200" height="140" rx="14" fill="#F1FFF6"/><circle cx="96" cy="30" r="12" fill="#F6C9A0" stroke="${INK}" stroke-width="3"/><path d="M96 42 L92 80 M94 54 L72 66 M94 54 L118 48 M92 80 L74 110 M92 80 L116 100 L124 116" stroke="${INK}" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M40 60 L56 60 M36 74 L52 74 M42 88 L58 88" stroke="#9fb7cc" stroke-width="3" stroke-linecap="round"/><g class="rise"><path d="M120 30 Q126 22 120 14" stroke="#E2526B" stroke-width="3" fill="none"/></g><circle cx="156" cy="70" r="12" fill="#E2526B" stroke="${INK}" stroke-width="2"/>${T(100,134,11,'food (chemical) -> kinetic + thermal')}`),
+ gears:()=>sv(`<rect width="200" height="140" rx="14" fill="#EEFBF7"/><g class="spin" style="transform-origin:70px 70px"><circle cx="70" cy="70" r="30" fill="#2BB3A3" stroke="${INK}" stroke-width="10" stroke-dasharray="10 8"/><circle cx="70" cy="70" r="10" fill="#fff" stroke="${INK}" stroke-width="3"/></g><g class="spinr" style="transform-origin:128px 58px"><circle cx="128" cy="58" r="22" fill="#FFD23F" stroke="${INK}" stroke-width="9" stroke-dasharray="8 7"/><circle cx="128" cy="58" r="7" fill="#fff" stroke="${INK}" stroke-width="3"/></g><g class="spinr" style="transform-origin:120px 106px"><circle cx="120" cy="106" r="16" fill="#FF7AA2" stroke="${INK}" stroke-width="8" stroke-dasharray="7 6"/></g>${T(100,134,11,'parts working together')}`),
+ drum:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF0F3"/><ellipse cx="100" cy="70" rx="50" ry="14" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M50 70 L50 110 Q100 132 150 110 L150 70" fill="#E2526B" stroke="${INK}" stroke-width="3"/><path d="M50 70 Q100 90 150 70" fill="none" stroke="${INK}" stroke-width="3"/><line x1="70" y1="30" x2="94" y2="64" stroke="#8C6B4F" stroke-width="6" stroke-linecap="round"/><g class="ring" style="transform-origin:100px 60px"><path d="M156 40 Q168 56 156 72" stroke="#7C6CF0" stroke-width="4" fill="none"/><path d="M44 40 Q32 56 44 72" stroke="#7C6CF0" stroke-width="4" fill="none"/></g>${T(100,24,12,'vibrations = sound energy')}`),
+ bulb:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF8E0"/><circle cx="100" cy="58" r="40" fill="#FFE58A" class="glow"/><path d="M100 20 C76 20 66 40 70 56 C74 72 86 76 88 92 L112 92 C114 76 126 72 130 56 C134 40 124 20 100 20Z" fill="#FFF5B8" stroke="${INK}" stroke-width="3"/><path d="M92 74 L96 60 L100 70 L104 60 L108 74" stroke="#FF8A3D" stroke-width="3" fill="none"/><rect x="88" y="92" width="24" height="18" rx="3" fill="#9C8FB0" stroke="${INK}" stroke-width="2"/>${T(100,132,12,'electrical -> light (+ thermal)')}`),
+ hands:()=>sv(`<rect width="200" height="140" rx="14" fill="#FFF4E0"/><g class="rub"><rect x="50" y="40" width="44" height="70" rx="20" fill="#F6C9A0" stroke="${INK}" stroke-width="3"/></g><rect x="100" y="40" width="44" height="70" rx="20" fill="#F1B98A" stroke="${INK}" stroke-width="3"/><g class="rise"><path d="M96 30 Q102 22 96 14" stroke="#E2526B" stroke-width="3" fill="none"/></g><g class="rise2"><path d="M116 30 Q122 22 116 14" stroke="#E2526B" stroke-width="3" fill="none"/></g>${T(100,130,12,'friction: motion -> thermal')}`),
+ bounce:()=>sv(`<rect width="200" height="140" rx="14" fill="#F4EEFF"/><line x1="10" y1="122" x2="190" y2="122" stroke="${INK}" stroke-width="3"/><path d="M20 30 Q40 30 50 112 Q70 50 92 112 Q108 76 124 112 Q136 96 148 112 Q156 106 164 112" stroke="#C9A7FF" stroke-width="2" stroke-dasharray="4 4" fill="none"/><circle r="9" fill="#FF8A3D" stroke="${INK}" stroke-width="2"><animateMotion dur="4s" repeatCount="indefinite" path="M20 30 Q40 30 50 112 Q70 50 92 112 Q108 76 124 112 Q136 96 148 112 Q156 106 164 112"/></circle>${T(100,136,10,'each bounce: some energy -> sound + thermal')}`),
+ car:()=>sv(`<rect width="200" height="140" rx="14" fill="#EEF4FF"/><path d="M30 90 L44 64 Q50 56 62 56 L120 56 Q130 56 138 66 L152 80 L170 84 Q176 86 176 94 L176 100 L30 100Z" fill="#4C7BE8" stroke="${INK}" stroke-width="3"/><rect x="62" y="62" width="26" height="16" rx="3" fill="#BFE8FF"/><rect x="94" y="62" width="30" height="16" rx="3" fill="#BFE8FF"/><circle cx="62" cy="102" r="12" fill="${INK}"/><circle cx="146" cy="102" r="12" fill="${INK}"/><g class="rise"><circle cx="20" cy="92" r="5" fill="#C9D3E3"/></g>${T(100,130,11,'gasoline (chemical) -> motion + heat')}`),
+ lmini:()=>{let s='';for(let i=0;i<16;i++){const x0=4+i*7;const x=x0+6*Math.sin(2*Math.PI*x0/56);s+=`<line x1="${x}" y1="8" x2="${x}" y2="48" stroke="#3FA37A" stroke-width="3"/>`}return sv(s,'0 0 120 56')},
+ tmini:()=>sv(`<path d="${sinePath(4,116,28,18,56,2)}" stroke="#2F8AD8" stroke-width="4" fill="none"/>`,'0 0 120 56')
+};
+function pic(key){try{return (PIC[key]||PIC.magnifier)()}catch(e){return PIC.magnifier()}}
+
+/* label pictures: spots have id, display name, target point (tx,ty) and marker (mx,my) */
+const LABELS={
+ twave:{name:'transverse wave',draw:()=>`<rect width="400" height="210" rx="16" fill="#EAF6FF"/><line x1="20" y1="100" x2="380" y2="100" stroke="#9fb7cc" stroke-width="2" stroke-dasharray="6 5"/><path d="${sinePath(20,380,100,60,160)}" stroke="#2F8AD8" stroke-width="5" fill="none"/><path d="M222 18 L378 18" stroke="${INK}" stroke-width="3"/><path d="M230 12 L222 18 L230 24 M370 12 L378 18 L370 24" stroke="${INK}" stroke-width="3" fill="none"/><line x1="220" y1="40" x2="220" y2="18" stroke="#9fb7cc" stroke-dasharray="3 3"/><line x1="380" y1="40" x2="380" y2="18" stroke="#9fb7cc" stroke-dasharray="3 3"/><path d="M228 100 L228 42" stroke="#E2526B" stroke-width="3"/><path d="M222 50 L228 42 L234 50 M222 92 L228 100 L234 92" stroke="#E2526B" stroke-width="3" fill="none"/>`,
+  spots:[{id:'crest',name:'crest (the top)',tx:60,ty:40,mx:60,my:16},{id:'trough',name:'trough (the bottom)',tx:140,ty:160,mx:140,my:190},{id:'wavelength',name:'wavelength (crest to crest)',tx:300,ty:18,mx:300,my:44},{id:'amplitude',name:'amplitude (rest line to crest)',tx:229,ty:70,mx:262,my:78},{id:'rest',name:'rest line (the middle)',tx:140,ty:100,mx:100,my:128}]},
+ lwave:{name:'longitudinal wave',draw:()=>{let s='<rect width="400" height="210" rx="16" fill="#F1FFF6"/>';for(let i=0;i<=40;i++){const x0=20+i*9;const x=x0+12*Math.sin(2*Math.PI*(x0-20)/160);s+=`<line x1="${x.toFixed(1)}" y1="62" x2="${x.toFixed(1)}" y2="138" stroke="#3FA37A" stroke-width="3.5" stroke-linecap="round"/>`}
+   s+=`<path d="M100 166 L260 166" stroke="${INK}" stroke-width="3"/><path d="M108 160 L100 166 L108 172 M252 160 L260 166 L252 172" stroke="${INK}" stroke-width="3" fill="none"/>`;return s},
+  spots:[{id:'compression',name:'compression (squished together)',tx:100,ty:62,mx:100,my:30},{id:'rarefaction',name:'rarefaction (spread apart)',tx:180,ty:62,mx:180,my:30},{id:'wavelength',name:'wavelength (compression to compression)',tx:180,ty:166,mx:180,my:192}]},
+ pend:{name:'pendulum',draw:()=>`<rect width="400" height="210" rx="16" fill="#EEF4FF"/><rect x="150" y="6" width="100" height="10" rx="3" fill="#8C6B4F"/><path d="M94 121 A150 150 0 0 0 306 121" stroke="#9fb7cc" stroke-width="2" stroke-dasharray="5 5" fill="none"/><line x1="200" y1="15" x2="94" y2="121" stroke="${INK}" stroke-width="3"/><circle cx="94" cy="121" r="14" fill="#7C6CF0" stroke="${INK}" stroke-width="3"/>${[[200,165],[306,121],[256,154]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="none" stroke="#7C6CF0" stroke-width="2" stroke-dasharray="4 3"/>`).join('')}`,
+  spots:[{id:'left',name:'the left high point',tx:94,ty:121,mx:44,my:96},{id:'bottom',name:'the bottom of the swing',tx:200,ty:165,mx:200,my:194},{id:'right',name:'the right high point',tx:306,ty:121,mx:356,my:96},{id:'part',name:'partway down',tx:256,ty:154,mx:300,my:186}]},
+ coaster:{name:'roller coaster',draw:()=>`<rect width="400" height="215" rx="16" fill="#EEF4FF"/><line x1="0" y1="205" x2="400" y2="205" stroke="#3FA37A" stroke-width="6"/><path d="${smooth(COASTER_PTS)}" stroke="${INK}" stroke-width="6" fill="none"/>${[60,105,200,250,290,330].map(x=>`<line x1="${x}" y1="205" x2="${x}" y2="${x===60?50:x===105?122:x===200?154:x===250?106:x===290?122:154}" stroke="#9C8FB0" stroke-width="3"/>`).join('')}<rect x="44" y="30" width="30" height="14" rx="4" fill="#E2526B" stroke="${INK}" stroke-width="2"/>`,
+  spots:[{id:'top1',name:'the top of the first (tallest) hill',tx:60,ty:45,mx:100,my:24},{id:'valley',name:'the lowest point (bottom of the valley)',tx:150,ty:185,mx:150,my:140},{id:'top2',name:'the top of the second hill',tx:250,ty:100,mx:250,my:62},{id:'slope',name:'the lower ending part',tx:340,ty:151,mx:360,my:112}]},
+ ramp:{name:'skate ramp',draw:()=>{const P=t=>[200+160*Math.sin(t),20+160*Math.cos(t)];const a=P(-80*Math.PI/180),b=P(80*Math.PI/180);const s=P(-75*Math.PI/180);
+   return `<rect width="400" height="210" rx="16" fill="#EEF4FF"/><path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} A160,160 0 0 0 ${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke="${INK}" stroke-width="7" fill="none"/><line x1="20" y1="61" x2="380" y2="61" stroke="#9fb7cc" stroke-dasharray="5 5"/><line x1="20" y1="120" x2="380" y2="120" stroke="#d3c7e8" stroke-dasharray="3 6"/><circle cx="${(s[0]+12).toFixed(1)}" cy="${(s[1]-6).toFixed(1)}" r="12" fill="#FF7AA2" stroke="${INK}" stroke-width="3"/>${T(30,56,11,'start','#5f7a90','start')}`},
+  spots:[{id:'left',name:'the top of the ramp',tx:58,ty:56,mx:100,my:40},{id:'bottom',name:'the bottom of the ramp',tx:200,ty:180,mx:200,my:140},{id:'half',name:'halfway up the ramp',tx:324,ty:121,mx:300,my:86}]}
+};
+
+/* ===================== avatar + companions ===================== */
+const SKIN=['#F6C9A0','#E7B27E','#C68642','#8D5524'],HAIR=['#3B2A20','#7A4A2A','#E3B35A','#1E1E2A','#B5523B'],HAT=['#8C6B4F','#7C6CF0','#FF7AA2','#2BB3A3'],COAT=['#E9A23B','#6B8FD6','#9B6BCF','#3FA37A'];
+function avatar(l){l=l||S.look;const sk=SKIN[l.skin]||SKIN[0],hr=HAIR[l.hair]||HAIR[0],ht=HAT[l.hat]||HAT[0],ct=COAT[l.coat]||COAT[0];
+ return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="your detective"><circle cx="60" cy="60" r="58" fill="#FFE9C7"/><path d="M34 54 Q30 92 40 100 L80 100 Q90 92 86 54Z" fill="${hr}"/><path d="M20 120 C22 94 38 86 60 86 C82 86 98 94 100 120Z" fill="${ct}" stroke="${INK}" stroke-width="3"/><path d="M48 87 L60 104 L72 87" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="60" cy="62" r="24" fill="${sk}" stroke="${INK}" stroke-width="3"/><path d="M37 58 Q40 40 60 40 Q80 40 83 58 Q70 50 60 52 Q48 50 37 58Z" fill="${hr}"/><circle cx="51" cy="64" r="3.2" fill="${INK}"/><circle cx="69" cy="64" r="3.2" fill="${INK}"/><circle cx="52" cy="63" r="1" fill="#fff"/><circle cx="70" cy="63" r="1" fill="#fff"/><circle cx="45" cy="71" r="4" fill="#FF9DB5" opacity=".7"/><circle cx="75" cy="71" r="4" fill="#FF9DB5" opacity=".7"/><path d="M54 74 Q60 79 66 74" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M32 44 Q36 22 60 20 Q84 22 88 44 Z" fill="${ht}" stroke="${INK}" stroke-width="3"/><path d="M26 46 Q60 36 94 46 Q60 52 26 46Z" fill="${ht}" stroke="${INK}" stroke-width="3"/><path d="M38 34 Q60 28 82 34" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/><circle cx="98" cy="88" r="11" fill="#DFF1FF" stroke="${INK}" stroke-width="4"/><line x1="105" y1="97" x2="112" y2="108" stroke="#8C6B4F" stroke-width="5" stroke-linecap="round"/></svg>`}
+const PALS={
+ firefly:{name:'Glim the firefly',svg:()=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g class="bob"><circle cx="50" cy="70" r="22" fill="#FFE066" class="glow"/><circle cx="50" cy="70" r="15" fill="#FFF3A8"/><ellipse cx="30" cy="40" rx="16" ry="10" fill="#DFF1FF" stroke="${INK}" stroke-width="2" opacity=".9" transform="rotate(-25 30 40)"/><ellipse cx="70" cy="40" rx="16" ry="10" fill="#DFF1FF" stroke="${INK}" stroke-width="2" opacity=".9" transform="rotate(25 70 40)"/><circle cx="50" cy="44" r="18" fill="#6B5B95" stroke="${INK}" stroke-width="3"/><path d="M44 28 Q38 14 32 12 M56 28 Q62 14 68 12" stroke="${INK}" stroke-width="2.5" fill="none"/><circle cx="32" cy="12" r="3.5" fill="#FFE066"/><circle cx="68" cy="12" r="3.5" fill="#FFE066"/><circle cx="43" cy="44" r="4.5" fill="#fff"/><circle cx="57" cy="44" r="4.5" fill="#fff"/><circle cx="44" cy="45" r="2.4" fill="${INK}"/><circle cx="58" cy="45" r="2.4" fill="${INK}"/><path d="M45 53 Q50 57 55 53" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="38" cy="51" r="3" fill="#FF9DB5"/><circle cx="62" cy="51" r="3" fill="#FF9DB5"/></g></svg>`},
+ fox:{name:'Ember the fox',svg:()=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g class="bob"><path d="M74 80 Q98 70 92 50 Q86 66 70 70Z" fill="#FF8A3D" stroke="${INK}" stroke-width="2.5"/><path d="M90 52 Q93 56 91 60" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="78" rx="22" ry="16" fill="#FF8A3D" stroke="${INK}" stroke-width="2.5"/><path d="M24 22 L34 46 L46 34Z M76 22 L66 46 L54 34Z" fill="#FF8A3D" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 30 L34 42 L40 36Z M72 30 L66 42 L60 36Z" fill="#FFD1B0"/><path d="M26 44 Q28 30 50 30 Q72 30 74 44 Q76 60 50 70 Q24 60 26 44Z" fill="#FF8A3D" stroke="${INK}" stroke-width="2.5"/><path d="M32 52 Q40 66 50 68 Q60 66 68 52 Q60 58 50 58 Q40 58 32 52Z" fill="#fff"/><circle cx="41" cy="46" r="3.4" fill="${INK}"/><circle cx="59" cy="46" r="3.4" fill="${INK}"/><circle cx="42" cy="45" r="1.1" fill="#fff"/><circle cx="60" cy="45" r="1.1" fill="#fff"/><ellipse cx="50" cy="57" rx="4" ry="3" fill="${INK}"/><circle cx="34" cy="54" r="3" fill="#FF9DB5"/><circle cx="66" cy="54" r="3" fill="#FF9DB5"/></g></svg>`},
+ owl:{name:'Hoot the owl',svg:()=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g class="bob"><ellipse cx="50" cy="60" rx="30" ry="34" fill="#A97C50" stroke="${INK}" stroke-width="2.5"/><ellipse cx="50" cy="70" rx="18" ry="20" fill="#F3DEC0"/><path d="M24 34 L28 18 L40 30Z M76 34 L72 18 L60 30Z" fill="#A97C50" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="38" cy="46" r="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="62" cy="46" r="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="39" cy="47" r="5.5" fill="${INK}"/><circle cx="61" cy="47" r="5.5" fill="${INK}"/><circle cx="41" cy="45" r="1.8" fill="#fff"/><circle cx="63" cy="45" r="1.8" fill="#fff"/><path d="M46 56 L50 64 L54 56Z" fill="#FFB000" stroke="${INK}" stroke-width="1.5"/><path d="M42 76 Q50 72 58 76 M44 84 Q50 80 56 84" stroke="#C9A27A" stroke-width="2" fill="none"/><circle cx="28" cy="58" r="3" fill="#FF9DB5"/><circle cx="72" cy="58" r="3" fill="#FF9DB5"/></g></svg>`}
+};
+function companion(k){return (PALS[k]||PALS.firefly).svg()}
+const ICON={
+ check:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2E9E5B"/><path d="M11 21 L18 28 L30 13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ clue:`<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="11" fill="#FFF3D6" stroke="#D9573F" stroke-width="4"/><line x1="25" y1="25" x2="35" y2="35" stroke="#D9573F" stroke-width="5" stroke-linecap="round"/></svg>`,
+ star:on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6Z" fill="${on?'#FFC93C':'#EFE5D6'}" stroke="${on?'#C98A00':'#D8C8B0'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+ bolt:`<svg viewBox="0 0 30 30"><path d="M17 2 L5 17 L13 17 L11 28 L25 11 L16 11Z" fill="#FFD23F" stroke="#3B2F45" stroke-width="2" stroke-linejoin="round"/></svg>`,
+ speak:`<svg viewBox="0 0 24 24"><path d="M3 9 L7 9 L12 5 L12 19 L7 15 L3 15Z" fill="#3B2F45"/><path d="M15 9 Q17 12 15 15 M17.5 6.5 Q21.5 12 17.5 17.5" stroke="#3B2F45" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+ folder:`<svg viewBox="0 0 30 30"><path d="M3 8 L3 25 L27 25 L27 10 L14 10 L11 6 L5 6Z" fill="#FCE3B0" stroke="#3B2F45" stroke-width="2"/></svg>`,
+ quick:`<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="#fff" stroke="#3B2F45" stroke-width="3"/><path d="M20 22 L20 12 M20 22 L27 26" stroke="#3B2F45" stroke-width="3" stroke-linecap="round"/><rect x="16" y="2" width="8" height="5" rx="2" fill="#3B2F45"/></svg>`,
+ boss:`<svg viewBox="0 0 40 40"><path d="M6 30 L4 12 L13 19 L20 6 L27 19 L36 12 L34 30Z" fill="#FFC93C" stroke="#3B2F45" stroke-width="3" stroke-linejoin="round"/><rect x="6" y="30" width="28" height="5" rx="2" fill="#E2526B" stroke="#3B2F45" stroke-width="2"/></svg>`,
+ weak:`<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="11" fill="#FFF3D6" stroke="#3B2F45" stroke-width="3"/><line x1="25" y1="25" x2="35" y2="35" stroke="#8C6B4F" stroke-width="5" stroke-linecap="round"/><path d="M17 11 L17 18 M17 22 L17 23" stroke="#E2526B" stroke-width="3" stroke-linecap="round"/></svg>`,
+ lab:`<svg viewBox="0 0 40 40"><path d="M15 4 L25 4 M17 4 L17 15 L7 33 Q6 36 10 36 L30 36 Q34 36 33 33 L23 15 L23 4" fill="#DFF1FF" stroke="#3B2F45" stroke-width="3" stroke-linejoin="round"/><path d="M11 27 L29 27 L32 33 L8 33Z" fill="#7DE3FF"/></svg>`,
+ wave:`<svg viewBox="0 0 40 40"><path d="M2 20 Q8 6 14 20 T26 20 T38 20" stroke="#2F8AD8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+};
+const starsHTML=n=>`<div class="stars" aria-label="${n} of 3 stars">${[0,1,2].map(i=>ICON.star(i<n)).join('')}</div>`;
+function sticker(id,on){const t=topicOf(id);const c=t?t.color:'#FFC93C';const key=t?t.icon:'boss';return `<div class="sticker ${on?'':'empty'}" style="--c:${c}" title="${esc(t?t.title:'Unit 5 Champion')}">${key==='boss'?ICON.boss:pic(key)}</div>`}
+
+/* ===================== fx ===================== */
+function confetti(n){const fx=$('#fx');const cols=['#FFD23F','#FF7AA2','#7DE3FF','#B9F27C','#C9A7FF','#FF9F43'];for(let i=0;i<(n||40);i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=pick(cols);d.style.animationDelay=(Math.random()*.5)+'s';d.style.animationDuration=(1.4+Math.random())+'s';fx.appendChild(d);setTimeout(()=>d.remove(),3000)}}
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2300)}
+
+/* ===================== simulations ===================== */
+let SIMS=[];
+function stopSims(){SIMS.forEach(s=>{try{s.stop()}catch(e){}});SIMS=[]}
+function fitCanvas(cv,W,H){const w=cv.clientWidth||W;const dpr=Math.min(2,window.devicePixelRatio||1);const h=w*H/W;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px'}const ctx=cv.getContext('2d');ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);return ctx}
+/* Energy lab: pendulum or skater in a half-pipe (same physics). PE = 1-cos(theta), KE = omega^2/(2 w2), thermal = what friction took. */
+function mountEnergy(host,opt){
+ opt=opt||{};let mode=opt.mode||'pend',fr=!!opt.friction;
+ host.innerHTML=`<div class="simwrap"><canvas aria-label="energy simulation: drag and release"></canvas><div class="ebars"><div class="eb pe"><div class="ebb"><div class="ebf"></div></div>PE</div><div class="eb ke"><div class="ebb"><div class="ebf"></div></div>KE</div><div class="eb th"><div class="ebb"><div class="ebf"></div></div>Thermal</div><div class="eb tot"><div class="ebb"><div class="ebf"></div></div>Total</div></div></div>
+ <div class="simctl">${opt.lock?'':`<button class="btn sm" data-sm="pend">Pendulum</button><button class="btn sm" data-sm="skate">Skater</button>`}<button class="btn sm sun" data-s="rel">Release!</button><button class="btn sm" data-s="reset">Reset</button><label class="tog"><input type="checkbox" data-s="fr" ${fr?'checked':''}> Friction</label></div>
+ <p class="simhint">Drag the ${mode==='pend'?'ball':'skater'} up high and let go. Blue = PE (stored), orange = KE (motion), red = thermal.</p>`;
+ const cv=host.querySelector('canvas'),W=400,H=250,PX=200,PY=22,L=200,W2=8;
+ let th=1.05,om=0,run=false,E0=1-Math.cos(1.05),drag=false,raf=0,stopped=false,last={pe:1,ke:0,thm:0};
+ const fills=host.querySelectorAll('.ebf');
+ function energies(){const pe=1-Math.cos(th),ke=om*om/(2*W2);let thm=Math.max(0,E0-pe-ke);if(!fr&&run)thm=Math.min(thm,0.02);return{pe:Math.min(1,pe/E0),ke:Math.min(1,ke/E0),thm:Math.min(1,thm/E0)}}
+ function step(){const n=12,h=1/60/n;for(let i=0;i<n;i++){om+=(-W2*Math.sin(th)-(fr?0.32*om:0))*h;th+=om*h}}
+ function draw(){const ctx=fitCanvas(cv,W,H);ctx.clearRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#EAF4FF');g.addColorStop(1,'#FFF6E9');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const px=PX+L*Math.sin(th),py=PY+L*Math.cos(th);
+  ctx.setLineDash([5,6]);ctx.strokeStyle='#b9c9d8';ctx.lineWidth=2;const topY=PY+L*Math.cos(Math.acos(1-E0));ctx.beginPath();ctx.moveTo(10,topY);ctx.lineTo(W-10,topY);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#8fa6bb';ctx.font='bold 12px Nunito,sans-serif';ctx.fillText('start height',12,topY-5);
+  if(mode==='pend'){ctx.fillStyle='#8C6B4F';ctx.fillRect(PX-50,PY-14,100,10);ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(PX,PY-4);ctx.lineTo(px,py);ctx.stroke();ctx.fillStyle='#7C6CF0';ctx.beginPath();ctx.arc(px,py,16,0,7);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px-5,py-3,3,0,7);ctx.arc(px+5,py-3,3,0,7);ctx.fill();}
+  else{ctx.strokeStyle=INK;ctx.lineWidth=8;ctx.beginPath();ctx.arc(PX,PY,L+10,Math.PI/2-1.4,Math.PI/2+1.4);ctx.stroke();
+   const sx=PX+(L-8)*Math.sin(th),sy=PY+(L-8)*Math.cos(th);ctx.save();ctx.translate(sx,sy);ctx.rotate(-th);ctx.fillStyle='#8C6B4F';ctx.fillRect(-16,2,32,5);ctx.fillStyle='#FF7AA2';ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect?ctx.roundRect(-8,-30,16,30,6):ctx.rect(-8,-30,16,30);ctx.fill();ctx.stroke();ctx.fillStyle='#F6C9A0';ctx.beginPath();ctx.arc(0,-38,9,0,7);ctx.fill();ctx.stroke();ctx.restore()}
+  ctx.fillStyle='#3B2F45';ctx.font='bold 14px Nunito,sans-serif';ctx.fillText(run?(fr?'Friction ON: watch the red bar':'No friction: total stays the same'):'Drag, then Release!',12,H-10);
+  const e=energies();last=e;fills[0].style.height=(e.pe*100).toFixed(1)+'%';fills[1].style.height=(e.ke*100).toFixed(1)+'%';fills[2].style.height=(e.thm*100).toFixed(1)+'%'}
+ function loop(){if(stopped)return;if(!cv.isConnected){stopped=true;return}if(run&&!drag)step();draw();raf=requestAnimationFrame(loop)}
+ function setFromPointer(e){const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;let a=Math.atan2(x-PX,Math.max(1,y-PY));a=Math.max(-1.35,Math.min(1.35,a));th=a;om=0;run=false;E0=Math.max(.02,1-Math.cos(th))}
+ function release(){if(Math.abs(th)<.15)th=1.05;om=0;E0=1-Math.cos(th);run=true}
+ cv.addEventListener('pointerdown',e=>{drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}setFromPointer(e)});
+ cv.addEventListener('pointermove',e=>{if(drag)setFromPointer(e)});
+ const up=()=>{if(drag){drag=false;release()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ host.querySelector('[data-s=rel]').onclick=release;
+ host.querySelector('[data-s=reset]').onclick=()=>{th=1.05;om=0;run=false;E0=1-Math.cos(th)};
+ host.querySelector('[data-s=fr]').onchange=e=>{fr=e.target.checked;E0=(1-Math.cos(th))+om*om/(2*W2);};
+ const setMode=m=>{mode=m;host.querySelectorAll('[data-sm]').forEach(b=>b.classList.toggle('on',b.dataset.sm===m));const hint=host.querySelector('.simhint');if(hint)hint.textContent=`Drag the ${m==='pend'?'ball':'skater'} up high and let go. Blue = PE (stored), orange = KE (motion), red = thermal.`};
+ host.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>setMode(b.dataset.sm));setMode(mode);
+ loop();
+ const api={kind:'energy',stop(){stopped=true;cancelAnimationFrame(raf)},get:()=>Object.assign({run,th,mode,fr},last),release,setMode};SIMS.push(api);return api}
+/* Slinky lab: longitudinal (push-pull) or transverse (shake). A red coil shows the matter stays in place. */
+function mountSlinky(host,opt){
+ opt=opt||{};let mode=opt.mode||'T',big=false,paused=false,labels=!!opt.labels;
+ host.innerHTML=`<div class="simwrap"><canvas aria-label="slinky wave simulation"></canvas></div>
+ <div class="simctl">${opt.lock?'':`<button class="btn sm" data-sl="L">Push-pull (longitudinal)</button><button class="btn sm" data-sl="T">Shake (transverse)</button>`}<button class="btn sm" data-s="amp">Bigger shake</button><button class="btn sm" data-s="pause">Pause</button><button class="btn sm" data-s="lab">Show labels</button></div>
+ <p class="simhint"></p>`;
+ const cv=host.querySelector('canvas'),W=420,H=220,N=38,X0=50,X1=405,LAM=112,C=70,K=2*Math.PI/LAM,OM=K*C;
+ let t=0,t0=0,raf=0,stopped=false,lastT=performance.now(),red={x:0,y:0};
+ const hint=host.querySelector('.simhint');
+ function setHint(){hint.innerHTML=mode==='L'?'<b>Longitudinal:</b> the coils move back and forth (&#8596;), the SAME direction the wave travels (&#8594;). Watch the red coil stay near its dashed line!':'<b>Transverse:</b> the coils move up and down (&#8597;), at a RIGHT ANGLE to the way the wave travels (&#8594;). The red coil stays in its spot!'}
+ function amp(){return mode==='L'?(big?12:6):(big?46:22)}
+ function disp(u){const front=C*(t-t0);if(u>front)return 0;const ramp=Math.min(1,(front-u)/30);return amp()*ramp*Math.sin(OM*(t-t0)-K*u)}
+ function arrow(ctx,x1,y1,x2,y2,col,one){ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();const a=Math.atan2(y2-y1,x2-x1);(one?[[x2,y2,a]]:[[x2,y2,a],[x1,y1,a+Math.PI]]).forEach(([x,y,b])=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-9*Math.cos(b-.5),y-9*Math.sin(b-.5));ctx.lineTo(x-9*Math.cos(b+.5),y-9*Math.sin(b+.5));ctx.fill()})}
+ function label(ctx,x,y,txt,col){ctx.font='bold 14px Nunito,sans-serif';const w=ctx.measureText(txt).width+12;ctx.fillStyle='#fff';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y-12,w,22,8):ctx.rect(x-w/2,y-12,w,22);ctx.fill();ctx.stroke();ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(txt,x,y+4);ctx.textAlign='start'}
+ function draw(){const ctx=fitCanvas(cv,W,H);ctx.clearRect(0,0,W,H);ctx.fillStyle='#F4FAFF';ctx.fillRect(0,0,W,H);const Y=118;
+  ctx.setLineDash([5,6]);ctx.strokeStyle='#c3d3e2';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X0,Y);ctx.lineTo(X1,Y);ctx.stroke();ctx.setLineDash([]);
+  const hx=mode==='L'?X0-22+disp(0):X0-22,hy=mode==='L'?Y:Y-disp(0);
+  ctx.fillStyle='#F6C9A0';ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(hx,hy,14,18,0,0,7);ctx.fill();ctx.stroke();
+  const pts=[];for(let i=0;i<N;i++){const u=i*(X1-X0)/(N-1),x0=X0+u,d=disp(u);pts.push(mode==='L'?[x0+d,Y,x0]:[x0,Y-d,x0])}
+  ctx.strokeStyle='#9fb0c4';ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+  const RI=17;pts.forEach((p,i)=>{const r=i===RI;ctx.strokeStyle=r?'#E2526B':'#7C6CF0';ctx.lineWidth=r?5:3;ctx.beginPath();ctx.ellipse(p[0],p[1],4,24,0,0,7);ctx.stroke()});
+  const rp=pts[RI];red={x:rp[0]-rp[2],y:Y-rp[1]};ctx.setLineDash([3,4]);ctx.strokeStyle='#E2526B';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(rp[2],Y-56);ctx.lineTo(rp[2],Y+56);ctx.stroke();ctx.setLineDash([]);
+  arrow(ctx,W-150,H-26,W-40,H-26,'#2E9E5B',true);ctx.fillStyle='#2E9E5B';ctx.font='bold 13px Nunito,sans-serif';ctx.fillText('wave travels this way',W-150,H-8);
+  ctx.fillStyle='#3B2F45';ctx.font='bold 15px Nunito,sans-serif';ctx.fillText(mode==='L'?'LONGITUDINAL (push-pull)':'TRANSVERSE (shake)',12,H-10);
+  if(labels){const ph=OM*(t-t0),front=C*(t-t0);const find=target=>{const out=[];for(let n=-40;n<40;n++){const u=(ph-target-2*Math.PI*n)/K;if(u>=20&&u<=Math.min(front-30,X1-X0-10))out.push(u)}return out.sort((a,b)=>a-b)};
+   if(mode==='T'){const cr=find(Math.PI/2),tr=find(3*Math.PI/2);if(cr[0]!=null){const x=X0+cr[0];label(ctx,x,Y-amp()-40,'crest','#2F8AD8');arrow(ctx,x+14,Y,x+14,Y-amp(),'#E2526B');label(ctx,x+62,Y-amp()/2-14,'amplitude','#E2526B')}if(tr[0]!=null){const x=X0+tr[0];label(ctx,x,Y+amp()+40,'trough','#2F8AD8')}if(cr.length>1){const a=X0+cr[0],b=X0+cr[1];arrow(ctx,a,Y-amp()-62,b,Y-amp()-62,INK);label(ctx,(a+b)/2,Y-amp()-80,'wavelength',INK)}}
+   else{const co=find(0),ra=find(Math.PI);if(co[0]!=null){const x=X0+co[0];label(ctx,x,Y-44,'compression','#E2526B')}if(ra[0]!=null){const x=X0+ra[0];label(ctx,x,Y+46,'rarefaction','#2F8AD8')}if(co.length>1){const a=X0+co[0],b=X0+co[1];arrow(ctx,a,Y+76,b,Y+76,INK);label(ctx,(a+b)/2,Y+96,'wavelength',INK)}}}}
+ function loop(){if(stopped)return;if(!cv.isConnected){stopped=true;return}const now=performance.now();const dt=Math.min(.05,(now-lastT)/1000);lastT=now;if(!paused)t+=dt;draw();raf=requestAnimationFrame(loop)}
+ const setMode=m=>{mode=m;t0=t;host.querySelectorAll('[data-sl]').forEach(b=>b.classList.toggle('on',b.dataset.sl===m));setHint()};
+ host.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>setMode(b.dataset.sl));
+ host.querySelector('[data-s=amp]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller shake':'Bigger shake';e.currentTarget.classList.toggle('on',big);toast(big?'Bigger amplitude = MORE energy!':'Smaller amplitude = less energy')};
+ host.querySelector('[data-s=pause]').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Play':'Pause'};
+ host.querySelector('[data-s=lab]').onclick=e=>{labels=!labels;e.currentTarget.textContent=labels?'Hide labels':'Show labels';e.currentTarget.classList.toggle('on',labels)};
+ if(labels){const b=host.querySelector('[data-s=lab]');b.textContent='Hide labels';b.classList.add('on')}
+ setMode(mode);t0=-3;loop();
+ const api={kind:'slinky',stop(){stopped=true;cancelAnimationFrame(raf)},get:()=>({mode,labels,paused,big,t,red:{x:red.x,y:red.y}}),setMode};SIMS.push(api);return api}
+function mountSim(key,host){if(key==='pend')return mountEnergy(host,{mode:'pend',lock:true});if(key==='skate')return mountEnergy(host,{mode:'skate',lock:true});if(key==='skatef')return mountEnergy(host,{mode:'skate',lock:true,friction:true});if(key==='slinkyL')return mountSlinky(host,{mode:'L',lock:true});if(key==='slinkyT')return mountSlinky(host,{mode:'T',lock:true})}
+
+/* ===================== screens ===================== */
+let view='home',sess=null,locked=false,flipIdx=0;
+const TIPS=['Energy is never used up. It just changes form!','PE = stored energy. KE = moving energy.','A wave carries energy, not matter.','Sound needs a medium. Light does not!','Bigger amplitude = more energy.','Transfer = energy MOVES. Transformation = energy CHANGES form.','Melting ice keeps the same mass.','Top of the swing: most PE. Bottom: most KE.','A system is parts working together.','Every detective misses clues sometimes. That is how we learn!'];
+function go(v,arg){stopSims();hush();view=v;window.scrollTo(0,0);
+ if(v==='home')renderHome();else if(v==='cards')renderCards(arg.topic,arg.mode);else if(v==='quiz')renderQ();else if(v==='summary')renderSummary();else if(v==='parent')renderParent();else if(v==='me')renderMe();else if(v==='lab')renderLab(arg)}
+function activeMissed(){return Object.keys(S.missed).filter(id=>S.missed[id].active&&QBYID[id])}
+function renderHome(){
+ const pal=PALS[S.look.pal]||PALS.firefly;const weak=activeMissed().length;
+ const nSt=Object.keys(S.stickers).length;
+ app.innerHTML=`<div class="wrap">
+ <header class="hero"><div class="av">${avatar()}</div><div class="ttl"><h1>Energy Detective</h1><p>Detective ${esc(S.name)} &middot; Unit 5: Energy and Systems</p></div><div class="pal" title="${esc(pal.name)}">${companion(S.look.pal)}</div></header>
+ <div class="bubble"><b>${esc(pal.name.split(' ')[0])}:</b> ${esc(pick(TIPS))}</div>
+ <div class="sect">${ICON.folder}<h2>Case files</h2></div>
+ <div class="cases">${TOPICS.map(t=>`<div class="folderbox"><button class="folder" data-act="case" data-t="${t.id}" aria-label="Case ${t.n}: ${esc(t.title)}"><span class="num">CASE ${t.n}</span><span class="ft">${esc(t.title)}</span><span class="ficon">${pic(t.icon)}</span>${starsHTML(S.stars[t.id]||0)}${S.stickers[t.id]?`<span class="sticker-on">${sticker(t.id,true)}</span>`:''}</button><button class="btn sm cardsbtn" data-act="cards" data-t="${t.id}">Study cards</button></div>`).join('')}</div>
+ <div class="sect">${ICON.boss}<h2>Reviews</h2></div>
+ <div class="bigrow">
+  <button class="btn bigbtn mint" data-act="quick">${ICON.quick}<span>Quick review<small>10 mixed questions</small></span></button>
+  <button class="btn bigbtn sun" data-act="boss">${ICON.boss}<span>Big review: Unit 5 Boss Case<small>18 questions from every case ${S.stars.boss?'&middot; best '+'&#9733;'.repeat(S.stars.boss):''}</small></span></button>
+  <button class="btn bigbtn pink" data-act="weak" ${weak?'':'disabled'}>${ICON.weak}<span>Weak spots (${weak})<small>${weak?'Practice the clues you missed':'No weak spots yet. Nice!'}</small></span></button>
+ </div>
+ <div class="sect">${ICON.lab}<h2>Labs (play and explore)</h2></div>
+ <div class="bigrow">
+  <button class="btn bigbtn" data-act="lab" data-l="energy">${ICON.lab}<span>Energy Lab<small>Pendulum and skater with live PE / KE bars</small></span></button>
+  <button class="btn bigbtn" data-act="lab" data-l="slinky">${ICON.wave}<span>Slinky Lab<small>Push-pull or shake to make waves</small></span></button>
+ </div>
+ <div class="sect">${ICON.star(true)}<h2>Sticker book (${nSt}/10)</h2></div>
+ <div class="stickerbook">${TOPICS.map(t=>sticker(t.id,!!S.stickers[t.id])).join('')}${sticker('boss',!!S.stickers.boss)}</div>
+ <p class="muted" style="font-size:16px">Get 2 or 3 stars on a case to earn its sticker.</p>
+ <div class="foot"><button class="btn sm" data-act="me">Change my detective</button><button class="linkbtn" data-act="parent">Parent corner</button></div>
+ </div>`}
+function renderCards(tid,mode){
+ const t=topicOf(tid);const cards=t.cards;flipIdx=Math.max(0,Math.min(flipIdx,cards.length-1));const c=cards[flipIdx];
+ app.innerHTML=`<div class="wrap">
+ <div class="qtop"><button class="btn icon" data-act="home" aria-label="Back to case files">&#10005;</button><div class="qtitle"><b>Case ${t.n}: ${esc(t.title)}</b><span>Study card ${flipIdx+1} of ${cards.length} &middot; tap the card to flip it</span></div><div class="pal sm">${companion(S.look.pal)}</div></div>
+ <div class="flipwrap"><button class="flip" id="flip" style="--tc:${t.color}" aria-label="Flip card">
+  <div class="face front" style="--tc:${t.color}"><div class="cpic">${pic(c.pic)}</div><div class="term">${esc(c.term)}</div>${c.note?`<div class="note">${esc(c.note)}</div>`:''}<div class="hint">Tap to flip</div></div>
+  <div class="face back" style="--tc:${t.color}"><div class="term">${esc(c.term)}</div><div class="def">${esc(c.def)}</div><div class="ex">${esc(c.ex)}</div>${c.note?`<div class="note">${esc(c.note)}</div>`:''}</div>
+ </button></div>
+ <div class="dots">${cards.map((_,i)=>`<i class="${i===flipIdx?'on':''}"></i>`).join('')}</div>
+ <div class="cardnav"><button class="btn sm" id="prev" ${flipIdx?'':'disabled'}>&#9664; Back</button><button class="btn sm" id="sayc">${ICON.speak} Read</button>${flipIdx<cards.length-1?`<button class="btn sm" id="nextc">Next &#9654;</button>`:''}</div>
+ <div class="row" style="justify-content:center;margin-top:16px">${mode==='case'?`<button class="btn primary" data-act="startq" data-t="${tid}">${flipIdx<cards.length-1?'Skip to questions':'Start the case!'}</button>`:`<button class="btn" data-act="home">Back to case files</button><button class="btn primary" data-act="startq" data-t="${tid}">Start this case</button>`}</div></div>`;
+ $('#flip').onclick=()=>$('#flip').classList.toggle('flipped');
+ $('#prev').onclick=()=>{flipIdx--;renderCards(tid,mode)};
+ const n=$('#nextc');if(n)n.onclick=()=>{flipIdx++;renderCards(tid,mode)};
+ $('#sayc').onclick=()=>say(c.term+'. '+c.def+' '+c.ex)}
+function renderLab(which){
+ app.innerHTML=`<div class="wrap"><div class="qtop"><button class="btn icon" data-act="home" aria-label="Back">&#10005;</button><div class="qtitle"><b>${which==='energy'?'Energy Lab':'Slinky Lab'}</b><span>${which==='energy'?'Drag, release and watch the energy trade places':'Make waves and watch the red coil'}</span></div><div class="pal sm">${companion(S.look.pal)}</div></div>
+ <div class="qcard" style="margin-top:12px"><div id="labhost"></div>
+ <div class="bubble" style="margin-top:14px">${which==='energy'?'Try it: friction OFF, the skater keeps going back to the same height (total stays the same). Friction ON, she goes lower each time because some energy turns into thermal energy and sound. It is not destroyed!':'Try both kinds. Then press Show labels to find the crest, trough, wavelength and amplitude, or the compressions and rarefactions. Press Bigger shake: bigger amplitude = more energy.'}</div></div></div>`;
+ if(which==='energy')mountEnergy($('#labhost'),{mode:'skate'});else mountSlinky($('#labhost'),{mode:'T'})}
+
+/* ---------- building sessions ---------- */
+function buildCase(tid){const bank=BANK[tid];const n=tid==='waves'?10:9;const picked=bank.filter(q=>q.pin);const rest=shuffle(bank.filter(q=>!q.pin));const types=new Set(picked.map(q=>q.type));
+ for(const q of rest){if(picked.length>=n)break;if(!types.has(q.type)){picked.push(q);types.add(q.type)}}
+ for(const q of rest){if(picked.length>=n)break;if(!picked.includes(q))picked.push(q)}return shuffle(picked)}
+function buildMixed(perTopic,total,withMissed){const out=[];const miss=withMissed?shuffle(activeMissed()).slice(0,2).map(id=>QBYID[id]):[];out.push(...miss);
+ const tps=shuffle(TOPICS.map(t=>t.id));let round=0;while(out.length<total&&round<6){for(const tid of tps){if(out.length>=total)break;const have=out.filter(q=>q.topic===tid).length;if(have>round)continue;const opts=shuffle(BANK[tid].filter(q=>!out.includes(q)&&!q.sim));const types=new Set(out.map(q=>q.type));const q=opts.find(q=>!types.has(q.type))||opts.find(q=>q.type!=='mc')&&Math.random()<.5&&opts.find(q=>q.type!=='mc')||opts[0];if(q)out.push(q)}round++}
+ return shuffle(out).slice(0,total)}
+function startSession(mode,tid){let qs,title;
+ if(mode==='case'){qs=buildCase(tid);title='Case '+topicOf(tid).n+': '+topicOf(tid).title}
+ else if(mode==='quick'){qs=buildMixed(1,10,true);title='Quick review'}
+ else if(mode==='boss'){qs=buildMixed(2,18,false);title='Unit 5 Boss Case'}
+ else{qs=activeMissed().sort((a,b)=>(S.missed[a].last||0)-(S.missed[b].last||0)).slice(0,10).map(id=>QBYID[id]);title='Weak spots'}
+ sess={mode,topic:tid||null,title,queue:qs.map(q=>({q,retry:0})),idx:0,base:qs.length,results:{},filled:0,start:Date.now()};go('quiz')}
+function meterHTML(){const p=sess?Math.round(100*sess.filled/Math.max(1,sess.base)):0;return `<div class="meter" aria-label="energy meter">${ICON.bolt}<div class="bar"><div class="fill" id="mfill" style="width:${p}%"></div></div><b id="mtxt">${sess.filled}/${sess.base}</b></div>`}
+
+/* ---------- question screen ---------- */
+function renderQ(){stopSims();locked=false;const it=sess.queue[sess.idx],q=it.q,t=topicOf(q.topic);
+ app.innerHTML=`<div class="wrap quiz">
+ <div class="qtop"><button class="btn icon" data-act="home" aria-label="Back to case files">&#10005;</button><div class="qtitle"><b>${esc(sess.title)}</b><span>Clue ${sess.idx+1} of ${sess.queue.length}</span></div><div class="pal sm">${companion(S.look.pal)}</div></div>
+ ${meterHTML()}
+ <div class="qcard" id="qcard" style="--tc:${t.color}" data-qid="${q.id}" data-type="${q.type}">
+  <div class="qhead">${it.retry?'<span class="tag again">Second look!</span>':''}<span class="tag">${esc(t.short)}</span><button class="btn icon sm say" id="say" aria-label="Read aloud">${ICON.speak}</button></div>
+  <h2 class="qtext">${esc(q.q)}</h2>
+  <div id="qbody"></div><div id="fb"></div>
+ </div></div>`;
+ $('#say').onclick=()=>say(readText(q));
+ R[q.type](q,$('#qbody'))}
+function readText(q){let s=q.q;if(q.type==='mc')s+=' '+$$('#qbody .choice').map((b,i)=>'Choice '+(i+1)+': '+b.textContent.replace(/^\d/,'')).join('. ');if(q.type==='tf')s+=' True, or false?';return s}
+function answerText(q){switch(q.type){
+ case'mc':return q.c[0];
+ case'tf':return (q.a?'True':'False')+(q.why?'. Why: '+q.why[0]:'');
+ case'sort':return q.b.map((b,i)=>b+': '+q.items.filter(x=>x[1]===i).map(x=>x[0]).join(', ')).join(' | ');
+ case'order':return q.steps.join('  ->  ');
+ case'label':return q.a.map(id=>LABELS[q.img].spots.find(s=>s.id===id).name).join(' or ');
+ case'bars':return `PE ${q.pe}, KE ${q.ke}${q.th?', thermal '+q.th:''} (total 10)`;
+ case'table':return q.rows.map(r=>r.h+': '+q.cols.map((c,i)=>c+' = '+(r.v[i][0]==='@'?(r.v[i]==='@lmini'?'lines bunched and spread':'up-and-down wiggle'):r.v[i])).join('; ')).join(' | ')}return''}
+const CHEERS=['Case cracked!','Great detective work!','You found the clue!','Super sleuthing!','Energy meter powering up!','Brilliant!'];
+function finish(ok,extra){if(locked)return;locked=true;
+ $$('#qbody button, #qbody input').forEach(b=>{if(!b.closest('.simbox'))b.disabled=true});
+ const it=sess.queue[sess.idx],q=it.q;record(ok,it);
+ const fb=$('#fb');const willRetry=!ok&&it.retry<2;
+ fb.innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><div class="fbhead">${ok?ICON.check:ICON.clue}<span>${ok?pick(CHEERS):'Not quite. Let\'s look at the clue!'}</span></div>
+  <div class="fbbody"><div class="fbpic">${pic(q.pic||topicOf(q.topic).icon)}</div><div class="fbtext">${extra?`<p>${extra}</p>`:''}<p class="exp">${esc(q.exp)}</p>${willRetry?'<p class="again-note">This clue will come back in a little bit for a second look.</p>':''}</div></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn sm" id="sayexp">${ICON.speak} Read</button><button class="btn primary" id="next">${sess.idx+1>=sess.queue.length?'Close the case':'Next clue &#9654;'}</button></div></div>`;
+ const card=$('#qcard');card.classList.remove('shake','pop');void card.offsetWidth;card.classList.add(ok?'pop':'shake');
+ const mf=$('#mfill');if(mf){mf.style.width=Math.round(100*sess.filled/Math.max(1,sess.base))+'%';$('#mtxt').textContent=sess.filled+'/'+sess.base}
+ $('#sayexp').onclick=()=>say((ok?'':'The answer is: '+answerText(q)+'. ')+q.exp);
+ $('#next').onclick=nextQ;
+ setTimeout(()=>{const n=$('#next');if(n){n.focus({preventScroll:true});const r=fb.getBoundingClientRect();if(r.bottom>innerHeight)fb.scrollIntoView({behavior:'smooth',block:'end'})}},60)}
+function record(ok,it){const q=it.q;const r=sess.results[q.id]||(sess.results[q.id]={first:null,fixed:false,done:false});
+ if(it.retry===0){r.first=ok;const st=S.stats[q.topic]||(S.stats[q.topic]={r:0,w:0});ok?st.r++:st.w++}
+ if(ok){if(!r.done){r.done=true;sess.filled++}if(it.retry>0)r.fixed=true;const m=S.missed[q.id];if(m){m.right=(m.right||0)+1;if(it.retry===0)m.active=false}}
+ else{const m=S.missed[q.id]||(S.missed[q.id]={wrong:0,right:0,active:true,topic:q.topic});m.wrong++;m.active=true;m.last=Date.now();
+  if(it.retry<2){const pos=Math.min(sess.queue.length,sess.idx+3);sess.queue.splice(pos,0,{q,retry:it.retry+1})}}
+ save()}
+function nextQ(){sess.idx++;if(sess.idx>=sess.queue.length)go('summary');else{window.scrollTo(0,0);renderQ()}}
+
+/* ---------- question types ---------- */
+const R={
+ mc(q,box){const order=shuffle(q.c.map((_,i)=>i));
+  box.innerHTML=(q.sim?'<div class="simbox" id="simbox"></div>':'')+`<div class="choices">${order.map((ci,k)=>`<button class="choice" data-ci="${ci}"><span class="key">${k+1}</span><span>${esc(q.c[ci])}</span></button>`).join('')}</div>`;
+  if(q.sim)mountSim(q.sim,$('#simbox'));
+  box.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(locked)return;const ok=b.dataset.ci==='0';b.classList.add(ok?'right':'wrong');if(!ok)box.querySelector('[data-ci="0"]').classList.add('right');finish(ok,ok?'':`The answer is: <b>${esc(q.c[0])}</b>`)})},
+ tf(q,box){box.innerHTML=`<div class="tfrow"><button class="choice" data-tf="true"><span class="key">1</span>True</button><button class="choice" data-tf="false"><span class="key">2</span>False</button></div><div id="whybox"></div>`;
+  box.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{if(locked)return;const v=b.dataset.tf==='true';const ok=v===q.a;box.querySelectorAll('[data-tf]').forEach(x=>x.disabled=true);b.classList.add(ok?'right':'wrong');
+   if(!ok){box.querySelector(`[data-tf="${q.a}"]`).classList.add('right');return finish(false,`It's <b>${q.a?'True':'False'}</b>.${q.why?' Why: '+esc(q.why[0])+'.':''}`)}
+   if(!q.why)return finish(true,'');
+   const order=shuffle(q.why.map((_,i)=>i));const wb=$('#whybox');wb.innerHTML=`<p class="whyq">Yes, it's ${q.a?'True':'False'}! Now detective, WHY?</p><div class="choices">${order.map((wi,k)=>`<button class="choice" data-wi="${wi}"><span class="key">${k+1}</span><span>${esc(q.why[wi])}</span></button>`).join('')}</div>`;
+   wb.querySelectorAll('[data-wi]').forEach(w=>w.onclick=()=>{if(locked)return;const ok2=w.dataset.wi==='0';w.classList.add(ok2?'right':'wrong');if(!ok2)wb.querySelector('[data-wi="0"]').classList.add('right');finish(ok2,ok2?'':`You got ${q.a?'True':'False'} right! The reason is: <b>${esc(q.why[0])}</b>.`)});
+   const f=wb.querySelector('.choice');if(f)f.focus({preventScroll:true})})},
+ sort(q,box){const n=q.items.length;const place=Array(n).fill(-1);let sel=null;const order=shuffle(q.items.map((_,i)=>i));
+  function draw(){box.innerHTML=`<p class="muted" style="margin-top:0">Tap a card, then tap the box it belongs in.</p><div class="pool${sel!==null&&place[sel]!==-1?' target':''}" id="pool" data-bucket="-1">${order.filter(i=>place[i]===-1).map(i=>chip(i)).join('')||'<span class="muted">All sorted! Press Check.</span>'}</div>
+   <div class="buckets">${q.b.map((b,bi)=>`<div class="bucket${sel!==null?' ready':''}" data-bucket="${bi}" role="button" tabindex="0"><div class="bt">${esc(b)}</div><div class="bin">${order.filter(i=>place[i]===bi).map(i=>chip(i)).join('')}</div></div>`).join('')}</div>
+   <div class="chkrow"><button class="btn primary" id="check" ${place.every(p=>p>=0)?'':'disabled'}>Check my sorting</button></div>`;
+   box.querySelectorAll('.chip').forEach(c=>c.onclick=e=>{e.stopPropagation();if(locked)return;const i=+c.dataset.item;const bk=c.closest('.bucket');if(sel!==null&&sel!==i&&bk){place[sel]=+bk.dataset.bucket;sel=null;return draw()}sel=sel===i?null:i;draw()});
+   box.querySelectorAll('[data-bucket]').forEach(bk=>{const go=()=>{if(locked||sel===null)return;place[sel]=+bk.dataset.bucket;sel=null;draw()};bk.onclick=go;bk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+   $('#check').onclick=check}
+  function chip(i){return `<button class="chip${sel===i?' sel':''}" data-item="${i}">${esc(q.items[i][0])}</button>`}
+  function check(){if(locked)return;let ok=true;box.querySelectorAll('.chip').forEach(c=>{const i=+c.dataset.item;const good=place[i]===q.items[i][1];if(!good){ok=false;c.innerHTML+=`<span class="fix">belongs in: ${esc(q.b[q.items[i][1]])}</span>`}c.classList.add(good?'right':'wrong')});
+   const wrong=q.items.filter((it,i)=>place[i]!==it[1]).map(it=>`<b>${esc(it[0])}</b> goes in <b>${esc(q.b[it[1]])}</b>`);finish(ok,ok?'':wrong.join('<br>'))}
+  draw()},
+ order(q,box){const n=q.steps.length;const seq=[];const order=shuffle(q.steps.map((_,i)=>i));
+  function draw(){box.innerHTML=`<p class="muted" style="margin-top:0">Tap the steps in order. Tap a numbered step to take it back out.</p><div class="slots">${q.steps.map((_,j)=>seq[j]!==undefined?`<button class="slot filled" data-slot="${j}"><span class="n">${j+1}</span><span>${esc(q.steps[seq[j]])}</span></button>`:`<div class="slot"><span class="n">${j+1}</span><span class="arrow">...</span></div>`).join('')}</div>
+   <div class="pool">${order.filter(k=>!seq.includes(k)).map(k=>`<button class="chip" data-step="${k}">${esc(q.steps[k])}</button>`).join('')||'<span class="muted">All placed! Press Check.</span>'}</div>
+   <div class="chkrow"><button class="btn primary" id="check" ${seq.length===n?'':'disabled'}>Check my order</button></div>`;
+   box.querySelectorAll('[data-step]').forEach(c=>c.onclick=()=>{if(locked)return;seq.push(+c.dataset.step);draw()});
+   box.querySelectorAll('[data-slot]').forEach(s=>s.onclick=()=>{if(locked)return;seq.splice(+s.dataset.slot,1);draw()});
+   $('#check').onclick=()=>{if(locked)return;let ok=true;box.querySelectorAll('[data-slot]').forEach(s=>{const j=+s.dataset.slot;const good=seq[j]===j;if(!good)ok=false;s.classList.add(good?'right':'wrong')});finish(ok,ok?'':'The right order: <br>'+q.steps.map((s,i)=>`${i+1}. ${esc(s)}`).join('<br>'))}}
+  draw()},
+ label(q,box){const L=LABELS[q.img];const letters=shuffle('ABCDE'.slice(0,L.spots.length).split(''));const spots=L.spots.map((s,i)=>Object.assign({},s,{l:letters[i]}));
+  const g=spots.map(s=>`<g class="spot" data-spot="${s.id}" tabindex="0" role="button" aria-label="Spot ${s.l}"><line class="ptr" x1="${s.tx}" y1="${s.ty}" x2="${s.mx}" y2="${s.my}"/><circle class="tdot" cx="${s.tx}" cy="${s.ty}" r="5"/><circle cx="${s.mx}" cy="${s.my}" r="26" fill="transparent"/><circle class="mk" cx="${s.mx}" cy="${s.my}" r="17"/><text class="mkt" x="${s.mx}" y="${s.my+7}" text-anchor="middle">${s.l}</text></g>`).join('');
+  const vb=q.img==='coaster'?'0 0 400 215':'0 0 400 210';
+  box.innerHTML=`<div class="labelpic"><svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${L.draw()}${g}</svg></div><p class="muted" style="margin:4px 0">Tap a letter on the picture or below.</p><div class="letters">${spots.slice().sort((a,b)=>a.l<b.l?-1:1).map(s=>`<button class="choice" data-spot="${s.id}">${s.l}</button>`).join('')}</div>`;
+  const choose=id=>{if(locked)return;const ok=q.a.includes(id);box.querySelectorAll('[data-spot]').forEach(el=>{if(q.a.includes(el.dataset.spot))el.classList.add('right');else if(el.dataset.spot===id)el.classList.add('wrong')});
+   const names=q.a.map(a=>{const s=spots.find(x=>x.id===a);return `spot <b>${s.l}</b> (${esc(s.name)})`}).join(' or ');const mine=spots.find(x=>x.id===id);finish(ok,ok?'':`The answer is ${names}. You tapped ${mine.l}: ${esc(mine.name)}.`)};
+  box.querySelectorAll('[data-spot]').forEach(el=>{el.addEventListener('click',()=>choose(el.dataset.spot));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(el.dataset.spot)}})})},
+ bars(q,box){let v={pe:3,ke:3};const th=q.th||0;
+  box.innerHTML=`<div class="barsq"><div class="scene">${sceneSVG(q)}</div><div><div class="bargrid" id="bargrid">${['pe','ke'].map(k=>`<div class="bcol ${k}"><div class="bl">${k==='pe'?'PE<br>(stored)':'KE<br>(motion)'}</div><button class="btn" data-bar="${k}" data-d="1" aria-label="more ${k}">&#9650;</button><div class="bb"><div class="bf"></div></div><button class="btn" data-bar="${k}" data-d="-1" aria-label="less ${k}">&#9660;</button><div class="bv" data-val="${k}"></div></div>`).join('')}${th?`<div class="bcol th"><div class="bl">Thermal<br>(fixed)</div><div style="height:46px"></div><div class="bb"><div class="bf" style="height:${th*10}%"></div></div><div style="height:46px"></div><div class="bv">${th}</div></div>`:''}<div class="bcol tot"><div class="bl">Total<br>&nbsp;</div><div style="height:46px"></div><div class="bb"><div class="bf" id="totf"></div></div><div style="height:46px"></div><div class="bv" id="totv"></div></div></div>
+   <div class="totline" id="totline"></div></div></div><div class="chkrow"><button class="btn primary" id="check">Check my bars</button></div>`;
+  const upd=()=>{['pe','ke'].forEach(k=>{box.querySelector(`.bcol.${k} .bf`).style.height=v[k]*10+'%';box.querySelector(`[data-val=${k}]`).textContent=v[k]});const tot=v.pe+v.ke+th;$('#totf').style.height=Math.min(100,tot*10)+'%';$('#totv').textContent=tot;const tl=$('#totline');tl.className='totline '+(tot===10?'good':'bad');tl.textContent=tot===10?'Total = 10. Energy is conserved!':`Total = ${tot}. Energy can't be created or destroyed: make it 10!`;$('#bargrid').dataset.pe=v.pe;$('#bargrid').dataset.ke=v.ke};
+  box.querySelectorAll('[data-bar]').forEach(b=>b.onclick=()=>{if(locked)return;const k=b.dataset.bar;v[k]=Math.max(0,Math.min(10,v[k]+(+b.dataset.d)));upd()});
+  $('#check').onclick=()=>{if(locked)return;const tot=v.pe+v.ke+th;const ok=tot===10&&Math.abs(v.pe-q.pe)<=q.tol&&Math.abs(v.ke-q.ke)<=q.tol;
+   finish(ok,ok?'':(tot!==10?`Your total was ${tot}, but it must stay 10. `:'')+`Best answer: <b>PE ${q.pe}, KE ${q.ke}${th?', thermal '+th:''}</b>.`)};upd()},
+ table(q,box){const cells=[];q.rows.forEach((r,ri)=>q.cols.forEach((c,ci)=>cells.push(ri+'-'+ci)));const place={};let sel=null;const order=shuffle(cells.slice());
+  const content=id=>{const[r,c]=id.split('-').map(Number);const v=q.rows[r].v[c];return v[0]==='@'?pic(v.slice(1)):esc(v)};
+  function draw(){const used=Object.values(place);box.innerHTML=`<p class="muted" style="margin-top:0">Tap a card below, then tap its box in the table.</p><table class="wtable"><thead><tr><th></th>${q.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r,ri)=>`<tr><th>${esc(r.h)}</th>${q.cols.map((c,ci)=>{const id=ri+'-'+ci;const ch=place[id];return `<td><button class="cell${ch?' filled':''}" data-cell="${id}" aria-label="${esc(r.h)}, ${esc(c)}">${ch?content(ch):'?'}</button></td>`}).join('')}</tr>`).join('')}</tbody></table>
+   <div class="pool" style="margin-top:10px">${order.filter(id=>!used.includes(id)).map(id=>`<button class="chip${sel===id?' sel':''}" data-chip="${id}">${content(id)}</button>`).join('')||'<span class="muted">Table full! Press Check.</span>'}</div>
+   <div class="chkrow"><button class="btn primary" id="check" ${Object.keys(place).length===cells.length?'':'disabled'}>Check my table</button></div>`;
+   box.querySelectorAll('[data-chip]').forEach(c=>c.onclick=()=>{if(locked)return;sel=sel===c.dataset.chip?null:c.dataset.chip;draw()});
+   box.querySelectorAll('[data-cell]').forEach(c=>c.onclick=()=>{if(locked)return;const id=c.dataset.cell;if(sel){place[id]=sel;sel=null}else if(place[id]){delete place[id]}draw()});
+   $('#check').onclick=()=>{if(locked)return;let ok=true;box.querySelectorAll('[data-cell]').forEach(c=>{const good=place[c.dataset.cell]===c.dataset.cell;if(!good){ok=false;c.classList.add('wrong')}else c.classList.add('right')});
+    finish(ok,ok?'':'Here is the finished table:<br>'+q.rows.map(r=>`<b>${esc(r.h)}:</b> ${q.cols.map((c,i)=>esc(c)+' = '+(r.v[i][0]==='@'?(i===0?'lines squished and spread':'up-and-down wiggle'):esc(r.v[i]))).join('; ')}`).join('<br>'))}}
+  draw()}
+};
+function sceneSVG(q){const R0=150,CX=200,CY=20;const tmax=75*Math.PI/180,hmax=1-Math.cos(tmax);const c=1-q.h*hmax;const a=Math.acos(Math.max(-1,Math.min(1,c)))*(q.side||1);const x=CX+R0*Math.sin(a),y=CY+R0*Math.cos(a);const topY=CY+R0*Math.cos(tmax);
+ let s=`<rect width="400" height="200" rx="16" fill="#EEF4FF"/><line x1="20" y1="${topY}" x2="380" y2="${topY}" stroke="#9fb7cc" stroke-dasharray="6 5"/>${(q.side||1)>0?T(24,topY-6,13,'start height','#5f7a90','start'):T(376,topY-6,13,'start height','#5f7a90','end')}`;
+ if(q.scene==='pend'){s+=`<rect x="150" y="6" width="100" height="10" rx="3" fill="#8C6B4F"/><path d="M${CX+R0*Math.sin(-tmax)},${CY+R0*Math.cos(tmax)} A${R0},${R0} 0 0 0 ${CX+R0*Math.sin(tmax)},${CY+R0*Math.cos(tmax)}" stroke="#9fb7cc" stroke-dasharray="4 4" fill="none"/><line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="15" fill="#7C6CF0" stroke="${INK}" stroke-width="3"/>`}
+ else{const t2=80*Math.PI/180;s+=`<path d="M${CX+(R0+12)*Math.sin(-t2)},${CY+(R0+12)*Math.cos(t2)} A${R0+12},${R0+12} 0 0 0 ${CX+(R0+12)*Math.sin(t2)},${CY+(R0+12)*Math.cos(t2)}" stroke="${INK}" stroke-width="7" fill="none"/><circle cx="${x}" cy="${y-4}" r="13" fill="#FF7AA2" stroke="${INK}" stroke-width="3"/><circle cx="${x-4}" cy="${y-7}" r="2" fill="${INK}"/><circle cx="${x+4}" cy="${y-7}" r="2" fill="${INK}"/>`}
+ s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${CY+R0+12}" stroke="#E2526B" stroke-width="2" stroke-dasharray="3 3"/>${T(200,196,13,q.h>=.99?'at the top, not moving':q.h<=.01?'at the bottom, moving fastest':'halfway up','#3B2F45')}`;
+ return sv(s,'0 0 400 200')}
+
+/* ---------- summary ---------- */
+function renderSummary(){const res=sess.queue.filter((it,i,a)=>a.findIndex(x=>x.q.id===it.q.id)===i).map(it=>({q:it.q,r:sess.results[it.q.id]||{}}));
+ const first=res.filter(x=>x.r.first).length,base=res.length,pct=base?first/base:0;const stars=pct>=.9?3:pct>=.7?2:1;
+ let earned=null;
+ if(sess.mode==='case'){const id=sess.topic;S.stars[id]=Math.max(S.stars[id]||0,stars);if(stars>=2&&!S.stickers[id]){S.stickers[id]=new Date().toISOString().slice(0,10);earned=id}}
+ if(sess.mode==='boss'){S.stars.boss=Math.max(S.stars.boss||0,stars);if(pct>=.7&&!S.stickers.boss){S.stickers.boss=new Date().toISOString().slice(0,10);earned='boss'}}
+ S.hist.unshift({d:new Date().toISOString(),mode:sess.mode,topic:sess.topic,title:sess.title,first,base,mins:Math.round((Date.now()-sess.start)/60000)});S.hist=S.hist.slice(0,40);save();
+ const missed=res.filter(x=>!x.r.first),got=res.filter(x=>x.r.first);
+ let ready='';if(sess.mode==='boss'||sess.mode==='quick'){const tps=[...new Set(missed.map(x=>x.q.topic))].map(topicOf);
+  ready=`<p class="ready">${pct>=.8?'You\'re READY for tomorrow, Detective '+esc(S.name)+'!':pct>=.6?'Almost ready! A little more practice and you\'ve got it.':'Good practice! Let\'s look at a few more clues.'}</p>${tps.length?`<p><b>Look at these one more time:</b></p><div class="row" style="justify-content:center">${tps.map(t=>`<button class="btn sm" data-act="cards" data-t="${t.id}">Case ${t.n}: ${esc(t.short)}</button>`).join('')}</div>`:'<p>You didn\'t miss a single topic. Amazing!</p>'}`}
+ app.innerHTML=`<div class="wrap"><div class="sumhead" id="summary"><div class="pal" style="margin:0 auto">${companion(S.look.pal)}</div><h1>${sess.mode==='boss'?'Boss case closed!':'Case closed!'}</h1>
+  <div class="bigstars">${[0,1,2].map(i=>ICON.star(i<stars).replace('<svg ',`<svg style="animation-delay:${i*.25}s" `)).join('')}</div>
+  <p style="font-size:22px;font-weight:900" id="score">${first} of ${base} on the first try${sess.filled===base?' &middot; every clue solved in the end!':''}</p>${ready}
+  ${earned?`<div class="earned">${sticker(earned,true)}<span>New sticker for your case file!</span></div>`:''}
+  <div class="row" style="justify-content:center;margin-top:12px">${sess.mode==='case'?`<button class="btn" data-act="startq" data-t="${sess.topic}">Play again</button>`:''}${activeMissed().length?`<button class="btn pink" data-act="weak">Weak spots (${activeMissed().length})</button>`:''}<button class="btn primary" data-act="home">Case files</button></div></div>
+  ${missed.length?`<div class="sect">${ICON.clue}<h2>Clues to remember (${missed.length})</h2></div><div class="sumlist">${missed.map(x=>`<div class="sumitem miss"><div class="si"><div class="fbpic">${pic(x.q.pic||topicOf(x.q.topic).icon)}</div><div><p><b>${esc(x.q.q)}</b></p><p>Answer: <b>${esc(answerText(x.q))}</b></p><p class="exp">${esc(x.q.exp)}</p>${x.r.fixed?'<span class="tag" style="background:#E5F7EC;color:#2E9E5B">Fixed on the second look!</span>':'<span class="tag again">Still practicing; it\'s in Weak spots</span>'}</div></div></div>`).join('')}</div>`:''}
+  ${got.length?`<div class="sect">${ICON.check}<h2>Clues you cracked (${got.length})</h2></div><div class="sumitem gotlist">${got.map(x=>`<div>${ICON.check}<span>${esc(x.q.q)}</span></div>`).join('')}</div>`:''}
+ </div>`;
+ if(stars>=2||earned)confetti(earned?70:40)}
+
+/* ---------- parent corner ---------- */
+let resetArm=false;
+function renderParent(){const rows=TOPICS.map(t=>{const s=S.stats[t.id]||{r:0,w:0};const n=s.r+s.w;const p=n?Math.round(100*s.r/n):null;return {t,n,p,s}});
+ const miss=Object.keys(S.missed).filter(id=>QBYID[id]).map(id=>({q:QBYID[id],m:S.missed[id]})).sort((a,b)=>(b.m.active-a.m.active)||(b.m.wrong-a.m.wrong));
+ app.innerHTML=`<div class="wrap" id="parent"><div class="qtop"><button class="btn icon" data-act="home" aria-label="Back">&#10005;</button><div class="qtitle"><b>Parent corner</b><span>First-try accuracy by topic, and every missed question</span></div></div>
+ <div class="panel"><h3>Accuracy by topic (first tries)</h3><table class="ptable"><thead><tr><th>Topic</th><th>Answered</th><th>Right</th><th>Accuracy</th><th>Stars</th></tr></thead><tbody>${rows.map(r=>`<tr data-topic="${r.t.id}"><td>${r.t.n}. ${esc(r.t.short)}</td><td>${r.n}</td><td>${r.s.r}</td><td>${r.p===null?'<span class="muted">not yet</span>':`<div class="accbar"><i style="width:${r.p}%;background:${r.p>=80?'#2E9E5B':r.p>=60?'#E9A23B':'#D9573F'}"></i></div>${r.p}%`}</td><td>${S.stars[r.t.id]||0}/3</td></tr>`).join('')}</tbody></table>
+ <p class="muted" style="font-size:15px">Green 80%+, amber 60-79%, red under 60%. Boss case best: ${S.stars.boss||0}/3 stars.</p></div>
+ <div class="panel"><h3>Missed questions (${miss.length})</h3>${miss.length?`<table class="ptable" id="misslist"><thead><tr><th>Topic</th><th>Question and answer</th><th>Missed</th><th>Status</th></tr></thead><tbody>${miss.map(x=>`<tr><td>${esc(topicOf(x.q.topic).short)}</td><td>${esc(x.q.q)}<br><span class="muted" style="font-size:15px">Answer: ${esc(answerText(x.q))}</span></td><td>${x.m.wrong}x</td><td>${x.m.active?'<b style="color:#D9573F">Still tricky</b>':'<b style="color:#2E9E5B">Fixed later</b>'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nothing missed yet.</p>'}</div>
+ <div class="panel"><h3>Recent sessions</h3>${S.hist.length?`<table class="ptable"><tbody>${S.hist.slice(0,12).map(h=>`<tr><td>${new Date(h.d).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td>${esc(h.title)}</td><td>${h.first}/${h.base} first try</td><td>${h.mins} min</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No sessions yet.</p>'}</div>
+ <div class="panel"><h3>Settings</h3><p>Player name: <input class="name" id="pname" value="${esc(S.name)}" maxlength="20"></p><div class="row"><button class="btn sm" id="dlmd">Show question bank</button><button class="btn sm pink" id="reset">${resetArm?'Tap again to erase ALL progress':'Reset progress'}</button></div><pre id="mdout" style="white-space:pre-wrap;font-size:13px;max-height:300px;overflow:auto;display:none;background:#fff;border:1px solid #ddd;border-radius:10px;padding:8px"></pre></div></div>`;
+ $('#pname').onchange=e=>{S.name=(e.target.value||'Detective').slice(0,20);save()};
+ $('#reset').onclick=()=>{if(!resetArm){resetArm=true;renderParent();setTimeout(()=>{resetArm=false},5000);return}resetArm=false;const keep={name:S.name,look:S.look};S=Object.assign(defState(),keep);save();toast('Progress erased');renderParent()};
+ $('#dlmd').onclick=()=>{const p=$('#mdout');p.style.display='block';p.textContent=exportMd()}}
+
+/* ---------- me (character maker) ---------- */
+function renderMe(){const l=S.look;const sw=(k,arr)=>`<div class="swatches">${arr.map((c,i)=>`<button class="sw${l[k]===i?' on':''}" style="background:${c}" data-look="${k}" data-i="${i}" aria-label="${k} color ${i+1}"></button>`).join('')}</div>`;
+ app.innerHTML=`<div class="wrap"><div class="qtop"><button class="btn icon" data-act="home" aria-label="Back">&#10005;</button><div class="qtitle"><b>My detective</b><span>Make your detective and pick a helper</span></div></div>
+ <div class="panel" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div style="width:150px;height:150px">${avatar()}</div><div style="flex:1;min-width:220px"><p><b>Name</b><br><input class="name" id="myname" value="${esc(S.name)}" maxlength="20"></p></div></div>
+ <div class="panel"><h3>Skin</h3>${sw('skin',SKIN)}<h3>Hair</h3>${sw('hair',HAIR)}<h3>Detective hat</h3>${sw('hat',HAT)}<h3>Coat</h3>${sw('coat',COAT)}</div>
+ <div class="panel"><h3>Helper</h3><div class="palpick">${Object.keys(PALS).map(k=>`<button class="btn${l.pal===k?' on':''}" data-pal="${k}">${PALS[k].svg()}<span style="font-size:15px">${esc(PALS[k].name)}</span></button>`).join('')}</div></div>
+ <div class="row" style="justify-content:center;margin-top:16px"><button class="btn primary" data-act="home">Done</button></div></div>`;
+ app.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{S.look[b.dataset.look]=+b.dataset.i;save();renderMe()});
+ app.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{S.look.pal=b.dataset.pal;save();renderMe()});
+ $('#myname').onchange=e=>{S.name=(e.target.value||'Detective').slice(0,20);save()}}
+
+/* ---------- global events ---------- */
+app.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=el.dataset.act,t=el.dataset.t;
+ if(a==='home')go('home');else if(a==='case'){flipIdx=0;go('cards',{topic:t,mode:'case'})}else if(a==='cards'){flipIdx=0;go('cards',{topic:t,mode:'study'})}
+ else if(a==='startq')startSession('case',t);else if(a==='quick')startSession('quick');else if(a==='boss')startSession('boss');else if(a==='weak'){if(activeMissed().length)startSession('weak')}
+ else if(a==='parent')go('parent');else if(a==='me')go('me');else if(a==='lab')go('lab',el.dataset.l)});
+document.addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+ if(view==='quiz'){if(/^[1-9]$/.test(e.key)){const b=$$('#qbody .choice:not([disabled])').filter(x=>!x.closest('.simbox'));const t=b[+e.key-1];if(t){e.preventDefault();t.click()}}
+  else if(e.key==='Enter'){const n=$('#next')||$('#check:not([disabled])');if(n&&document.activeElement!==n){e.preventDefault();n.click()}}}
+ else if(view==='cards'){if(e.key==='ArrowRight'){const n=$('#nextc');if(n)n.click()}else if(e.key==='ArrowLeft'){const p=$('#prev');if(p&&!p.disabled)p.click()}else if(e.key===' '&&document.activeElement===document.body){e.preventDefault();$('#flip').click()}}
+ if(e.key==='Escape'&&view!=='home')go('home')});
+
+/* ---------- export (for review) ---------- */
+function exportMd(){const L=[];L.push('# Energy Detective: question bank','',`Total questions: ${ALLQ.length}`,'');TOPICS.forEach(t=>L.push(`- Case ${t.n} ${t.title}: ${BANK[t.id].length}`));L.push('- Case 10 Unit 5 Boss Case: 18 questions drawn from all topics (2 per topic)','');
+ TOPICS.forEach(t=>{L.push(`## Case ${t.n}: ${t.title} (${BANK[t.id].length} questions)`,'','### Study cards','');t.cards.forEach(c=>L.push(`- **${c.term}**: ${c.def} _${c.ex}_${c.note?` (${c.note})`:''}`));L.push('');
+  BANK[t.id].forEach(q=>{L.push(`### ${q.id} [${q.type}${q.sim?' + sim: '+q.sim:''}${q.pin?', always included':''}]`,'',`**Q:** ${q.q}`,'');
+   if(q.type==='mc'){q.c.forEach((c,i)=>L.push(`- ${i===0?'**[correct]** ':''}${c}`))}
+   else if(q.type==='tf'){L.push(`- Answer: **${q.a?'True':'False'}**`);if(q.why){L.push('- Why choices:');q.why.forEach((w,i)=>L.push(`  - ${i===0?'**[correct]** ':''}${w}`))}}
+   else if(q.type==='sort'){q.b.forEach((b,i)=>L.push(`- **${b}**: ${q.items.filter(x=>x[1]===i).map(x=>x[0]).join('; ')}`))}
+   else if(q.type==='order'){q.steps.forEach((s,i)=>L.push(`${i+1}. ${s}`))}
+   else if(q.type==='label'){L.push(`- Picture: ${LABELS[q.img].name}; spots: ${LABELS[q.img].spots.map(s=>s.name).join(', ')}`,`- Correct: **${answerText(q)}**`)}
+   else if(q.type==='bars'){L.push(`- Scene: ${q.scene}, height ${q.h}; thermal fixed at ${q.th}`,`- Correct: **PE ${q.pe}, KE ${q.ke}** (allowed +/-${q.tol}; total must equal 10)`)}
+   else if(q.type==='table'){L.push(`| | ${q.cols.join(' | ')} |`,`|---|${q.cols.map(()=>'---').join('|')}|`);q.rows.forEach(r=>L.push(`| ${r.h} | ${r.v.map(v=>v[0]==='@'?(v==='@lmini'?'(picture: bunched/spread lines)':'(picture: up-and-down wave)'):v).join(' | ')} |`))}
+   L.push('',`**Explanation:** ${q.exp}`,'')})});return L.join('\n')}
+
+window.__ed={state:()=>S,sess:()=>sess,cur:()=>sess&&sess.queue[sess.idx],sims:()=>SIMS,bank:BANK,topics:TOPICS,labels:LABELS,md:exportMd,view:()=>view,answerText};
+go('home');
+</script>
+</body>
+</html>
