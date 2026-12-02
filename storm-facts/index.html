@@ -360,7 +360,11 @@ const rand=(a,b)=>a+Math.random()*(b-a), rint=(a,b)=>Math.floor(rand(a,b+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const now=()=>performance.now();
+/* Game clock (Dec 1 evening): stops while the page is hidden (another tab, a pop-up taking over, screen asleep),
+   so the Sprint timer and per-fact times only count time actually spent playing. */
+let hidAcc=0,hidAt=0;
+const now=()=>{const t=performance.now();return t-hidAcc-(hidAt?t-hidAt:0)};
+document.addEventListener('visibilitychange',()=>{const t=performance.now();if(document.hidden){if(!hidAt)hidAt=t}else if(hidAt){hidAcc+=t-hidAt;hidAt=0}});
 const FAST=3000;
 
 /* ===================== save codes (shared helper, added Dec 1, 2026) =====================
@@ -1858,6 +1862,10 @@ function showSave(tab,from){saveFrom=from||goHome;
 $('saveBtn').onclick=()=>showSave('get',goHome);
 function showNews(){
   $('newsBody').innerHTML=`<h2>What's new</h2>
+  <div class="news" id="news-2026-12-01-clock"><h3>December 1, 2026 — Fair Sprint clock</h3><ul>
+   <li>The Storm Sprint clock now stops when you leave the game (another tab, a pop-up, or the screen going to sleep) and picks up where it left off when you come back.</li>
+   <li>Time away no longer counts toward your average time per fact either.</li></ul>
+   <p><b>Why:</b> A code check found that switching away during a Sprint could end the round while you were gone.</p></div>
   <div class="news" id="news-2026-12-01-savecode"><h3>December 1, 2026 — Save codes</h3><ul>
    <li>New <b>Save code</b> button on the home screen (and in the Parent corner).</li>
    <li><b>Get my code</b> turns all your progress into one code, with a Copy button and a picture code (QR) you can scan.</li>
